@@ -1,0 +1,22 @@
+[package]
+name = "kernelx-controller"
+description = "Experiment lifecycle state machine, budget enforcement, exclusive GPU lease orchestration, and fatal quarantine for KERNELX"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+kernelx-core = { path = "../kernelx-core" }
+kernelx-propose = { path = "../kernelx-propose" }
+kernelx-search = { path = "../kernelx-search" }
+kernelx-store = { path = "../kernelx-store" }
+kernelx-worker = { path = "../kernelx-worker" }
+serde.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

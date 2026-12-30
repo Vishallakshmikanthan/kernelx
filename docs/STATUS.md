@@ -1,8 +1,8 @@
 # KERNELX Project Status
 
 **Last updated:** 2026-12-31  
-**Current phase:** **P07 FLAGSHIP COMPLETE (1.223x FUSED RESIDUAL+RMSNORM LIVE ON RTX 5070, FERRUM ABI & FULL CLI VERIFIED) — Starting Phase P08 (`kernelx-propose` + `kernelx-worker` + `kernelx-controller`)**  
-**Execution mode verified so far:** `real_gpu` (RTX 5070 Laptop GPU `sm_120` verified through P07: P02–P06 plus P07 flagship `1.223x` fused `residual + RMSNorm` `float4` achieving 97.9% of Roofline ceiling, standalone FERRUM ABI consumer live CUBIN execution, and full developer CLI)
+**Current phase:** **P08 COMPLETE (ALL 15 CORE DAG CRATES BUILT & VERIFIED) — Starting Phase P09 (Tiled GEMM vs cuBLAS, INT8/INT4 Dequantization, CUDA Graphs)**  
+**Execution mode verified so far:** `real_gpu` (RTX 5070 Laptop GPU `sm_120` verified through P07 + full P08 15-crate control-plane verified with 70/70 tests)
 
 ---
 
@@ -49,4 +49,4 @@
 
 - Git repository on branch `main` synced with `https://github.com/Vishallakshmikanthan/kernelx.git`.
 - Owner standing policy (`AGENTS.md` §3): commit work as small, atomic, well-documented commits and push to `origin/main` after every verified prompt.
-- Next active phase: **`P08` (`kernelx-propose` schema-checked proposals, `kernelx-worker` protocol, `kernelx-controller` state machine & quarantine)**.
+- Next active phase: **`P09` (Tiled shared-memory GEMM vs cuBLAS 13 live RTX 5070, INT8/INT4 dequantization, CUDA Graph study)**.

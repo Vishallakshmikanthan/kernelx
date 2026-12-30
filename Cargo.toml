@@ -10,7 +10,10 @@ members = [
     "crates/kernelx-bench",
     "crates/kernelx-profile",
     "crates/kernelx-search",
+    "crates/kernelx-propose",
     "crates/kernelx-store",
+    "crates/kernelx-worker",
+    "crates/kernelx-controller",
     "crates/kernelx-export",
     "crates/kernelx-cli",
 ]

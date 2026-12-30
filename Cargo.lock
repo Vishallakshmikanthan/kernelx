@@ -253,6 +253,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "kernelx-controller"
+version = "0.1.0"
+dependencies = [
+ "kernelx-core",
+ "kernelx-propose",
+ "kernelx-search",
+ "kernelx-store",
+ "kernelx-worker",
+ "serde",
+ "tempfile",
+]
+
+[[package]]
 name = "kernelx-core"
 version = "0.1.0"
 dependencies = [
@@ -299,6 +312,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "kernelx-propose"
+version = "0.1.0"
+dependencies = [
+ "kernelx-core",
+ "kernelx-search",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "kernelx-search"
 version = "0.1.0"
 dependencies = [
@@ -325,6 +348,17 @@ dependencies = [
  "kernelx-cuda",
  "kernelx-workload",
  "serde",
+]
+
+[[package]]
+name = "kernelx-worker"
+version = "0.1.0"
+dependencies = [
+ "kernelx-core",
+ "kernelx-search",
+ "serde",
+ "serde_json",
+ "tempfile",
 ]
 
 [[package]]

@@ -57,12 +57,18 @@ Every numbered engineering task has a 14-section lesson written *before* coding 
 |---|---|---|---|
 | **P07-T01** | Flagship Fused Residual+RMSNorm (`float4`), `kernelx-export` FERRUM ABI, and Full CLI | **VERIFIED (LIVE GPU)** | `docs/learning/P07-T01-fused-ops-cli-and-export.md` |
 
+## Phase P08 | Schema-Checked Proposals, Worker Lease, and Fault-Tolerant Controller
+
+| Task | Topic | Status | Lesson File |
+|---|---|---|---|
+| **P08-T01** | `kernelx-propose` (Offline + Fail-Closed LLM Schema), `kernelx-worker` Lease, and `kernelx-controller` State Machine | **VERIFIED** | `docs/learning/P08-T01-proposals-worker-and-controller.md` |
+
 ## Upcoming Phases
 
 | Phase | Focus | Priority | Status |
 |---|---|---|---|
-| **P08** | `kernelx-propose` (offline + optional schema-checked LLM), `kernelx-worker`, `kernelx-controller` | Optional Research | `IN PROGRESS` |
-| **P09–P11** | Tiled GEMM/dequant/graphs, IR lowering/Rust GPU study, FlashAttention/KernelBench/Pareto | Optional Research | `PLANNED` |
+| **P09** | Tiled shared-memory GEMM vs cuBLAS, INT8/INT4 dequantization, CUDA Graphs | Optional Research | `IN PROGRESS` |
+| **P10–P11** | Tiny SSA IR lowering & Rust GPU study, FlashAttention online softmax, KernelBench, Pareto | Optional Research | `PLANNED` |
 | **P12** | Release engineering, reproducible benchmark report, case study, interview guide & textbook | Mandatory | `PLANNED` |
 
 ## Reference Documents
