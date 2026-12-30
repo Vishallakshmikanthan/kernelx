@@ -39,8 +39,9 @@
 
 ## Git / Remote Repository State
 
-- Local Git repository initialized on branch `main` with remote `origin` pointing to `https://github.com/Vishallakshmikanthan/kernelx.git`.
-- **Remote push (`git push`) has NOT been executed** per the owner approval guardrail (`AGENTS.md` §3). Ready to push once Vishal approves.
+- Git repository initialized on branch `main` with remote `origin` at `https://github.com/Vishallakshmikanthan/kernelx.git`.
+- Owner standing policy (`AGENTS.md` §3): commit work as small, atomic, well-documented commits and push to `origin/main` after every verified prompt.
+- P00 commits pushed to `origin/main`.
 
 ## Next Gate Action
 
