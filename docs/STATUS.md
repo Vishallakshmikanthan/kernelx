@@ -1,8 +1,8 @@
 # KERNELX Project Status
 
 **Last updated:** 2026-12-31  
-**Current phase:** **P09 COMPLETE (LIVE RTX 5070 TILED GEMM vs cuBLAS 13 & BIT-EXACT INT8/INT4 DEQUANT VERIFIED) — Starting Phase P10 (Tiny SSA IR Lowering & Native Rust GPU Study)**  
-**Execution mode verified so far:** `real_gpu` (RTX 5070 Laptop GPU `sm_120` verified through P09: tiled SGEMM `1.87 TFLOP/s` vs cuBLAS `8.17 TFLOP/s`, bit-exact INT8/INT4 dequantization at `~298 GB/s`)
+**Current phase:** **P10 COMPLETE (ISOLATED SSA IR LOWERING VERIFIED; NATIVE RUST GPU HONESTLY ASSESSED) — Starting Phase P11 (FlashAttention Online Softmax, KernelBench Adapter, Pareto Study)**  
+**Execution mode verified so far:** `real_gpu` (RTX 5070 verified P02–P09 + P10 isolated SSA IR optimizer/CUDA lowering verified)
 
 ---
 
@@ -49,4 +49,4 @@
 
 - Git repository on branch `main` synced with `https://github.com/Vishallakshmikanthan/kernelx.git`.
 - Owner standing policy (`AGENTS.md` §3): commit work as small, atomic, well-documented commits and push to `origin/main` after every verified prompt.
-- Next active phase: **`P10` (Isolated SSA elementwise IR optimization/lowering in `experiments/mlir/` + native Rust GPU research study in `experiments/cuda-rust/`)**.
+- Next active phase: **`P11` (FlashAttention-style online softmax tiled attention live on RTX 5070, KernelBench spec adapter, Pareto frontier study)**.

@@ -69,12 +69,17 @@ Every numbered engineering task has a 14-section lesson written *before* coding 
 |---|---|---|---|
 | **P09-T01** | `16×16` Tiled SGEMM vs cuBLAS 13, Bit-Exact INT8/INT4 Dequantization, and CUDA Graph Scope | **VERIFIED (LIVE GPU)** | `docs/learning/P09-T01-tiled-gemm-dequant-and-graphs.md` |
 
+## Phase P10 | Tiny SSA IR Lowering and Native Rust GPU Study
+
+| Task | Topic | Status | Lesson File |
+|---|---|---|---|
+| **P10-T01** | Isolated SSA Elementwise IR (`experiments/mlir/`) & Native Rust GPU Assessment (`experiments/cuda-rust/`) | **VERIFIED (CPU IR) / BLOCKED (Nightly NVPTX)** | `docs/learning/P10-T01-ir-lowering-and-rust-gpu-study.md` |
+
 ## Upcoming Phases
 
 | Phase | Focus | Priority | Status |
 |---|---|---|---|
-| **P10** | Tiny SSA elementwise IR lowering (`experiments/mlir/`) & native Rust GPU study (`experiments/cuda-rust/`) | Optional Research | `IN PROGRESS` |
-| **P11** | FlashAttention-style online softmax (live GPU), KernelBench schema adapter, Pareto study | Optional Research | `PLANNED` |
+| **P11** | FlashAttention-style online softmax (live GPU), KernelBench schema adapter, Pareto study | Optional Research | `IN PROGRESS` |
 | **P12** | Release engineering, reproducible benchmark report, case study, interview guide & textbook | Mandatory | `PLANNED` |
 
 ## Reference Documents
