@@ -11,6 +11,7 @@ members = [
     "crates/kernelx-profile",
     "crates/kernelx-search",
     "crates/kernelx-store",
+    "crates/kernelx-export",
     "crates/kernelx-cli",
 ]
 

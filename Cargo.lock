@@ -210,6 +210,7 @@ dependencies = [
  "kernelx-compiler",
  "kernelx-core",
  "kernelx-cuda",
+ "kernelx-export",
  "kernelx-search",
  "kernelx-store",
  "kernelx-verify",
@@ -224,10 +225,19 @@ name = "kernelx-cli"
 version = "0.1.0"
 dependencies = [
  "clap",
+ "kernelx-bench",
+ "kernelx-compiler",
  "kernelx-core",
+ "kernelx-cuda",
+ "kernelx-export",
  "kernelx-hardware",
+ "kernelx-search",
+ "kernelx-store",
+ "kernelx-verify",
  "kernelx-workload",
+ "serde",
  "serde_json",
+ "tempfile",
 ]
 
 [[package]]
@@ -259,6 +269,16 @@ dependencies = [
  "kernelx-core",
  "kernelx-workload",
  "libloading",
+]
+
+[[package]]
+name = "kernelx-export"
+version = "0.1.0"
+dependencies = [
+ "kernelx-core",
+ "serde",
+ "serde_json",
+ "tempfile",
 ]
 
 [[package]]
