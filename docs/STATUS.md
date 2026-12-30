@@ -1,8 +1,8 @@
 # KERNELX Project Status
 
 **Last updated:** 2026-12-31  
-**Current phase:** **P10 COMPLETE (ISOLATED SSA IR LOWERING VERIFIED; NATIVE RUST GPU HONESTLY ASSESSED) — Starting Phase P11 (FlashAttention Online Softmax, KernelBench Adapter, Pareto Study)**  
-**Execution mode verified so far:** `real_gpu` (RTX 5070 verified P02–P09 + P10 isolated SSA IR optimizer/CUDA lowering verified)
+**Current phase:** **P11 COMPLETE (LIVE RTX 5070 FLASHATTENTION ONLINE SOFTMAX, KERNELBENCH ADAPTER & PARETO VERIFIED) — Starting Final Phase P12 (Release Engineering, Benchmark Report, Interview Guide & Textbook)**  
+**Execution mode verified so far:** `real_gpu` (RTX 5070 Laptop GPU `sm_120` verified live across P02–P11 including FlashAttention online softmax `max_err <= 1.19e-7`)
 
 ---
 
@@ -49,4 +49,4 @@
 
 - Git repository on branch `main` synced with `https://github.com/Vishallakshmikanthan/kernelx.git`.
 - Owner standing policy (`AGENTS.md` §3): commit work as small, atomic, well-documented commits and push to `origin/main` after every verified prompt.
-- Next active phase: **`P11` (FlashAttention-style online softmax tiled attention live on RTX 5070, KernelBench spec adapter, Pareto frontier study)**.
+- Next active phase: **`P12` (Final Release Engineering: hardened CI, demo scripts, `docs/BENCHMARK_REPORT.md`, `docs/INTERVIEW_GUIDE.md`, `docs/TEXTBOOK.md`, final end-to-end verification)**.

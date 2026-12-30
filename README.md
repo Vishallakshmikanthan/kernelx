@@ -4,7 +4,7 @@
 
 KERNELX takes a mathematical GPU workload, searches a typed space of legal kernel configurations, compiles candidate CUDA kernels, verifies numerical correctness against an independent reference, measures real hardware latency under a fixed protocol, and exports a reproducible verified artifact. Core optimization runs completely offline without an LLM.
 
-> **Current Phase:** `P10` complete (isolated SSA IR optimizer/CUDA lowering verified + honest native Rust GPU assessment) — Starting `P11` (FlashAttention Online Softmax, KernelBench Adapter, Pareto Study).
+> **Current Phase:** `P11` complete live on **NVIDIA GeForce RTX 5070 Laptop GPU (`sm_120`)** — 15 core crates + isolated IR crate, 72 tests passing, FlashAttention online softmax verified to `1.19e-7` vs `f64`, declarative KernelBench adapter, and 2D Pareto archive! Starting final phase `P12`.
 
 ---
 
@@ -26,6 +26,7 @@ KERNELX takes a mathematical GPU workload, searches a typed space of legal kerne
 | Provider-independent proposals (`kernelx-propose`), exclusive GPU lease (`kernelx-worker`), state machine & quarantine (`kernelx-controller`) | P08 | **VERIFIED (CPU)** | All 15 core DAG crates built; fail-closed LLM JSON validation, atomic GPU lease, fatal quarantine halt verified |
 | Tiled shared-memory SGEMM vs cuBLAS 13 & group-quantized INT8 (`4×`) / INT4 (`8×`) dequantization | P09 | **VERIFIED (LIVE RTX 5070)** | `kernels/cuda/{tiled_gemm,dequant_int8_int4}.cu`, `evidence/p09/rtx5070_gemm_dequant_study.json`; honest `4.37×` cuBLAS gap + `0.0` error dequant |
 | Isolated SSA elementwise IR optimizer/CUDA lowering (`experiments/mlir/`) & native Rust GPU assessment | P10 | **VERIFIED (IR) / BLOCKED (NVPTX)** | Constant folding, Mul+Add→FMA, DCE (12→5 nodes), `f64` equivalence verified; nightly NVPTX honestly `BLOCKED_PINNED_TOOLCHAIN` |
+| FlashAttention online softmax (`O(N)` HBM), declarative KernelBench adapter, 2D Pareto frontier | P11 | **VERIFIED (LIVE RTX 5070)** | `kernels/cuda/flash_attention_small.cu`, `evidence/p11/rtx5070_attention_and_pareto.json`; `max_err = 1.19e-7`, `2 MB` HBM saved at `N=512` |
 
 ---
 

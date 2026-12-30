@@ -75,12 +75,17 @@ Every numbered engineering task has a 14-section lesson written *before* coding 
 |---|---|---|---|
 | **P10-T01** | Isolated SSA Elementwise IR (`experiments/mlir/`) & Native Rust GPU Assessment (`experiments/cuda-rust/`) | **VERIFIED (CPU IR) / BLOCKED (Nightly NVPTX)** | `docs/learning/P10-T01-ir-lowering-and-rust-gpu-study.md` |
 
+## Phase P11 | FlashAttention-Style Online Softmax, KernelBench Adapter, and Pareto Study
+
+| Task | Topic | Status | Lesson File |
+|---|---|---|---|
+| **P11-T01** | FlashAttention Online Softmax (Live RTX 5070), KernelBench Declarative Adapter, and Pareto Trade-Offs | **VERIFIED (LIVE GPU)** | `docs/learning/P11-T01-online-softmax-attention-and-pareto.md` |
+
 ## Upcoming Phases
 
 | Phase | Focus | Priority | Status |
 |---|---|---|---|
-| **P11** | FlashAttention-style online softmax (live GPU), KernelBench schema adapter, Pareto study | Optional Research | `IN PROGRESS` |
-| **P12** | Release engineering, reproducible benchmark report, case study, interview guide & textbook | Mandatory | `PLANNED` |
+| **P12** | Release engineering, reproducible benchmark report, case study, interview guide & textbook | Mandatory | `IN PROGRESS` |
 
 ## Reference Documents
 

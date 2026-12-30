@@ -1,0 +1,63 @@
+{
+  "execution_mode": "real_gpu",
+  "device_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "target_arch": "sm_120",
+  "attention_runs": [
+    {
+      "seq_len": 64,
+      "head_dim": 64,
+      "causal": false,
+      "median_us": 33.41866781314214,
+      "achieved_gflops": 31.376953918780675,
+      "materialized_score_bytes_saved": 32768,
+      "max_abs_err_vs_f64": 1.043081283569336e-7,
+      "passed": true
+    },
+    {
+      "seq_len": 64,
+      "head_dim": 64,
+      "causal": true,
+      "median_us": 32.73066754142444,
+      "achieved_gflops": 16.268534680085125,
+      "materialized_score_bytes_saved": 32768,
+      "max_abs_err_vs_f64": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "seq_len": 256,
+      "head_dim": 64,
+      "causal": true,
+      "median_us": 120.11733651161194,
+      "achieved_gflops": 70.10957988721213,
+      "materialized_score_bytes_saved": 524288,
+      "max_abs_err_vs_f64": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "seq_len": 512,
+      "head_dim": 64,
+      "causal": true,
+      "median_us": 244.54399943351746,
+      "achieved_gflops": 137.48024109313727,
+      "materialized_score_bytes_saved": 2097152,
+      "max_abs_err_vs_f64": 1.1920928955078125e-7,
+      "passed": true
+    }
+  ],
+  "kernelbench_adapter_validated_id": "kb_l1_40_rmsnorm_2048x4096_fp32",
+  "pareto_demo_frontier_len": 2,
+  "telemetry_before": {
+    "temperature_c": 49,
+    "graphics_clock_mhz": 1417,
+    "memory_clock_mhz": 11001,
+    "power_draw_w": 11.63,
+    "pstate": "P2"
+  },
+  "telemetry_after": {
+    "temperature_c": 50,
+    "graphics_clock_mhz": 1477,
+    "memory_clock_mhz": 11001,
+    "power_draw_w": 20.5,
+    "pstate": "P2"
+  }
+}
