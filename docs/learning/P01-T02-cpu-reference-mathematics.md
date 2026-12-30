@@ -118,7 +118,7 @@ Evidence: `evidence/p01/pytorch_oracle_crosscheck.json`.
 
 ## 13. Hands-on exercise and expected behavior
 
-1. Run `cargo test -p kernelx-workload --test reference_tests` and `& "C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\python.exe" python/oracle_reference.py`.
+1. Run `cargo test -p kernelx-workload --test reference_tests` and `& "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe" python/oracle_reference.py`.
 2. Add a test in `crates/kernelx-workload/tests/reference_tests.rs` passing `z = -1000.0_f32` into `ref_swiglu_f32(&[-1000.0], &[1.0], NonFinitePolicy::Reject)` and verify the output is finite `0.0` (not `NaN`).
 
 ## 14. References, limitations and next step
