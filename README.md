@@ -4,7 +4,7 @@
 
 KERNELX takes a mathematical GPU workload, searches a typed space of legal kernel configurations, compiles candidate CUDA kernels, verifies numerical correctness against an independent reference, measures real hardware latency under a fixed protocol, and exports a reproducible verified artifact. Core optimization runs completely offline without an LLM.
 
-> **Current Phase:** `P06` complete live on **NVIDIA GeForce RTX 5070 Laptop GPU (`sm_120`)** — 11 workspace crates, 59 tests passing, live Grid/Random/Evolutionary search with held-out A/B confirmation (`softmax 1024×4096` `1.083x` verified speedup) and crash-safe WAL lineage store! Starting `P07` (Flagship).
+> **Current Phase:** `P07 (Flagship)` complete live on **NVIDIA GeForce RTX 5070 Laptop GPU (`sm_120`)** — 12 workspace crates, 62 tests passing, **`1.223x` verified fused `residual + RMSNorm` `float4` speedup** (97.9% of theoretical Roofline ceiling), standalone **FERRUM ABI (`kernelx_ferrum_abi_v1`)** consumer verified on live GPU, and full developer CLI (`doctor`, `workloads`, `validate`, `run`, `status`, `inspect`, `compare`, `export`, `report`)! Starting `P08`.
 
 ---
 
@@ -22,7 +22,7 @@ KERNELX takes a mathematical GPU workload, searches a typed space of legal kerne
 | Independent correctness arena, sentinel guards, adversarial & negative GPU fixtures | P04-T01..T04 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-verify/`, `evidence/p04/p04_verify_arena.txt`; rejects partial-write, NaN, bias, input mutation, and softmax invariant bugs |
 | Trusted CUDA-event microbenchmark harness (100 samples, interleaved A/B) & Roofline/NCU profiler | P05-T01..T04 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-bench/`, `crates/kernelx-profile/`, `evidence/p05/rtx5070_benchmark_suite.json` |
 | Deterministic offline search (grid, random, evolutionary, Pareto) + crash-safe WAL/SQLite-export lineage store | P06 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-search/`, `crates/kernelx-store/`, `evidence/p06/rtx5070_search_comparison.json`; `softmax` `1.083x` held-out A/B speedup |
-| Flagship fused ops, developer CLI (`run`/`inspect`/`compare`/`export`), FERRUM ABI | P07 | **PLANNED** | Not yet implemented |
+| Flagship fused `residual+RMSNorm` (`float4`), `kernelx-export`, FERRUM ABI consumer, full CLI (`run`/`status`/`inspect`/`compare`/`export`/`report`) | P07 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-export/`, `crates/kernelx-cli/`, `kernels/abi/README.md`, `evidence/p07/`; **`1.223x`** (`486.2 -> 397.4 µs`, `337.8 GB/s`) + live CUBIN ABI verification |
 
 ---
 

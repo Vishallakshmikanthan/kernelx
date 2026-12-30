@@ -51,12 +51,18 @@ Every numbered engineering task has a 14-section lesson written *before* coding 
 |---|---|---|---|
 | **P06-T01** | Deterministic Offline Search (Grid, Random, Evolutionary, Pareto) and Crash-Safe Experiment Store | **VERIFIED (LIVE GPU)** | `docs/learning/P06-T01-offline-search-and-experiment-store.md` |
 
+## Phase P07 | Flagship Fused Ops, Portable Export, FERRUM ABI, and Developer CLI
+
+| Task | Topic | Status | Lesson File |
+|---|---|---|---|
+| **P07-T01** | Flagship Fused Residual+RMSNorm (`float4`), `kernelx-export` FERRUM ABI, and Full CLI | **VERIFIED (LIVE GPU)** | `docs/learning/P07-T01-fused-ops-cli-and-export.md` |
+
 ## Upcoming Phases
 
 | Phase | Focus | Priority | Status |
 |---|---|---|---|
-| **P07** | Fused ops, vectorization/warp reductions, developer CLI, export manifest, FERRUM ABI test | Mandatory (Flagship) | `IN PROGRESS` |
-| **P08–P11** | Optional LLM proposals, Tensor Cores/low-precision, native Rust GPU, FlashAttention/KernelBench | Optional Research | `PLANNED` |
+| **P08** | `kernelx-propose` (offline + optional schema-checked LLM), `kernelx-worker`, `kernelx-controller` | Optional Research | `IN PROGRESS` |
+| **P09–P11** | Tiled GEMM/dequant/graphs, IR lowering/Rust GPU study, FlashAttention/KernelBench/Pareto | Optional Research | `PLANNED` |
 | **P12** | Release engineering, reproducible benchmark report, case study, interview guide & textbook | Mandatory | `PLANNED` |
 
 ## Reference Documents

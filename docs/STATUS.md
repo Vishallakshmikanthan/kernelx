@@ -1,8 +1,8 @@
 # KERNELX Project Status
 
 **Last updated:** 2026-12-31  
-**Current phase:** **P06 COMPLETE (LIVE RTX 5070 OFFLINE SEARCH + WAL STORE VERIFIED) — Starting Phase P07 (Flagship Fused Ops, CLI, Export & FERRUM ABI)**  
-**Execution mode verified so far:** `real_gpu` (RTX 5070 Laptop GPU `sm_120` verified through P06: P02 baselines + cuBLAS + Compute Sanitizer, P03 NVRTC cache, P04 verification arena, P05 100-sample microbenchmarks, P06 Grid/Random/Evolutionary live search + held-out A/B)
+**Current phase:** **P07 FLAGSHIP COMPLETE (1.223x FUSED RESIDUAL+RMSNORM LIVE ON RTX 5070, FERRUM ABI & FULL CLI VERIFIED) — Starting Phase P08 (`kernelx-propose` + `kernelx-worker` + `kernelx-controller`)**  
+**Execution mode verified so far:** `real_gpu` (RTX 5070 Laptop GPU `sm_120` verified through P07: P02–P06 plus P07 flagship `1.223x` fused `residual + RMSNorm` `float4` achieving 97.9% of Roofline ceiling, standalone FERRUM ABI consumer live CUBIN execution, and full developer CLI)
 
 ---
 
@@ -49,4 +49,4 @@
 
 - Git repository on branch `main` synced with `https://github.com/Vishallakshmikanthan/kernelx.git`.
 - Owner standing policy (`AGENTS.md` §3): commit work as small, atomic, well-documented commits and push to `origin/main` after every verified prompt.
-- Next active phase: **`P07` (Flagship fused `residual+RMSNorm`, `kernelx-export`, full CLI, FERRUM ABI consumer test)**.
+- Next active phase: **`P08` (`kernelx-propose` schema-checked proposals, `kernelx-worker` protocol, `kernelx-controller` state machine & quarantine)**.

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "abi_version": "kernelx_ferrum_abi_v1",
+  "license": "MIT",
+  "operator": "fused_residual_rmsnorm",
+  "entry_symbol": "fused_residual_rmsnorm_f32",
+  "target_arch": "sm_120",
+  "binary_kind": "cubin",
+  "nvrtc_version": "13.5",
+  "compiler_flags": [
+    "--restrict"
+  ],
+  "supported_dtypes": [
+    "fp32"
+  ],
+  "source_file": "kernel.cu",
+  "source_sha256": "9b58e814985caa36e5dd221b68cfbc1dff4333132a2367edb484ce8b2fb3e2a1",
+  "binary_file": "kernel.cubin",
+  "binary_sha256": "03afdc9c9d0305c901301513baaeffc11b2e698d1dd77f3691e95613cc9c16e2",
+  "launch_contract": {
+    "block_threads": 256,
+    "rows_per_block": 1,
+    "vector_width": 4,
+    "shared_mem_bytes": 128,
+    "min_rows": 1,
+    "min_cols": 4,
+    "alignment_bytes": 16,
+    "grid_formula": "ceil(rows / rows_per_block)"
+  },
+  "fallback_policy": "Fallback cleanly to trusted baseline if target_arch, dtype, or minimum shape contract does not match; fail hard on SHA-256 digest mismatch.",
+  "evidence": {
+    "execution_mode": "real_gpu",
+    "device_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "verification_cases_passed": 4,
+    "worst_abs_error": 1.430511474609375e-6,
+    "median_latency_us": 397.38665024439496,
+    "speedup_vs_baseline": 1.223433181883519,
+    "effective_bandwidth_gbs": 337.7922029274141
+  }
+}

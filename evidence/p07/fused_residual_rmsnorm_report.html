@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>KERNELX Report — p07_cli_fused</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 2rem; line-height: 1.5; }
+  h1, h2 { color: #38bdf8; }
+  .badge { display: inline-block; padding: 0.25rem 0.65rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem; background: #1e293b; border: 1px solid #38bdf8; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+  .card { background: #1e293b; padding: 1rem; border-radius: 8px; border: 1px solid #334155; }
+  .metric { font-size: 1.35rem; font-weight: 700; color: #f8fafc; }
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: #1e293b; border-radius: 8px; overflow: hidden; }
+  th, td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #334155; text-align: left; font-size: 0.9rem; }
+  th { background: #0b1220; color: #94a3b8; }
+  .bar { height: 12px; background: #38bdf8; border-radius: 4px; }
+  .best { color: #4ade80; font-weight: 700; }
+  .fail { color: #f87171; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>KERNELX Experiment Report: p07_cli_fused</h1>
+<p><span class="badge">EXECUTION MODE: REAL_GPU</span> &nbsp; <span class="badge">OP: fused_residual_rmsnorm [2048, 4096]</span> &nbsp; <span class="badge">STRATEGY: evolutionary (seed 7)</span></p>
+<div class="grid">
+  <div class="card"><div>Evaluations</div><div class="metric">8 (8 verified)</div></div>
+  <div class="card"><div>Duplicates Skipped</div><div class="metric">0</div></div>
+  <div class="card"><div>Baseline Median</div><div class="metric">420.75 µs</div></div>
+  <div class="card"><div>Best Verified Median</div><div class="metric">395.83 µs</div></div>
+  <div class="card"><div>Decision</div><div class="metric">PromoteCandidate { candidate_id: CandidateId("cand_e862bb313e9f30af"), speedup_ratio: 1.0629353665467536, speedup_pct: 5.9209024864058195 }</div></div>
+</div>
+<h2>Candidate Evaluation Lineage</h2>
+<table>
+<thead><tr><th>#</th><th>Candidate</th><th>Gen</th><th>Block</th><th>Vec</th><th>Reduction</th><th>Unroll</th><th>RPB</th><th>Median (µs)</th><th>BW (GB/s)</th><th>Latency Bar</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>cand_960a801521362149</td><td>0</td><td>256</td><td>1</td><td>WarpShuffle</td><td>1</td><td>1</td><td>420.75</td><td>319.0</td><td><div class="bar" style="width:99.5%"></div></td></tr>
+<tr><td>1</td><td>cand_98161e2b1c091bd9</td><td>0</td><td>128</td><td>1</td><td>WarpShuffle</td><td>2</td><td>1</td><td>396.44</td><td>338.6</td><td><div class="bar" style="width:93.7%"></div></td></tr>
+<tr><td>2</td><td>cand_f96a3819cc60ac76</td><td>0</td><td>128</td><td>4</td><td>WarpShuffle</td><td>4</td><td>1</td><td>418.47</td><td>320.8</td><td><div class="bar" style="width:98.9%"></div></td></tr>
+<tr><td>3</td><td>cand_7c22e784b1e1148e</td><td>0</td><td>64</td><td>4</td><td>WarpShuffle</td><td>1</td><td>1</td><td>422.97</td><td>317.4</td><td><div class="bar" style="width:100.0%"></div></td></tr>
+<tr><td>4</td><td>cand_4a3a821ca5dc42f6</td><td>0</td><td>512</td><td>1</td><td>SharedTree</td><td>4</td><td>1</td><td>396.39</td><td>338.6</td><td><div class="bar" style="width:93.7%"></div></td></tr>
+<tr><td>5</td><td>cand_07af1bae46b86863</td><td>0</td><td>256</td><td>4</td><td>SharedTree</td><td>4</td><td>2</td><td>418.74</td><td>320.6</td><td><div class="bar" style="width:99.0%"></div></td></tr>
+<tr><td>6</td><td>cand_45e9a5a7c57b3dd3</td><td>0</td><td>512</td><td>4</td><td>WarpShuffle</td><td>2</td><td>1</td><td>418.71</td><td>320.6</td><td><div class="bar" style="width:99.0%"></div></td></tr>
+<tr class="best"><td>7</td><td>cand_e862bb313e9f30af</td><td>0</td><td>128</td><td>4</td><td>SharedTree</td><td>4</td><td>2</td><td>395.83</td><td>339.1</td><td><div class="bar" style="width:93.6%"></div></td></tr>
+</tbody></table>
+<p style="margin-top:2rem;color:#94a3b8;font-size:0.85rem;">Generated strictly from persisted KERNELX WAL and checkpoint records. No values fabricated or extrapolated.</p>
+</body>
+</html>

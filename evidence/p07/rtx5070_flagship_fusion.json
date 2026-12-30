@@ -1,0 +1,37 @@
+{
+  "execution_mode": "real_gpu",
+  "device_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "target_arch": "sm_120",
+  "shape": [
+    2048,
+    4096
+  ],
+  "unfused_dram_bytes": 167788544,
+  "fused_dram_bytes": 134234112,
+  "unfused_median_us": 486.1760139465332,
+  "fused_scalar_median_us": 402.77866522471106,
+  "fused_vec4_median_us": 397.38665024439496,
+  "speedup_fused_scalar_vs_unfused": 1.2074654381790046,
+  "speedup_fused_vec4_vs_unfused": 1.223433181883519,
+  "ab_outcome_vec4_vs_unfused": "candidate_faster",
+  "unfused_effective_bw_gbs": 345.11892645212316,
+  "fused_vec4_effective_bw_gbs": 337.7922029274141,
+  "verification_cases_passed": 4,
+  "verification_worst_abs_error": 1.430511474609375e-6,
+  "abi_consumer_gpu_max_abs_err": 4.76837158203125e-7,
+  "abi_arch_mismatch_fallback_verified": true,
+  "telemetry_before": {
+    "temperature_c": 50,
+    "graphics_clock_mhz": 0,
+    "memory_clock_mhz": 11001,
+    "power_draw_w": 13.92,
+    "pstate": "P2"
+  },
+  "telemetry_after": {
+    "temperature_c": 55,
+    "graphics_clock_mhz": 1447,
+    "memory_clock_mhz": 12001,
+    "power_draw_w": 85.54,
+    "pstate": "P0"
+  }
+}

@@ -15,6 +15,7 @@ serde_json.workspace = true
 
 [dev-dependencies]
 kernelx-compiler = { path = "../kernelx-compiler" }
+kernelx-export = { path = "../kernelx-export" }
 kernelx-search = { path = "../kernelx-search" }
 kernelx-store = { path = "../kernelx-store" }
 kernelx-verify = { path = "../kernelx-verify" }

@@ -18,10 +18,21 @@ path = "src/main.rs"
 
 [dependencies]
 clap.workspace = true
+kernelx-bench = { path = "../kernelx-bench" }
+kernelx-compiler = { path = "../kernelx-compiler" }
 kernelx-core = { path = "../kernelx-core" }
+kernelx-cuda = { path = "../kernelx-cuda" }
+kernelx-export = { path = "../kernelx-export" }
 kernelx-hardware = { path = "../kernelx-hardware" }
+kernelx-search = { path = "../kernelx-search" }
+kernelx-store = { path = "../kernelx-store" }
+kernelx-verify = { path = "../kernelx-verify" }
 kernelx-workload = { path = "../kernelx-workload" }
+serde.workspace = true
 serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
 
 [lints]
 workspace = true
