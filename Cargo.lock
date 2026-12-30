@@ -255,6 +255,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "kernelx-verify"
+version = "0.1.0"
+dependencies = [
+ "kernelx-core",
+ "kernelx-cuda",
+ "kernelx-workload",
+ "serde",
+]
+
+[[package]]
 name = "kernelx-workload"
 version = "0.1.0"
 dependencies = [

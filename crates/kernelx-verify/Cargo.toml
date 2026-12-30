@@ -1,0 +1,17 @@
+[package]
+name = "kernelx-verify"
+description = "Independent numerical correctness arena, sentinel guards, adversarial inputs, and negative-fixture verification for KERNELX"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+kernelx-core = { path = "../kernelx-core" }
+kernelx-cuda = { path = "../kernelx-cuda" }
+kernelx-workload = { path = "../kernelx-workload" }
+serde.workspace = true
+
+[lints]
+workspace = true
