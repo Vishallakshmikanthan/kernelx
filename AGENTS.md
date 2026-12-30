@@ -44,10 +44,15 @@ Do **NOT** perform any of the following without Vishal's explicit approval:
 - Download large dependencies, datasets, or model weights.
 - Send source code or artifacts to external LLM APIs or spend money.
 - Execute untrusted or free-form LLM-generated GPU code, host code, Python, or shell commands.
-- Expose a network service or push/publish/tag commits to remote repositories (`git push`).
+- Expose a network service or publish release tags/packages publicly without review.
 - Mutate benchmark contracts, relax numerical tolerances, or fabricate/extrapolate GPU metrics.
 
-Make small, focused local git commits after each verified task.
+### Standing Git Commit & Push Policy (Approved by Owner)
+
+- **Atomic, separate commits:** Break work into small, focused, single-purpose commits (for example: lesson doc, failing tests, core implementation, CLI/tests, evidence/status sync) instead of one giant monolithic commit.
+- **Proper documentation in commits:** Use clear Conventional Commit headers (`feat(...)`, `test(...)`, `docs(...)`, `chore(...)`, `fix(...)`) plus concise bodies explaining *what* changed, *why*, and *which verification checks passed*.
+- **Push after every prompt:** After all required checks (`cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`) pass and the working tree is clean, push (`git push origin main`) to `https://github.com/Vishallakshmikanthan/kernelx.git` at the end of **every prompt**.
+- **Never push broken or secret-bearing commits:** Never push failing builds, unverified code, `.env` secrets, or private machine identifiers (GPU UUID, username, hostname).
 
 ---
 
