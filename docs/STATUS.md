@@ -1,7 +1,7 @@
 # KERNELX Project Status
 
 **Last updated:** 2026-12-31  
-**Current phase:** **P04 COMPLETE — Starting Phase P05 (`kernelx-bench` + `kernelx-profile`)**  
+**Current phase:** **P05 COMPLETE (REAL 100-SAMPLE RTX 5070 MICROBENCHMARKS RECORDED) — Starting Phase P06 (`kernelx-search` + `kernelx-store`)**  
 **Execution mode verified so far:** `real_gpu` (RTX 5070 Laptop GPU `sm_120` verified for P02 kernels, cuBLAS, and Compute Sanitizer; P05 microbenchmarks still `BLOCKED` until P05)
 
 ---
@@ -42,8 +42,8 @@
 |---|---|---|
 | `gpu_kernel_execution` | **VERIFIED (P02)** | Live RTX 5070 `sm_120` native CUBIN via NVRTC 13.5 on Driver 616.56 (CUDA UMD 13.4); `vector_add`, `fused_elementwise`, `swiglu`, `softmax`, `rmsnorm`, and `cuBLAS` SGEMM verified |
 | `compute_sanitizer_live_run` | **VERIFIED (P02-T04)** | `memcheck`, `racecheck`, `initcheck`, `synccheck` all passed (`0 errors`, `0 hazards`; `racecheck` caught and verified fix of real WAR race in `softmax_rowwise.cu`) |
-| `nsight_compute_hardware_counters` | **BLOCKED** | P05 kernel profiling + Windows hardware counter permission verification |
-| `gpu_microbenchmarking` | **BLOCKED** | P05 trusted CUDA-event timing harness |
+| `nsight_compute_hardware_counters` | **PARTIAL / BLOCKED (Admin)** | `kernelx-profile` NCU CSV parser & Roofline model verified; live Windows hardware counter collection requires elevated Administrator privileges |
+| `gpu_microbenchmarking` | **VERIFIED (P05 LIVE RTX 5070)** | 100-sample CUDA-event harness & interleaved A/B comparator verified in `evidence/p05/rtx5070_benchmark_suite.json` |
 
 ## Git / Remote Repository State
 

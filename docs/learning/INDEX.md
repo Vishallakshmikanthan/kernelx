@@ -39,12 +39,17 @@ Every numbered engineering task has a 14-section lesson written *before* coding 
 |---|---|---|---|
 | **P04-T01..T04** | Independent Correctness Arena, Adversarial Tests, and Negative Fixtures | **VERIFIED (LIVE GPU)** | `docs/learning/P04-T01-independent-correctness-arena.md` |
 
+## Phase P05 | Benchmark Laboratory and Profiler
+
+| Task | Topic | Status | Lesson File |
+|---|---|---|---|
+| **P05-T01..T04** | Trusted CUDA-Event Microbenchmark Harness and Roofline Profiler | **VERIFIED (LIVE GPU)** | `docs/learning/P05-T01-benchmark-harness-and-roofline.md` |
+
 ## Upcoming Phases
 
 | Phase | Focus | Priority | Status |
 |---|---|---|---|
-| **P05** | Trusted CUDA-event benchmark harness, baseline comparison, Nsight/roofline analysis | Mandatory | `IN PROGRESS` |
-| **P06** | Deterministic offline search (grid, random, evolutionary) with SQLite lineage & resume | Mandatory | `PLANNED` |
+| **P06** | Deterministic offline search (grid, random, evolutionary) with lineage & resume | Mandatory | `IN PROGRESS` |
 | **P07** | Fused ops, vectorization/warp reductions, developer CLI, export manifest, FERRUM ABI test | Mandatory (Flagship) | `PLANNED` |
 | **P08–P11** | Optional LLM proposals, Tensor Cores/low-precision, native Rust GPU, FlashAttention/KernelBench | Optional Research | `PLANNED` |
 | **P12** | Release engineering, reproducible benchmark report, case study, interview guide & textbook | Mandatory | `PLANNED` |

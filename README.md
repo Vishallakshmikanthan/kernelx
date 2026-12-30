@@ -20,7 +20,7 @@ KERNELX takes a mathematical GPU workload, searches a typed space of legal kerne
 | CUDA Driver API host runtime, 5 reviewed baseline kernels, cuBLAS SGEMM, Compute Sanitizer gate | P02-T01..T04 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-cuda/`, `kernels/cuda/`, `evidence/p02/`; native `sm_120` CUBIN bypasses 13.5/13.4 PTX skew; 0 errors/hazards across `memcheck`/`racecheck`/`initcheck`/`synccheck` |
 | NVRTC runtime compiler, typed templates (`WarpShuffle`/`SharedTree`/`float4`), SHA-256 atomic cache | P03-T01..T04 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-compiler/`, `evidence/p03/p03_compiler_gpu.txt`; cache hit/miss + 1-byte corruption rejection verified |
 | Independent correctness arena, sentinel guards, adversarial & negative GPU fixtures | P04-T01..T04 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-verify/`, `evidence/p04/p04_verify_arena.txt`; rejects partial-write, NaN, bias, input mutation, and softmax invariant bugs |
-| Trusted CUDA-event microbenchmark harness & Nsight roofline analysis | P05 | **BLOCKED** | `ncu` (`2026.4.1`) & `nsys` (`2026.5.2`) detected; zero GPU timings recorded in P00 |
+| Trusted CUDA-event microbenchmark harness (100 samples, interleaved A/B) & Roofline/NCU profiler | P05-T01..T04 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-bench/`, `crates/kernelx-profile/`, `evidence/p05/rtx5070_benchmark_suite.json` |
 | Deterministic offline search (grid, random, evolutionary) + SQLite lineage | P06 | **PLANNED** | Not yet implemented |
 | Flagship fused ops, developer CLI (`run`/`inspect`/`compare`/`export`), FERRUM ABI | P07 | **PLANNED** | Not yet implemented |
 
