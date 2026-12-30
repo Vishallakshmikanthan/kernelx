@@ -1,0 +1,11 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.17s
+     Running tests\cublas_gemm_gpu_tests.rs (target\debug\build\kernelx-cuda/46fe7509fa60c6b3\out\cublas_gemm_gpu_tests-46fe7509fa60c6b3.exe)
+
+running 1 test
+  PASS cublas sgemm 2x2x3 exact=[58,64,139,154] ms=99.8756
+  PASS cublas sgemm 127x129x65 max_abs_err=1.907e-6 ms=20.8471 (~0.1 GFLOP/s single launch)
+  PASS cublas sgemm 256x256x256 max_abs_err=4.768e-6 ms=3.1261 (~10.7 GFLOP/s single launch)
+test cublas_sgemm_matches_cpu_f64_gemm_on_worked_odd_and_square_shapes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+
