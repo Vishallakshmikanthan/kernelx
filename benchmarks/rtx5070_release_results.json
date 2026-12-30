@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "project": "KERNELX",
+  "release_tag": "v0.1.0-p12-complete",
+  "execution_mode": "real_gpu",
+  "hardware": {
+    "device_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "compute_capability": "12.0",
+    "target_arch": "sm_120",
+    "multiprocessor_count": 36,
+    "warp_size": 32,
+    "total_vram_mib": 8151,
+    "driver_version": "616.56",
+    "cuda_umd_version": "13.4",
+    "nvrtc_toolkit_version": "13.5",
+    "host_os": "Windows 11 x86_64 (WDDM)"
+  },
+  "verified_highlights": [
+    {
+      "phase": "P02",
+      "benchmark": "compute_sanitizer_four_tools",
+      "result": "0 errors, 0 hazards across memcheck, racecheck, initcheck, synccheck (caught & fixed 140 real WAR hazards in softmax_rowwise.cu)",
+      "evidence_path": "evidence/p02/compute_sanitizer_report.txt"
+    },
+    {
+      "phase": "P05",
+      "benchmark": "vector_add_1M_fp32_l2_resident",
+      "median_us": 8.92,
+      "effective_bandwidth_gbs": 1410.4,
+      "notes": "12.6 MB working set fits inside RTX 5070 L2 cache",
+      "evidence_path": "evidence/p05/rtx5070_benchmark_suite.json"
+    },
+    {
+      "phase": "P06",
+      "benchmark": "softmax_1024x4096_evolutionary_heldout_ab",
+      "baseline_median_us": 45.71,
+      "best_median_us": 42.21,
+      "speedup_ratio": 1.0828,
+      "effective_bandwidth_gbs": 794.9,
+      "verdict": "candidate_faster",
+      "evidence_path": "evidence/p06/rtx5070_search_comparison.json"
+    },
+    {
+      "phase": "P06",
+      "benchmark": "rmsnorm_2048x4096_dram_bound_dvfs_study",
+      "baseline_median_us_p5": 209.09,
+      "baseline_median_us_p4": 254.75,
+      "best_median_us_p4": 251.37,
+      "speedup_ratio": 1.0135,
+      "notes": "11001/9001 MHz = 1.222x memory clock drop matched 254.75/209.09 = 1.219x latency shift, proving pure DRAM bound",
+      "evidence_path": "evidence/p06/rtx5070_search_comparison.json"
+    },
+    {
+      "phase": "P07",
+      "benchmark": "fused_residual_rmsnorm_2048x4096_float4_vs_unfused",
+      "unfused_median_us": 486.18,
+      "fused_scalar_median_us": 402.78,
+      "fused_vec4_median_us": 397.39,
+      "speedup_vs_unfused": 1.2234,
+      "theoretical_roofline_ceiling": 1.25,
+      "roofline_efficiency_pct": 97.9,
+      "effective_bandwidth_gbs": 337.8,
+      "max_abs_error_vs_f64": 1.43e-6,
+      "ferrum_abi_consumer_max_abs_err": 4.77e-7,
+      "evidence_path": "evidence/p07/rtx5070_flagship_fusion.json"
+    },
+    {
+      "phase": "P09",
+      "benchmark": "tiled_sgemm_1024_vs_cublas13",
+      "tiled_median_us": 1148.0,
+      "tiled_gflops": 1870.7,
+      "cublas_median_us": 262.8,
+      "cublas_gflops": 8172.0,
+      "cublas_speedup_over_tiled": 4.37,
+      "max_abs_error": 6.87e-5,
+      "notes": "Honest measurement showing why register micro-tiling & async prefetch in cuBLAS beat 16x16 shared-memory tiling",
+      "evidence_path": "evidence/p09/rtx5070_gemm_dequant_study.json"
+    },
+    {
+      "phase": "P09",
+      "benchmark": "dequant_16M_int8_vs_packed_int4",
+      "int8_median_us": 287.4,
+      "int8_bw_gbs": 293.7,
+      "int4_median_us": 254.8,
+      "int4_bw_gbs": 298.3,
+      "max_abs_error": 0.0,
+      "evidence_path": "evidence/p09/rtx5070_gemm_dequant_study.json"
+    },
+    {
+      "phase": "P11",
+      "benchmark": "flash_attention_online_softmax_512x64_causal",
+      "median_us": 244.5,
+      "achieved_gflops": 137.5,
+      "hbm_score_bytes_saved": 2097152,
+      "max_abs_error_vs_f64": 1.19e-7,
+      "evidence_path": "evidence/p11/rtx5070_attention_and_pareto.json"
+    }
+  ],
+  "explicitly_blocked_items": [
+    {
+      "capability": "nsight_compute_live_hardware_counters",
+      "reason": "Windows GPU hardware performance counters require elevated Administrator privileges; NCU CSV parser & Roofline engine are verified offline."
+    },
+    {
+      "capability": "cutlass_fp8_headers",
+      "reason": "CUTLASS C++ SDK headers are not installed in this offline workspace."
+    },
+    {
+      "capability": "native_rust_gpu_nvptx64",
+      "reason": "Workspace pins stable rustc 1.101.0; nightly rustc + LLVM NVPTX backend intentionally excluded from stable workspace."
+    }
+  ]
+}
