@@ -1,0 +1,14 @@
+[workspace]
+
+[package]
+name = "kernelx-tiny-ir"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Isolated Phase P10 tiny SSA elementwise IR with constant folding, FMA fusion, DCE, and CUDA C++ lowering"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
