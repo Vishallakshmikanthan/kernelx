@@ -1,0 +1,73 @@
+{
+  "execution_mode": "real_gpu",
+  "device_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "target_arch": "sm_120",
+  "gemm_studies": [
+    {
+      "shape_mnk": [
+        512,
+        512,
+        512
+      ],
+      "tiled_median_us": 152.44799852371216,
+      "tiled_gflops": 1760.8329305697434,
+      "cublas_median_us": 88.639996945858,
+      "cublas_gflops": 3028.3784436946953,
+      "cublas_speedup_over_tiled": 1.71985563827161,
+      "tiled_vs_cublas_max_abs_err": 0.000034332275390625
+    },
+    {
+      "shape_mnk": [
+        1024,
+        1024,
+        1024
+      ],
+      "tiled_median_us": 1147.9520003000896,
+      "tiled_gflops": 1870.7085726917326,
+      "cublas_median_us": 262.7840042114258,
+      "cublas_gflops": 8172.048578239253,
+      "cublas_speedup_over_tiled": 4.368424188317384,
+      "tiled_vs_cublas_max_abs_err": 0.00006866455078125
+    }
+  ],
+  "dequant_studies": [
+    {
+      "format": "group_int8_g128",
+      "elements": 16777216,
+      "group_size": 128,
+      "compression_ratio_vs_fp32": 4.0,
+      "input_bytes": 17301504,
+      "output_bytes": 67108864,
+      "median_us": 287.4293327331543,
+      "effective_bw_gbs": 293.67346469946233,
+      "max_abs_err_vs_f64": 0.0
+    },
+    {
+      "format": "packed_int4_g128",
+      "elements": 16777216,
+      "group_size": 128,
+      "compression_ratio_vs_fp32": 8.0,
+      "input_bytes": 8912896,
+      "output_bytes": 67108864,
+      "median_us": 254.84800338745117,
+      "effective_bw_gbs": 298.30235665775416,
+      "max_abs_err_vs_f64": 0.0
+    }
+  ],
+  "cuda_graph_capture_status": "DOCUMENTED_RESEARCH_SCOPE: Driver API graph capture (cuStreamBeginCapture/cuGraphLaunch) requires separate Driver Graph FFI bindings; isolated behind optional research scope so core runtime stays minimal.",
+  "cutlass_fp8_status": "BLOCKED_EXTERNAL_SDK: CUTLASS C++ headers are not installed in this offline workspace; FP8/Tensor Core GEMM benchmarked via native cuBLAS 13 instead.",
+  "telemetry_before": {
+    "temperature_c": 51,
+    "graphics_clock_mhz": 0,
+    "memory_clock_mhz": 11001,
+    "power_draw_w": 13.93,
+    "pstate": "P2"
+  },
+  "telemetry_after": {
+    "temperature_c": 53,
+    "graphics_clock_mhz": 1485,
+    "memory_clock_mhz": 11001,
+    "power_draw_w": 31.56,
+    "pstate": "P2"
+  }
+}

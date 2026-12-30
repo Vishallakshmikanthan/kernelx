@@ -63,12 +63,18 @@ Every numbered engineering task has a 14-section lesson written *before* coding 
 |---|---|---|---|
 | **P08-T01** | `kernelx-propose` (Offline + Fail-Closed LLM Schema), `kernelx-worker` Lease, and `kernelx-controller` State Machine | **VERIFIED** | `docs/learning/P08-T01-proposals-worker-and-controller.md` |
 
+## Phase P09 | Tiled GEMM vs cuBLAS, Group-Quantized INT8/INT4 Dequantization, and CUDA Graphs
+
+| Task | Topic | Status | Lesson File |
+|---|---|---|---|
+| **P09-T01** | `16×16` Tiled SGEMM vs cuBLAS 13, Bit-Exact INT8/INT4 Dequantization, and CUDA Graph Scope | **VERIFIED (LIVE GPU)** | `docs/learning/P09-T01-tiled-gemm-dequant-and-graphs.md` |
+
 ## Upcoming Phases
 
 | Phase | Focus | Priority | Status |
 |---|---|---|---|
-| **P09** | Tiled shared-memory GEMM vs cuBLAS, INT8/INT4 dequantization, CUDA Graphs | Optional Research | `IN PROGRESS` |
-| **P10–P11** | Tiny SSA IR lowering & Rust GPU study, FlashAttention online softmax, KernelBench, Pareto | Optional Research | `PLANNED` |
+| **P10** | Tiny SSA elementwise IR lowering (`experiments/mlir/`) & native Rust GPU study (`experiments/cuda-rust/`) | Optional Research | `IN PROGRESS` |
+| **P11** | FlashAttention-style online softmax (live GPU), KernelBench schema adapter, Pareto study | Optional Research | `PLANNED` |
 | **P12** | Release engineering, reproducible benchmark report, case study, interview guide & textbook | Mandatory | `PLANNED` |
 
 ## Reference Documents

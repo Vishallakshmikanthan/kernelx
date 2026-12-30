@@ -1,8 +1,8 @@
 # KERNELX Project Status
 
 **Last updated:** 2026-12-31  
-**Current phase:** **P08 COMPLETE (ALL 15 CORE DAG CRATES BUILT & VERIFIED) — Starting Phase P09 (Tiled GEMM vs cuBLAS, INT8/INT4 Dequantization, CUDA Graphs)**  
-**Execution mode verified so far:** `real_gpu` (RTX 5070 Laptop GPU `sm_120` verified through P07 + full P08 15-crate control-plane verified with 70/70 tests)
+**Current phase:** **P09 COMPLETE (LIVE RTX 5070 TILED GEMM vs cuBLAS 13 & BIT-EXACT INT8/INT4 DEQUANT VERIFIED) — Starting Phase P10 (Tiny SSA IR Lowering & Native Rust GPU Study)**  
+**Execution mode verified so far:** `real_gpu` (RTX 5070 Laptop GPU `sm_120` verified through P09: tiled SGEMM `1.87 TFLOP/s` vs cuBLAS `8.17 TFLOP/s`, bit-exact INT8/INT4 dequantization at `~298 GB/s`)
 
 ---
 
@@ -49,4 +49,4 @@
 
 - Git repository on branch `main` synced with `https://github.com/Vishallakshmikanthan/kernelx.git`.
 - Owner standing policy (`AGENTS.md` §3): commit work as small, atomic, well-documented commits and push to `origin/main` after every verified prompt.
-- Next active phase: **`P09` (Tiled shared-memory GEMM vs cuBLAS 13 live RTX 5070, INT8/INT4 dequantization, CUDA Graph study)**.
+- Next active phase: **`P10` (Isolated SSA elementwise IR optimization/lowering in `experiments/mlir/` + native Rust GPU research study in `experiments/cuda-rust/`)**.
