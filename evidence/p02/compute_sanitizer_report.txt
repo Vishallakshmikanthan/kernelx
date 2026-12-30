@@ -1,0 +1,32 @@
+=== compute-sanitizer --tool memcheck ===
+EXIT_CODE=0
+========= COMPUTE-SANITIZER
+running 2 tests
+test gpu_elementwise_and_swiglu_match_f64_reference ... ok
+test gpu_softmax_and_rmsnorm_match_f64_reference_on_odd_and_wide_rows ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.27s
+========= ERROR SUMMARY: 0 errors
+=== compute-sanitizer --tool racecheck ===
+EXIT_CODE=0
+========= COMPUTE-SANITIZER
+running 2 tests
+test gpu_elementwise_and_swiglu_match_f64_reference ... ok
+test gpu_softmax_and_rmsnorm_match_f64_reference_on_odd_and_wide_rows ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.64s
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+=== compute-sanitizer --tool initcheck ===
+EXIT_CODE=0
+========= COMPUTE-SANITIZER
+running 2 tests
+test gpu_elementwise_and_swiglu_match_f64_reference ... ok
+test gpu_softmax_and_rmsnorm_match_f64_reference_on_odd_and_wide_rows ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.21s
+========= ERROR SUMMARY: 0 errors
+=== compute-sanitizer --tool synccheck ===
+EXIT_CODE=0
+========= COMPUTE-SANITIZER
+running 2 tests
+test gpu_elementwise_and_swiglu_match_f64_reference ... ok
+test gpu_softmax_and_rmsnorm_match_f64_reference_on_odd_and_wide_rows ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.21s
+========= ERROR SUMMARY: 0 errors
