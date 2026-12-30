@@ -1,0 +1,8 @@
+# Enforce consistent LF line endings so content-addressed SHA-256 digests are bit-identical across Windows and Linux CI.
+* text=auto eol=lf
+*.json text eol=lf
+*.rs text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Vishallakshmikanthan/kernelx/schemas/benchmark_manifest.schema.json",
+  "title": "KERNELX BenchmarkManifest (v1)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "phase",
+    "execution_mode",
+    "machine_manifest_path",
+    "machine_manifest_sha256",
+    "benchmarks"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "phase": { "type": "string" },
+    "execution_mode": {
+      "type": "string",
+      "enum": ["cpu_probe_only", "cpu_simulation", "real_gpu"]
+    },
+    "machine_manifest_path": { "type": "string" },
+    "machine_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "benchmarks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "op",
+          "status",
+          "execution_mode",
+          "measured_samples",
+          "median_device_latency_us",
+          "notes"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "op": { "type": "string" },
+          "status": { "enum": ["AVAILABLE", "WARN", "UNAVAILABLE", "BLOCKED"] },
+          "execution_mode": { "enum": ["cpu_probe_only", "cpu_simulation", "real_gpu"] },
+          "measured_samples": { "type": "integer", "minimum": 0 },
+          "median_device_latency_us": { "type": ["integer", "null"], "minimum": 0 },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Vishallakshmikanthan/kernelx/schemas/machine_manifest.schema.json",
+  "title": "KERNELX MachineManifest (v1)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_utc_epoch_s",
+    "execution_mode",
+    "privacy_redactions",
+    "host",
+    "gpus",
+    "toolchain",
+    "checks",
+    "blocked_capabilities",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "generated_utc_epoch_s": { "type": "integer", "minimum": 0 },
+    "execution_mode": {
+      "type": "string",
+      "enum": ["cpu_probe_only", "cpu_simulation", "real_gpu"]
+    },
+    "privacy_redactions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "host": {
+      "type": "object",
+      "required": ["os", "arch"],
+      "properties": {
+        "os": { "type": "string" },
+        "arch": { "type": "string" },
+        "os_detail": { "type": ["string", "null"] },
+        "cpu_model": { "type": ["string", "null"] },
+        "logical_cpus": { "type": ["integer", "null"] },
+        "total_memory_mib": { "type": ["integer", "null"] },
+        "free_memory_mib": { "type": ["integer", "null"] }
+      }
+    },
+    "gpus": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "driver_version"],
+        "not": { "required": ["uuid"] },
+        "properties": {
+          "name": { "type": "string" },
+          "driver_version": { "type": "string" },
+          "compute_capability": { "type": ["string", "null"] },
+          "memory_total_mib": { "type": ["integer", "null"] },
+          "memory_free_mib": { "type": ["integer", "null"] },
+          "memory_used_mib": { "type": ["integer", "null"] },
+          "driver_model": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "status", "summary", "detail"],
+        "properties": {
+          "id": { "type": "string" },
+          "category": { "type": "string" },
+          "status": { "enum": ["AVAILABLE", "WARN", "UNAVAILABLE", "BLOCKED"] },
+          "summary": { "type": "string" },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "blocked_capabilities": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

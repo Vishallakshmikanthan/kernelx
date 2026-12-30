@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc_epoch_s": 1798654369,
+  "generated_utc_epoch_s": 1798654762,
   "execution_mode": "cpu_probe_only",
   "privacy_redactions": [
     "gpu_uuid",
@@ -14,7 +14,7 @@
     "cpu_model": "Intel(R) Core(TM) Ultra 7 255HX",
     "logical_cpus": 20,
     "total_memory_mib": 32189,
-    "free_memory_mib": 9716
+    "free_memory_mib": 8855
   },
   "gpus": [
     {
@@ -29,8 +29,8 @@
       "memory_free_mib": 7891,
       "memory_used_mib": 0,
       "driver_model": "WDDM",
-      "temperature_c": 51,
-      "power_draw_w": 6.77,
+      "temperature_c": 50,
+      "power_draw_w": 11.66,
       "max_graphics_clock_mhz": 3090,
       "max_memory_clock_mhz": 12001
     }

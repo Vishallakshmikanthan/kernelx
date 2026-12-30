@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "op": "softmax",
+  "dtype": "fp32",
+  "shape": [1, 4],
+  "input": [1.0, 2.0, 3.0, 4.0],
+  "expected_output": [0.032058604, 0.08714432, 0.23688282, 0.64391428],
+  "atol": 1e-5,
+  "rtol": 1e-5
+}

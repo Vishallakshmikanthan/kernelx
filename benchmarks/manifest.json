@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "phase": "P00",
+  "execution_mode": "cpu_probe_only",
+  "machine_manifest_path": "evidence/p00/machine_manifest.json",
+  "machine_manifest_sha256": "3761455c75b7c669c390745e785b1c07080e441ad83c69712bdc9409f26e9f3a",
+  "benchmarks": [
+    {
+      "id": "vector_add_baseline",
+      "op": "vector_add",
+      "status": "BLOCKED",
+      "execution_mode": "cpu_probe_only",
+      "measured_samples": 0,
+      "median_device_latency_us": null,
+      "notes": "No GPU kernel runtime or CUDA-event timing harness implemented in P00; requires P02 and P05."
+    },
+    {
+      "id": "softmax_baseline",
+      "op": "softmax",
+      "status": "BLOCKED",
+      "execution_mode": "cpu_probe_only",
+      "measured_samples": 0,
+      "median_device_latency_us": null,
+      "notes": "No GPU kernel runtime or CUDA-event timing harness implemented in P00; requires P02 and P05."
+    },
+    {
+      "id": "rmsnorm_baseline",
+      "op": "rms_norm",
+      "status": "BLOCKED",
+      "execution_mode": "cpu_probe_only",
+      "measured_samples": 0,
+      "median_device_latency_us": null,
+      "notes": "No GPU kernel runtime or CUDA-event timing harness implemented in P00; requires P02 and P05."
+    }
+  ]
+}

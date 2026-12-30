@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "id": "vector_add_small",
+      "op": "vector_add",
+      "path": "vector_add_small.json",
+      "dtype": "fp32",
+      "sha256": "61ad43b6b56da9899b0aa85166aaf9c110f81b0b089d7587402dbc0551c60c3a",
+      "description": "4-element deterministic fp32 vector addition fixture with negative and fractional values"
+    },
+    {
+      "id": "softmax_small",
+      "op": "softmax",
+      "path": "softmax_small.json",
+      "dtype": "fp32",
+      "sha256": "86f884842dcaa78b4f2ddf35e206415f6d9a558cc01e670b74ab345731b924ae",
+      "description": "1x4 deterministic fp32 stable row-wise softmax fixture"
+    },
+    {
+      "id": "rmsnorm_small",
+      "op": "rms_norm",
+      "path": "rmsnorm_small.json",
+      "dtype": "fp32",
+      "sha256": "2df88ed1956e72da7107af2a9615fb5efd8b47d8152aa1ce4eb7b22078b8dfc2",
+      "description": "1x4 deterministic fp32 RMSNorm fixture with non-uniform weights and epsilon=1e-5"
+    }
+  ]
+}

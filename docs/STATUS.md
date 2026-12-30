@@ -1,0 +1,50 @@
+# KERNELX Project Status
+
+**Last updated:** 2026-12-30  
+**Current phase:** **P00 — Phase Gate Reached (awaiting explicit owner approval before P01)**  
+**Execution mode verified so far:** `cpu_probe_only` (zero GPU kernels compiled or executed yet)
+
+---
+
+## Phase P00 Summary
+
+| Task | Scope | Status | Evidence |
+|---|---|---|---|
+| **P00-T01** | Environment probe, GPU execution fundamentals, CPU-safe `kernelx doctor` CLI | **VERIFIED** (CPU probe) | `crates/kernelx-hardware/`, `crates/kernelx-cli/`, `evidence/p00/machine_manifest.json`, `evidence/p00/doctor_human.txt`, `docs/learning/P00-T01-environment-and-doctor.md` |
+| **P00-T02** | Modular Cargo workspace, `kernelx-core` typed errors & checked limits, DAG guard, CPU CI, ADRs, glossary, architecture | **VERIFIED** | `crates/kernelx-core/`, `.github/workflows/ci.yml`, `docs/adr/ADR-0001..0003`, `docs/GLOSSARY.md`, `docs/ARCHITECTURE.md`, `docs/learning/P00-T02-workspace-errors-and-ci.md` |
+| **P00-T03** | Versioned schemas, Threat Model, Benchmark Protocol, evidence manifest, deterministic & corruption fixtures | **VERIFIED** | `schemas/`, `docs/THREAT_MODEL.md`, `docs/BENCHMARK_PROTOCOL.md`, `benchmarks/manifest.json`, `tests/fixtures/`, `docs/learning/P00-T03-schemas-threat-model-and-fixtures.md` |
+
+## Hardware & Environment Facts Observed (2026-12-30)
+
+- **Host OS:** Microsoft Windows 11 Home Single Language `10.0.26300` (`x86_64`), WDDM driver model. (`WARN`: primary spec target is Linux; WSL2 currently has only `docker-desktop` Stopped, no interactive Linux distro.)
+- **CPU / RAM:** Intel Core Ultra 7 255HX (20 logical cores), 32,189 MiB total RAM.
+- **GPU:** NVIDIA GeForce RTX 5070 Laptop GPU, compute capability `12.0` (`sm_120`), 8,151 MiB total VRAM.
+- **Driver vs CUDA Toolkit (`WARN`):**
+  - GPU Driver `616.56` reports **`CUDA UMD Version: 13.4`**.
+  - Installed CUDA Toolkit reports **`nvcc release 13.5, V13.5.79`** (`nvrtc64_130_0.dll`, `cublas64_13.dll`, `nvrtc.h` present).
+  - **Action needed before P02/P03 GPU execution:** Test PTX/cubin loading compatibility on this driver, or obtain owner approval before upgrading driver / aligning CUDA toolkit version.
+- **Host C++ Compiler (`WARN`):** Visual Studio 18 BuildTools (`MSVC 14.51.36231`) installed on disk, not on default `PATH`.
+- **Profilers & Sanitizer:** `ncu` 2026.4.1 (on PATH), `compute-sanitizer` 2026.4.0 (on PATH), `nsys` 2026.5.2 (installed, not on PATH).
+- **Rust Toolchain:** `rustc 1.101.0`, `cargo 1.101.0`, `rustfmt 1.12.0`, `clippy 0.1.101` (pinned in `rust-toolchain.toml` + `Cargo.lock`).
+- **Optional PyTorch Oracle:** Default `python` (3.14.6) has no PyTorch; secondary Python 3.13.14 has `torch 2.12.0.dev20260408+cu128` (`cuda=True`).
+
+## Explicitly BLOCKED Capabilities (Zero Fake GPU Claims)
+
+| Capability | Status | Unblocking Phase / Requirement |
+|---|---|---|
+| `gpu_kernel_execution` | **BLOCKED** | P02 Rust CUDA Driver FFI + reviewed kernels + driver/toolkit compatibility check |
+| `compute_sanitizer_live_run` | **BLOCKED** | P02/P04 compiled CUDA binaries + live memcheck/racecheck execution |
+| `nsight_compute_hardware_counters` | **BLOCKED** | P05 kernel profiling + Windows hardware counter permission verification |
+| `gpu_microbenchmarking` | **BLOCKED** | P05 trusted CUDA-event timing harness |
+
+## Git / Remote Repository State
+
+- Local Git repository initialized on branch `main` with remote `origin` pointing to `https://github.com/Vishallakshmikanthan/kernelx.git`.
+- **Remote push (`git push`) has NOT been executed** per the owner approval guardrail (`AGENTS.md` §3). Ready to push once Vishal approves.
+
+## Next Gate Action
+
+Wait for Vishal to:
+1. Review the P00 lessons and explain the control-plane vs GPU-worker data flow in his own words.
+2. Confirm whether he wants to push the local P00 commits to `origin/main`.
+3. Explicitly approve starting **Phase P01 (Workload Contract and Reference Mathematics)**.

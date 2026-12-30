@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Vishallakshmikanthan/kernelx/schemas/fixture_manifest.schema.json",
+  "title": "KERNELX FixtureManifest v1",
+  "type": "object",
+  "required": ["schema_version", "fixtures"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "fixtures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "op", "path", "dtype", "sha256", "description"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "op": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "dtype": { "enum": ["fp16", "bf16", "fp32", "fp64", "int8", "int32"] },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}
