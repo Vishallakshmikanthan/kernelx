@@ -27,12 +27,17 @@ Every numbered engineering task has a 14-section lesson written *before* coding 
 | **P02-T03** | Trusted cuBLAS GEMM Baseline and Row-Major vs Column-Major Layouts | **VERIFIED (LIVE GPU)** | `docs/learning/P02-T03-cublas-gemm-and-layouts.md` |
 | **P02-T04** | Device Memory Lifecycle, Driver Error Mapping, and Compute Sanitizer Gate | **VERIFIED (LIVE GPU)** | `docs/learning/P02-T04-memory-lifecycle-and-compute-sanitizer.md` |
 
+## Phase P03 | Runtime Compiler and Experiment Artifacts
+
+| Task | Topic | Status | Lesson File |
+|---|---|---|---|
+| **P03-T01..T04** | Runtime NVRTC Compiler, Typed Templates, Content-Addressed Cache, and Worker Protocol | **VERIFIED (LIVE GPU)** | `docs/learning/P03-T01-nvrtc-compiler-and-ptx-cubin.md` |
+
 ## Upcoming Phases
 
 | Phase | Focus | Priority | Status |
 |---|---|---|---|
-| **P03** | NVRTC runtime compiler, typed templates, content-addressed cache, compile workers | Mandatory | `IN PROGRESS` |
-| **P04** | Independent correctness arena, randomized/adversarial tests, PyTorch oracle, sanitizer gate | Mandatory | `BLOCKED` |
+| **P04** | Independent correctness arena, randomized/adversarial tests, PyTorch oracle, sanitizer gate | Mandatory | `IN PROGRESS` |
 | **P05** | Trusted CUDA-event benchmark harness, baseline comparison, Nsight/roofline analysis | Mandatory | `BLOCKED` |
 | **P06** | Deterministic offline search (grid, random, evolutionary) with SQLite lineage & resume | Mandatory | `PLANNED` |
 | **P07** | Fused ops, vectorization/warp reductions, developer CLI, export manifest, FERRUM ABI test | Mandatory (Flagship) | `PLANNED` |
