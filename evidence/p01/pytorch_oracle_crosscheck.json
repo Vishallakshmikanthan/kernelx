@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "oracle": "pytorch 2.12.0.dev20260408+cu128",
+  "cuda_available": true,
+  "torch_cuda_version": "12.8",
+  "execution_device": "cpu_float64_oracle",
+  "checks": [
+    {
+      "id": "vector_add_small",
+      "max_abs_err": 0.0,
+      "pass": true
+    },
+    {
+      "id": "softmax_small",
+      "max_abs_err": 4.757232663354927e-09,
+      "pass": true
+    },
+    {
+      "id": "rmsnorm_small",
+      "max_abs_err": 1.8316650418626068e-08,
+      "pass": true
+    },
+    {
+      "id": "softmax_extreme_logits",
+      "max_abs_err": 1.1102230246251565e-16,
+      "pass": true
+    },
+    {
+      "id": "fused_elementwise_silu",
+      "max_abs_err": 0.0,
+      "pass": true
+    },
+    {
+      "id": "swiglu_analytical",
+      "max_abs_err": 0.0,
+      "pass": true
+    }
+  ]
+}
