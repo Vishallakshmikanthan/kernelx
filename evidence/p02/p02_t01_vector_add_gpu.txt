@@ -1,0 +1,28 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.03s
+     Running unittests src\lib.rs (target\debug\build\kernelx-cuda/ec593709461b5df0\out\kernelx_cuda-ec593709461b5df0.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\vector_add_gpu_tests.rs (target\debug\build\kernelx-cuda/3188d9a1062b2d93\out\vector_add_gpu_tests-3188d9a1062b2d93.exe)
+
+running 2 tests
+test cpu_safe_allocation_budget_enforces_cap_and_overflow ... ok
+LIVE GPU: NVIDIA GeForce RTX 5070 Laptop GPU | CC 12.0 (sm_120) | SMs=36 | warp=32 | free=7013 MiB / total=8123 MiB
+NVRTC Cubin target=sm_120 nvrtc=13.5 size=5546 bytes
+  PASS vector_add n=4       block=4   max_abs_err=0.000e0 single_launch_ms=0.0333
+  PASS vector_add n=10      block=4   max_abs_err=0.000e0 single_launch_ms=0.0319
+  PASS vector_add n=1023    block=256 max_abs_err=0.000e0 single_launch_ms=0.0326
+  PASS vector_add n=65536   block=256 max_abs_err=0.000e0 single_launch_ms=0.0258
+  PASS vector_add n=1048576 block=256 max_abs_err=0.000e0 single_launch_ms=0.0447
+test gpu_vector_add_matches_f64_cpu_reference_on_small_odd_and_large_inputs ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+   Doc-tests kernelx_cuda
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
