@@ -60,6 +60,9 @@ extern "C" __global__ void softmax_rowwise_f32(
     }
     __syncthreads();
     float row_max = shared[0];
+    // Barrier required before reusing `shared[]` in Pass 2 to prevent a WAR race
+    // where Warp 0 writes `shared[0] = local_sum` before slower warps read `row_max`.
+    __syncthreads();
 
     // Pass 2: accumulate sum of shifted exponentials.
     float local_sum = 0.0f;
