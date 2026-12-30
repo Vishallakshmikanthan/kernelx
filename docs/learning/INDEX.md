@@ -10,11 +10,18 @@ Every numbered engineering task has a 14-section lesson written *before* coding 
 | **P00-T02** | Modular Cargo Workspace, Typed Errors, Checked Limits, and CI | **VERIFIED** | `docs/learning/P00-T02-workspace-errors-and-ci.md` |
 | **P00-T03** | Benchmark Schemas, Evidence Tracking, Threat Model, and Deterministic Fixtures | **VERIFIED** | `docs/learning/P00-T03-schemas-threat-model-and-fixtures.md` |
 
-## Upcoming Phases (Not Started — Awaiting Phase Gates)
+## Phase P01 | Workload Contract and Reference Mathematics
+
+| Task | Topic | Status | Lesson File |
+|---|---|---|---|
+| **P01-T01** | Workload Schema and Validated Tensor Metadata | **VERIFIED** | `docs/learning/P01-T01-workload-schema-and-tensor-metadata.md` |
+| **P01-T02** | Independent CPU Reference Mathematics & Oracle Cross-Check | **PLANNED (NEXT)** | *(Pending)* |
+| **P01-T03** | Workload Registry, Deterministic Fixture Generator & Tolerance Policy | **PLANNED** | *(Pending)* |
+
+## Upcoming Phases
 
 | Phase | Focus | Priority | Status |
 |---|---|---|---|
-| **P01** | Workload contracts, checked tensor metadata, CPU reference math, fixture generator | Mandatory | `PLANNED` (awaiting P00 gate approval) |
 | **P02** | Rust CUDA host runtime, vector-add, elementwise, softmax, RMSNorm baselines, sanitizer | Mandatory | `BLOCKED` (requires P01 + GPU driver/toolkit verification) |
 | **P03** | NVRTC runtime compiler, typed templates, content-addressed cache, compile workers | Mandatory | `BLOCKED` |
 | **P04** | Independent correctness arena, randomized/adversarial tests, PyTorch oracle, sanitizer gate | Mandatory | `BLOCKED` |

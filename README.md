@@ -4,7 +4,7 @@
 
 KERNELX takes a mathematical GPU workload, searches a typed space of legal kernel configurations, compiles candidate CUDA kernels, verifies numerical correctness against an independent reference, measures real hardware latency under a fixed protocol, and exports a reproducible verified artifact. Core optimization runs completely offline without an LLM.
 
-> **Current Phase:** `P00` (Environment & Engineering Foundations — CPU control plane verified; GPU execution, compilation, sanitizer runs, and benchmarking remain `BLOCKED` until Phases P02–P05). No GPU benchmarks have been claimed or fabricated.
+> **Current Phase:** `P01` in progress (`P01-T01` verified; next unfinished task: `P01-T02`). GPU execution, compilation, sanitizer runs, and benchmarking remain `BLOCKED` until Phases P02–P05. No GPU benchmarks have been claimed or fabricated.
 
 ---
 
@@ -15,7 +15,8 @@ KERNELX takes a mathematical GPU workload, searches a typed space of legal kerne
 | Read-only host/GPU/CUDA/toolchain probe (`kernelx doctor [--json]`) | P00-T01 | **VERIFIED (CPU)** | Probed RTX 5070 Laptop GPU (`cc 12.0`), flagged CUDA 13.5 vs driver 13.4 mismatch; see `evidence/p00/machine_manifest.json` |
 | Modular Cargo workspace, typed errors, checked limits, SHA-256 digests, DAG check | P00-T02 | **VERIFIED (CPU)** | `cargo fmt`, `cargo clippy -D warnings`, `cargo test --workspace` pass offline |
 | Versioned JSON schemas, threat model, benchmark protocol, deterministic & corruption fixtures | P00-T03 | **VERIFIED (CPU)** | SHA-256 manifest + corruption fail-closed integration tests pass |
-| Workload contracts & CPU reference math (vector add, softmax, RMSNorm) | P01 | **PLANNED** | Awaiting owner approval at P00 gate |
+| Workload schema, validated `TensorMeta`, checked strides/spans, strict YAML/JSON parser | P01-T01 | **VERIFIED (CPU)** | `crates/kernelx-workload/`, `workloads/rmsnorm_small.yaml`; 24 workspace tests pass |
+| Independent CPU reference math & deterministic fixture generator | P01-T02..T03 | **PLANNED** | Next unfinished task: `P01-T02` |
 | CUDA Driver API host runtime & reviewed baseline kernels | P02 | **BLOCKED** | Not yet implemented; requires verifying CUDA 13.5 toolkit vs 13.4 driver compatibility |
 | NVRTC runtime compiler & content-addressed build cache | P03 | **BLOCKED** | Not yet implemented |
 | Independent correctness arena & live Compute Sanitizer gate | P04 | **BLOCKED** | CLI detected (`2026.4.0.0`), live GPU run not executed |
@@ -42,7 +43,7 @@ cargo run -p kernelx-cli -- doctor --json
 
 - [AGENTS.md](AGENTS.md) — Engineering and teaching contract
 - [docs/STATUS.md](docs/STATUS.md) — Living task status, verified outputs, and blocked gates
-- [docs/learning/INDEX.md](docs/learning/INDEX.md) — Engineering textbook index (lessons `P00-T01` through `P00-T03`)
+- [docs/learning/INDEX.md](docs/learning/INDEX.md) — Engineering textbook index (lessons `P00-T01` through `P01-T01`)
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Workspace crate DAG and module boundaries
 - [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) — Trust boundaries and untrusted candidate GPU risks
 - [docs/BENCHMARK_PROTOCOL.md](docs/BENCHMARK_PROTOCOL.md) — Numerical verification and timing honesty rules

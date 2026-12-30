@@ -1,18 +1,26 @@
 # KERNELX Project Status
 
 **Last updated:** 2026-12-30  
-**Current phase:** **P00 — Phase Gate Reached (awaiting explicit owner approval before P01)**  
-**Execution mode verified so far:** `cpu_probe_only` (zero GPU kernels compiled or executed yet)
+**Current phase:** **P01 — In Progress (`P01-T01` VERIFIED; next unfinished task: `P01-T02`)**  
+**Execution mode verified so far:** `cpu_probe_only` / `cpu_reference_contracts` (zero GPU kernels compiled or executed yet)
 
 ---
 
-## Phase P00 Summary
+## Phase P00 Summary (COMPLETE)
 
 | Task | Scope | Status | Evidence |
 |---|---|---|---|
 | **P00-T01** | Environment probe, GPU execution fundamentals, CPU-safe `kernelx doctor` CLI | **VERIFIED** (CPU probe) | `crates/kernelx-hardware/`, `crates/kernelx-cli/`, `evidence/p00/machine_manifest.json`, `evidence/p00/doctor_human.txt`, `docs/learning/P00-T01-environment-and-doctor.md` |
 | **P00-T02** | Modular Cargo workspace, `kernelx-core` typed errors & checked limits, DAG guard, CPU CI, ADRs, glossary, architecture | **VERIFIED** | `crates/kernelx-core/`, `.github/workflows/ci.yml`, `docs/adr/ADR-0001..0003`, `docs/GLOSSARY.md`, `docs/ARCHITECTURE.md`, `docs/learning/P00-T02-workspace-errors-and-ci.md` |
 | **P00-T03** | Versioned schemas, Threat Model, Benchmark Protocol, evidence manifest, deterministic & corruption fixtures | **VERIFIED** | `schemas/`, `docs/THREAT_MODEL.md`, `docs/BENCHMARK_PROTOCOL.md`, `benchmarks/manifest.json`, `tests/fixtures/`, `docs/learning/P00-T03-schemas-threat-model-and-fixtures.md` |
+
+## Phase P01 Summary (IN PROGRESS)
+
+| Task | Scope | Status | Evidence |
+|---|---|---|---|
+| **P01-T01** | Workload schema, validated tensor metadata (`TensorMeta`), checked strides/spans, domain rules, strict JSON/YAML parsers | **VERIFIED** | `crates/kernelx-workload/`, `workloads/rmsnorm_small.yaml`, `docs/learning/P01-T01-workload-schema-and-tensor-metadata.md` (24 workspace tests pass) |
+| **P01-T02** | Independent CPU reference mathematics (`vector_add`, `fused_elementwise`, stable `softmax`, `rms_norm`) & optional PyTorch cross-check | **PLANNED (NEXT)** | Pending |
+| **P01-T03** | Workload registry, deterministic fixture generator, per-op dtype tolerances & non-finite/mask policies | **PLANNED** | Pending |
 
 ## Hardware & Environment Facts Observed (2026-12-30)
 
@@ -39,13 +47,6 @@
 
 ## Git / Remote Repository State
 
-- Git repository initialized on branch `main` with remote `origin` at `https://github.com/Vishallakshmikanthan/kernelx.git`.
+- Git repository on branch `main` synced with `https://github.com/Vishallakshmikanthan/kernelx.git`.
 - Owner standing policy (`AGENTS.md` §3): commit work as small, atomic, well-documented commits and push to `origin/main` after every verified prompt.
-- P00 commits pushed to `origin/main`.
-
-## Next Gate Action
-
-Wait for Vishal to:
-1. Review the P00 lessons and explain the control-plane vs GPU-worker data flow in his own words.
-2. Confirm whether he wants to push the local P00 commits to `origin/main`.
-3. Explicitly approve starting **Phase P01 (Workload Contract and Reference Mathematics)**.
+- Next scheduled overnight tick should pick up **`P01-T02`**.

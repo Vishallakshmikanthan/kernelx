@@ -1,6 +1,6 @@
 # KERNELX System Architecture
 
-> **Status (P00):** Control-plane foundations (`kernelx-core`, `kernelx-hardware`, `kernelx-cli`) are implemented and verified on CPU. GPU execution, runtime compilation, verification arena, benchmarking, and search crates are planned for Phases P01–P07.
+> **Status (P01-T01):** Control-plane foundations (`kernelx-core`, `kernelx-workload`, `kernelx-hardware`, `kernelx-cli`) are implemented and verified on CPU. CPU reference math (`P01-T02`), GPU execution, runtime compilation, verification arena, benchmarking, and search crates follow in `P01-T02`–`P07`.
 
 ## 1. Core Architectural Principle
 
@@ -13,7 +13,7 @@ flowchart TD
   CORE["kernelx-core [P00 VERIFIED]\n(errors, IDs, DType, Shape, limits, SHA-256, schemas)"]
   HW["kernelx-hardware [P00 VERIFIED]\n(read-only host/GPU/CUDA/toolchain probe)"]
 
-  WK["kernelx-workload [P01]"]
+  WK["kernelx-workload [P01-T01 VERIFIED]\n(workload contracts, validated TensorMeta, strict JSON/YAML)"]
   SEARCH["kernelx-search [P06]"]
   STORE["kernelx-store [P06]"]
   CUDA["kernelx-cuda [P02]"]
@@ -24,10 +24,10 @@ flowchart TD
   CLI --> CORE
   CLI --> HW
   HW --> CORE
+  WK --> CORE
 
   CLI -.-> CTRL
   CTRL -.-> WK & SEARCH & STORE & COMP & VER & BENCH
-  WK -.-> CORE
   SEARCH -.-> CORE
   STORE -.-> CORE
   CUDA -.-> CORE
@@ -45,6 +45,7 @@ Solid arrows show crates implemented and verified in **P00**. Dashed arrows show
 | Crate | Role | Allowed Dependencies | Forbidden Dependencies | `unsafe` Policy |
 |---|---|---|---|---|
 | `kernelx-core` | Typed errors (`KernelxError`), validated `Shape`/`DType`/`RunId`/`CandidateId`, checked `ResourceLimits` & `LaunchDims`, `Sha256Digest`, versioned schemas | `serde`, `serde_json`, `sha2`, `thiserror` | CUDA, NVRTC, NVML, SQLite, Tokio, subprocesses, higher crates | `forbid` |
+| `kernelx-workload` | Versioned `WorkloadSpec`, checked contiguous/strided `TensorMeta`, `InputDomain`, and strict JSON/YAML parsers | `kernelx-core`, `serde`, `serde_json` | CUDA, NVRTC, NVML, SQLite, Tokio, subprocesses | `forbid` |
 | `kernelx-hardware` | Read-only host/GPU/CUDA/profiler/compiler probe with `ProbeRunner` dependency injection; omits GPU UUIDs/usernames | `kernelx-core`, `serde` | Direct GPU kernel launches, system modification, SQLite | `forbid` (future `cuda` feature isolated) |
 | `kernelx-cli` | User-facing CLI (`kernelx doctor [--json]`) with opt-in `cuda` and `experimental` feature gates | `kernelx-core`, `kernelx-hardware`, `clap`, `serde_json` | Raw CUDA FFI, arbitrary shell execution | `forbid` |
 
