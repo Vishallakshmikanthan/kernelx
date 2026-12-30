@@ -8,6 +8,7 @@ use kernelx_core::{DType, KernelxError, ResourceLimits, Result, Shape};
 use serde::{Deserialize, Serialize};
 
 pub mod reference;
+pub mod registry;
 
 /// Memory layout contract for a workload tensor.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
