@@ -246,6 +246,73 @@ pub fn ref_fused_residual_rmsnorm_f32(
     Ok((sum_out, norm_out))
 }
 
+/// Reference group-quantized symmetric INT8 dequantization (`f64` intermediate multiply).
+pub fn ref_dequant_group_int8_f32(q: &[i8], scales: &[f32], group_size: usize) -> Result<Vec<f32>> {
+    if q.is_empty() || group_size == 0 {
+        return Err(KernelxError::InvalidShape {
+            reason: "dequant INT8 requires non-empty input and group_size > 0".to_string(),
+        });
+    }
+    let expected_groups = q.len().div_ceil(group_size);
+    if scales.len() != expected_groups {
+        return Err(KernelxError::InvalidShape {
+            reason: format!(
+                "scales length {} != expected groups {expected_groups}",
+                scales.len()
+            ),
+        });
+    }
+    check_slice_finite("scales", scales, NonFinitePolicy::Reject)?;
+    let mut out = Vec::with_capacity(q.len());
+    for (i, &qv) in q.iter().enumerate() {
+        #[allow(clippy::cast_possible_truncation)]
+        out.push((f64::from(qv) * f64::from(scales[i / group_size])) as f32);
+    }
+    Ok(out)
+}
+
+/// Reference packed 4-bit offset-encoded (`[-8, 7]`) group dequantization.
+pub fn ref_dequant_packed_int4_f32(
+    packed: &[u8],
+    scales: &[f32],
+    n: usize,
+    group_size: usize,
+) -> Result<Vec<f32>> {
+    if n == 0 || group_size == 0 {
+        return Err(KernelxError::InvalidShape {
+            reason: "dequant INT4 requires n > 0 and group_size > 0".to_string(),
+        });
+    }
+    let expected_bytes = n.div_ceil(2);
+    if packed.len() != expected_bytes {
+        return Err(KernelxError::InvalidShape {
+            reason: format!(
+                "packed len {} != ceil({n}/2)={expected_bytes}",
+                packed.len()
+            ),
+        });
+    }
+    let expected_groups = n.div_ceil(group_size);
+    if scales.len() != expected_groups {
+        return Err(KernelxError::InvalidShape {
+            reason: format!(
+                "scales length {} != expected groups {expected_groups}",
+                scales.len()
+            ),
+        });
+    }
+    check_slice_finite("scales", scales, NonFinitePolicy::Reject)?;
+    let mut out = Vec::with_capacity(n);
+    for i in 0..n {
+        let byte = packed[i / 2];
+        let nibble = if i % 2 == 0 { byte & 0x0F } else { byte >> 4 };
+        let q = i32::from(nibble) - 8;
+        #[allow(clippy::cast_possible_truncation)]
+        out.push((f64::from(q) * f64::from(scales[i / group_size])) as f32);
+    }
+    Ok(out)
+}
+
 /// Educational comparison: naive sequential `f32` sum vs accurate `f64` sum.
 #[must_use]
 pub fn sum_f32_vs_f64(values: &[f32]) -> (f32, f64) {

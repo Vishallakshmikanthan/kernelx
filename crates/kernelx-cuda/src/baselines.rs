@@ -488,3 +488,130 @@ pub fn launch_fused_residual_rmsnorm_raw(
     // SAFETY: All 5 buffer lengths validated above; ABI matches `fused_residual_rmsnorm_f32`.
     unsafe { func.launch(stream, dims, &mut params) }
 }
+
+/// Launches `tiled_sgemm_f32` (Phase P09) onto pre-allocated row-major `[m,k] * [k,n] -> [m,n]` buffers.
+#[allow(clippy::too_many_arguments)]
+pub fn launch_tiled_sgemm_raw(
+    module: &CudaModule,
+    stream: &CudaStream,
+    d_a: &CudaBuffer<f32>,
+    d_b: &CudaBuffer<f32>,
+    d_c: &CudaBuffer<f32>,
+    m: u32,
+    n: u32,
+    k: u32,
+) -> Result<()> {
+    if d_a.len() != (m as usize).saturating_mul(k as usize)
+        || d_b.len() != (k as usize).saturating_mul(n as usize)
+        || d_c.len() != (m as usize).saturating_mul(n as usize)
+    {
+        return Err(KernelxError::InvalidShape {
+            reason: "pre-allocated tiled_sgemm buffer length mismatch".to_string(),
+        });
+    }
+    let dims = LaunchDims {
+        grid: [n.div_ceil(16), m.div_ceil(16), 1],
+        block: [16, 16, 1],
+        shared_mem_bytes: 0,
+    };
+    let func = module.get_function("tiled_sgemm_f32")?;
+    let mut p_a = d_a.device_ptr();
+    let mut p_b = d_b.device_ptr();
+    let mut p_c = d_c.device_ptr();
+    let mut m_arg = m;
+    let mut n_arg = n;
+    let mut k_arg = k;
+    let mut params: [*mut c_void; 6] = [
+        (&raw mut p_a).cast(),
+        (&raw mut p_b).cast(),
+        (&raw mut p_c).cast(),
+        (&raw mut m_arg).cast(),
+        (&raw mut n_arg).cast(),
+        (&raw mut k_arg).cast(),
+    ];
+    // SAFETY: Buffer lengths validated above; ABI matches `tiled_sgemm_f32` in `kernels/cuda/tiled_gemm.cu`.
+    unsafe { func.launch(stream, &dims, &mut params) }
+}
+
+/// Launches `dequant_group_int8_f32` (Phase P09) onto pre-allocated device buffers.
+pub fn launch_dequant_int8_raw(
+    module: &CudaModule,
+    stream: &CudaStream,
+    d_q: &CudaBuffer<i8>,
+    d_scales: &CudaBuffer<f32>,
+    d_out: &CudaBuffer<f32>,
+    n: u32,
+    group_size: u32,
+) -> Result<()> {
+    if group_size == 0
+        || d_q.len() != n as usize
+        || d_out.len() != n as usize
+        || d_scales.len() != (n.div_ceil(group_size)) as usize
+    {
+        return Err(KernelxError::InvalidShape {
+            reason: "pre-allocated dequant_int8 buffer length mismatch".to_string(),
+        });
+    }
+    let dims = LaunchDims {
+        grid: [n.div_ceil(512).min(65_535), 1, 1],
+        block: [512, 1, 1],
+        shared_mem_bytes: 0,
+    };
+    let func = module.get_function("dequant_group_int8_f32")?;
+    let mut p_q = d_q.device_ptr();
+    let mut p_s = d_scales.device_ptr();
+    let mut p_o = d_out.device_ptr();
+    let mut n_arg = n;
+    let mut g_arg = group_size;
+    let mut params: [*mut c_void; 5] = [
+        (&raw mut p_q).cast(),
+        (&raw mut p_s).cast(),
+        (&raw mut p_o).cast(),
+        (&raw mut n_arg).cast(),
+        (&raw mut g_arg).cast(),
+    ];
+    // SAFETY: Buffer lengths validated above; ABI matches `dequant_group_int8_f32`.
+    unsafe { func.launch(stream, &dims, &mut params) }
+}
+
+/// Launches `dequant_packed_int4_f32` (Phase P09) onto pre-allocated device buffers.
+pub fn launch_dequant_int4_raw(
+    module: &CudaModule,
+    stream: &CudaStream,
+    d_packed: &CudaBuffer<u8>,
+    d_scales: &CudaBuffer<f32>,
+    d_out: &CudaBuffer<f32>,
+    n: u32,
+    group_size: u32,
+) -> Result<()> {
+    let n_bytes = n.div_ceil(2);
+    if group_size == 0
+        || d_packed.len() != n_bytes as usize
+        || d_out.len() != n as usize
+        || d_scales.len() != (n.div_ceil(group_size)) as usize
+    {
+        return Err(KernelxError::InvalidShape {
+            reason: "pre-allocated dequant_int4 buffer length mismatch".to_string(),
+        });
+    }
+    let dims = LaunchDims {
+        grid: [n_bytes.div_ceil(512).min(65_535), 1, 1],
+        block: [512, 1, 1],
+        shared_mem_bytes: 0,
+    };
+    let func = module.get_function("dequant_packed_int4_f32")?;
+    let mut p_p = d_packed.device_ptr();
+    let mut p_s = d_scales.device_ptr();
+    let mut p_o = d_out.device_ptr();
+    let mut n_arg = n;
+    let mut g_arg = group_size;
+    let mut params: [*mut c_void; 5] = [
+        (&raw mut p_p).cast(),
+        (&raw mut p_s).cast(),
+        (&raw mut p_o).cast(),
+        (&raw mut n_arg).cast(),
+        (&raw mut g_arg).cast(),
+    ];
+    // SAFETY: Buffer lengths validated above; ABI matches `dequant_packed_int4_f32`.
+    unsafe { func.launch(stream, &dims, &mut params) }
+}

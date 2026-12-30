@@ -6,8 +6,9 @@ use kernelx_core::schema::{
 };
 use kernelx_core::KernelxError;
 use kernelx_workload::reference::{
-    ref_fused_elementwise_f32, ref_rmsnorm_rowwise_f32, ref_softmax_rowwise_f32, ref_swiglu_f32,
-    ref_vector_add_f32, sum_f32_vs_f64,
+    ref_dequant_group_int8_f32, ref_dequant_packed_int4_f32, ref_fused_elementwise_f32,
+    ref_fused_residual_rmsnorm_f32, ref_rmsnorm_rowwise_f32, ref_softmax_rowwise_f32,
+    ref_swiglu_f32, ref_vector_add_f32, sum_f32_vs_f64,
 };
 use kernelx_workload::NonFinitePolicy;
 
@@ -150,4 +151,29 @@ fn rejects_mismatched_shapes_invalid_epsilon_and_non_finite_inputs() {
         ref_rmsnorm_rowwise_f32(&[1.0, 2.0], &[1.0], 1, 2, 1e-5, NonFinitePolicy::Reject),
         Err(KernelxError::InvalidShape { .. })
     ));
+}
+
+#[test]
+fn reference_dequant_int8_int4_and_fused_residual_rmsnorm_match_worked_examples() {
+    // Worked example from P09: byte 0xA6 -> lo=6 (-2), hi=10 (+2) * 0.25 -> [-0.5, +0.5].
+    let i4 = ref_dequant_packed_int4_f32(&[0xA6], &[0.25], 2, 4).expect("i4");
+    assert_eq!(i4, vec![-0.5_f32, 0.5_f32]);
+
+    let i8 = ref_dequant_group_int8_f32(&[-4, 8, -2, 6], &[0.5, 0.25], 2).expect("i8");
+    assert_eq!(i8, vec![-2.0_f32, 4.0_f32, -0.5_f32, 1.5_f32]);
+
+    // Worked example from P07: x=[1,-2,3,0], r=[1,2,-1,2], w=[1,1,1,1], eps=1e-5.
+    let (sum, norm) = ref_fused_residual_rmsnorm_f32(
+        &[1.0, -2.0, 3.0, 0.0],
+        &[1.0, 2.0, -1.0, 2.0],
+        &[1.0, 1.0, 1.0, 1.0],
+        1,
+        4,
+        1e-5,
+        NonFinitePolicy::Reject,
+    )
+    .expect("fused ref");
+    assert_eq!(sum, vec![2.0, 0.0, 2.0, 2.0]);
+    assert!((norm[0] - 1.154_698_6_f32).abs() < 1e-5);
+    assert_eq!(norm[1], 0.0_f32);
 }
