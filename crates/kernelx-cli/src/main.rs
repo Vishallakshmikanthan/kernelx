@@ -1,6 +1,7 @@
 //! KERNELX command-line interface.
 
 use clap::{Parser, Subcommand};
+use kernelx_core::ExecutionMode;
 use kernelx_hardware::{collect_doctor_report, format_doctor_report_human, SystemProbeRunner};
 
 #[derive(Debug, Parser)]
@@ -30,6 +31,7 @@ fn main() {
         Commands::Doctor { json } => {
             let runner = SystemProbeRunner;
             let report = collect_doctor_report(&runner);
+            debug_assert_eq!(report.execution_mode, ExecutionMode::CpuProbeOnly);
             if json {
                 let output = serde_json::to_string_pretty(&report)
                     .expect("DoctorReport serialization should never fail");

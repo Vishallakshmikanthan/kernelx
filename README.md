@@ -1,0 +1,53 @@
+# KERNELX
+
+**Rust-native GPU kernel discovery, verification, and optimization laboratory** (Project 02 in the FERRUM ecosystem).
+
+KERNELX takes a mathematical GPU workload, searches a typed space of legal kernel configurations, compiles candidate CUDA kernels, verifies numerical correctness against an independent reference, measures real hardware latency under a fixed protocol, and exports a reproducible verified artifact. Core optimization runs completely offline without an LLM.
+
+> **Current Phase:** `P00` (Environment & Engineering Foundations — CPU control plane verified; GPU execution, compilation, sanitizer runs, and benchmarking remain `BLOCKED` until Phases P02–P05). No GPU benchmarks have been claimed or fabricated.
+
+---
+
+## Verified Capability Matrix
+
+| Capability | Phase | Status | Evidence / Notes |
+|---|---|---|---|
+| Read-only host/GPU/CUDA/toolchain probe (`kernelx doctor [--json]`) | P00-T01 | **VERIFIED (CPU)** | Probed RTX 5070 Laptop GPU (`cc 12.0`), flagged CUDA 13.5 vs driver 13.4 mismatch; see `evidence/p00/machine_manifest.json` |
+| Modular Cargo workspace, typed errors, checked limits, SHA-256 digests, DAG check | P00-T02 | **VERIFIED (CPU)** | `cargo fmt`, `cargo clippy -D warnings`, `cargo test --workspace` pass offline |
+| Versioned JSON schemas, threat model, benchmark protocol, deterministic & corruption fixtures | P00-T03 | **VERIFIED (CPU)** | SHA-256 manifest + corruption fail-closed integration tests pass |
+| Workload contracts & CPU reference math (vector add, softmax, RMSNorm) | P01 | **PLANNED** | Awaiting owner approval at P00 gate |
+| CUDA Driver API host runtime & reviewed baseline kernels | P02 | **BLOCKED** | Not yet implemented; requires verifying CUDA 13.5 toolkit vs 13.4 driver compatibility |
+| NVRTC runtime compiler & content-addressed build cache | P03 | **BLOCKED** | Not yet implemented |
+| Independent correctness arena & live Compute Sanitizer gate | P04 | **BLOCKED** | CLI detected (`2026.4.0.0`), live GPU run not executed |
+| Trusted CUDA-event microbenchmark harness & Nsight roofline analysis | P05 | **BLOCKED** | `ncu` (`2026.4.1`) & `nsys` (`2026.5.2`) detected; zero GPU timings recorded in P00 |
+| Deterministic offline search (grid, random, evolutionary) + SQLite lineage | P06 | **PLANNED** | Not yet implemented |
+| Flagship fused ops, developer CLI (`run`/`inspect`/`compare`/`export`), FERRUM ABI | P07 | **PLANNED** | Not yet implemented |
+
+---
+
+## Quick Start (CPU-Safe in P00)
+
+```powershell
+# Verify formatting, lints, and all CPU tests
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+
+# Inspect host, GPU, CUDA, and toolchain capabilities (strictly read-only)
+cargo run -p kernelx-cli -- doctor
+cargo run -p kernelx-cli -- doctor --json
+```
+
+## Key Documentation
+
+- [AGENTS.md](AGENTS.md) — Engineering and teaching contract
+- [docs/STATUS.md](docs/STATUS.md) — Living task status, verified outputs, and blocked gates
+- [docs/learning/INDEX.md](docs/learning/INDEX.md) — Engineering textbook index (lessons `P00-T01` through `P00-T03`)
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Workspace crate DAG and module boundaries
+- [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) — Trust boundaries and untrusted candidate GPU risks
+- [docs/BENCHMARK_PROTOCOL.md](docs/BENCHMARK_PROTOCOL.md) — Numerical verification and timing honesty rules
+- [docs/GLOSSARY.md](docs/GLOSSARY.md) — Technical definitions and acronyms
+
+## License
+
+MIT — see [LICENSE](LICENSE) and [NOTICE](NOTICE).

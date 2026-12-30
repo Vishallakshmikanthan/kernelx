@@ -12,6 +12,7 @@ default = []
 cuda = []
 
 [dependencies]
+kernelx-core = { path = "../kernelx-core" }
 serde = { workspace = true }
 
 [dev-dependencies]

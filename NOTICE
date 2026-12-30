@@ -1,0 +1,20 @@
+KERNELX Third-Party Notices and Provenance
+==========================================
+
+KERNELX is an original, independent open-source project authored by Vishal Lakshmikanthan.
+It is conceptually inspired by published GPU kernel optimization literature (such as Meta's
+KernelEvolve engineering post and ScalingIntelligence's KernelBench) and does not copy
+proprietary code or benchmark suites without explicit license review.
+
+Direct Rust Workspace Dependencies (pinned in Cargo.lock):
+- clap 4.6.10           (MIT OR Apache-2.0) — CLI argument parser
+- serde 1.0.230         (MIT OR Apache-2.0) — Serialization framework
+- serde_json 1.0.157    (MIT OR Apache-2.0) — JSON serializer/deserializer
+- sha2 0.10.9           (MIT OR Apache-2.0) — SHA-256 cryptographic hashing
+- thiserror 2.0.24      (MIT OR Apache-2.0) — Typed error derive macros
+
+External System Tools Probed Read-Only (not redistributed):
+- NVIDIA GPU Driver / nvidia-smi / NVML (proprietary, NVIDIA EULA)
+- NVIDIA CUDA Toolkit (nvcc, NVRTC, cuBLAS, Compute Sanitizer) (proprietary, NVIDIA EULA)
+- NVIDIA Nsight Compute and Nsight Systems (proprietary, NVIDIA EULA)
+- Optional Python / PyTorch verification oracle (BSD-style / PSF; not bundled)

@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use kernelx_hardware::{
     check_driver_toolkit_compatibility, collect_doctor_report, format_doctor_report_human,
     parse_nvcc_cuda_version, parse_nvidia_smi_csv, parse_nvidia_smi_driver_cuda_version,
-    CheckStatus, CommandOutput, CudaVersion, ProbeRunner, DOCTOR_SCHEMA_VERSION,
+    CheckStatus, CommandOutput, CudaVersion, ExecutionMode, ProbeRunner, DOCTOR_SCHEMA_VERSION,
 };
 
 struct FakeProbeRunner {
@@ -175,7 +175,7 @@ fn cpu_only_runner_reports_unavailable_gpu_and_blocked_execution() {
 
     let report = collect_doctor_report(&runner);
     assert_eq!(report.schema_version, DOCTOR_SCHEMA_VERSION);
-    assert_eq!(report.execution_mode, "cpu_probe_only");
+    assert_eq!(report.execution_mode, ExecutionMode::CpuProbeOnly);
     assert!(report.gpus.is_empty());
     assert!(report
         .checks

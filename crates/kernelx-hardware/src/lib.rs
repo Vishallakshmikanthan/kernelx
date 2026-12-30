@@ -18,26 +18,7 @@ pub const DOCTOR_SCHEMA_VERSION: u32 = 1;
 const NVIDIA_SMI_QUERY_FIELDS: &str =
     "name,driver_version,compute_cap,memory.total,memory.free,memory.used,driver_model.current,temperature.gpu,power.draw,clocks.max.graphics,clocks.max.mem";
 
-/// Status of an individual capability or environment check.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
-pub enum CheckStatus {
-    Available,
-    Warn,
-    Unavailable,
-    Blocked,
-}
-
-impl fmt::Display for CheckStatus {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Available => f.write_str("AVAILABLE"),
-            Self::Warn => f.write_str("WARN"),
-            Self::Unavailable => f.write_str("UNAVAILABLE"),
-            Self::Blocked => f.write_str("BLOCKED"),
-        }
-    }
-}
+pub use kernelx_core::{CheckStatus, ExecutionMode};
 
 /// Major/minor CUDA version number (for example, `13.4` or `13.5`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -190,7 +171,7 @@ pub struct CheckItem {
 pub struct DoctorReport {
     pub schema_version: u32,
     pub generated_utc_epoch_s: u64,
-    pub execution_mode: String,
+    pub execution_mode: ExecutionMode,
     pub privacy_redactions: Vec<String>,
     pub host: HostInfo,
     pub gpus: Vec<GpuInfo>,
@@ -958,7 +939,7 @@ pub fn collect_doctor_report(runner: &dyn ProbeRunner) -> DoctorReport {
     DoctorReport {
         schema_version: DOCTOR_SCHEMA_VERSION,
         generated_utc_epoch_s,
-        execution_mode: "cpu_probe_only".to_string(),
+        execution_mode: ExecutionMode::CpuProbeOnly,
         privacy_redactions: vec![
             "gpu_uuid".to_string(),
             "os_username".to_string(),
