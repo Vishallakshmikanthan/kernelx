@@ -20,6 +20,7 @@ path = "src/main.rs"
 clap.workspace = true
 kernelx-core = { path = "../kernelx-core" }
 kernelx-hardware = { path = "../kernelx-hardware" }
+kernelx-workload = { path = "../kernelx-workload" }
 serde_json.workspace = true
 
 [lints]

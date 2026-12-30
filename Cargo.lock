@@ -177,6 +177,7 @@ dependencies = [
  "clap",
  "kernelx-core",
  "kernelx-hardware",
+ "kernelx-workload",
  "serde_json",
 ]
 
