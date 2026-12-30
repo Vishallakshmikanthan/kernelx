@@ -1,0 +1,24 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.00s
+     Running unittests src\lib.rs (target\debug\build\kernelx-verify/d2eb54ad4946ebd9\out\kernelx_verify-d2eb54ad4946ebd9.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\verify_tests.rs (target\debug\build\kernelx-verify/b221d546c0cc73d3\out\verify_tests-b221d546c0cc73d3.exe)
+
+running 2 tests
+test arena_rejects_all_five_negative_broken_kernel_classes ... ok
+  PASS P04 GPU arena RMSNorm: 4/4 cases worst_abs=9.537e-7
+  PASS P04 GPU arena Softmax: 3/3 cases worst_abs=5.960e-8
+  PASS P04 GPU negative fixture rejected: Some("output[3] still holds OUTPUT_SENTINEL (partial write / missing thread coverage)")
+test live_gpu_arena_accepts_reviewed_baselines_and_rejects_broken_partial_write_cuda_kernel ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+   Doc-tests kernelx_verify
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

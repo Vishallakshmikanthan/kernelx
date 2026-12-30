@@ -33,12 +33,17 @@ Every numbered engineering task has a 14-section lesson written *before* coding 
 |---|---|---|---|
 | **P03-T01..T04** | Runtime NVRTC Compiler, Typed Templates, Content-Addressed Cache, and Worker Protocol | **VERIFIED (LIVE GPU)** | `docs/learning/P03-T01-nvrtc-compiler-and-ptx-cubin.md` |
 
+## Phase P04 | Independent Correctness Arena
+
+| Task | Topic | Status | Lesson File |
+|---|---|---|---|
+| **P04-T01..T04** | Independent Correctness Arena, Adversarial Tests, and Negative Fixtures | **VERIFIED (LIVE GPU)** | `docs/learning/P04-T01-independent-correctness-arena.md` |
+
 ## Upcoming Phases
 
 | Phase | Focus | Priority | Status |
 |---|---|---|---|
-| **P04** | Independent correctness arena, randomized/adversarial tests, PyTorch oracle, sanitizer gate | Mandatory | `IN PROGRESS` |
-| **P05** | Trusted CUDA-event benchmark harness, baseline comparison, Nsight/roofline analysis | Mandatory | `BLOCKED` |
+| **P05** | Trusted CUDA-event benchmark harness, baseline comparison, Nsight/roofline analysis | Mandatory | `IN PROGRESS` |
 | **P06** | Deterministic offline search (grid, random, evolutionary) with SQLite lineage & resume | Mandatory | `PLANNED` |
 | **P07** | Fused ops, vectorization/warp reductions, developer CLI, export manifest, FERRUM ABI test | Mandatory (Flagship) | `PLANNED` |
 | **P08–P11** | Optional LLM proposals, Tensor Cores/low-precision, native Rust GPU, FlashAttention/KernelBench | Optional Research | `PLANNED` |

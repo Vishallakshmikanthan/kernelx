@@ -1,7 +1,7 @@
 # KERNELX Project Status
 
 **Last updated:** 2026-12-31  
-**Current phase:** **P03 COMPLETE — Starting Phase P04 (`kernelx-verify`)**  
+**Current phase:** **P04 COMPLETE — Starting Phase P05 (`kernelx-bench` + `kernelx-profile`)**  
 **Execution mode verified so far:** `real_gpu` (RTX 5070 Laptop GPU `sm_120` verified for P02 kernels, cuBLAS, and Compute Sanitizer; P05 microbenchmarks still `BLOCKED` until P05)
 
 ---
