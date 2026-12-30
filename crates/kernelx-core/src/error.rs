@@ -11,6 +11,19 @@ pub enum KernelxError {
     #[error("invalid shape: {reason}")]
     InvalidShape { reason: String },
 
+    #[error("invalid stride configuration: {reason}")]
+    InvalidStride { reason: String },
+
+    #[error("unsupported dtype {dtype} for operator {op}: {reason}")]
+    UnsupportedDType {
+        op: String,
+        dtype: String,
+        reason: String,
+    },
+
+    #[error("invalid workload specification: {reason}")]
+    InvalidWorkload { reason: String },
+
     #[error("checked arithmetic overflow during {operation}")]
     ArithmeticOverflow { operation: &'static str },
 
