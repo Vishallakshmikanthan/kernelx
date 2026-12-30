@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "level": 1,
+  "task_id": 40,
+  "problem_name": "rmsnorm_2048x4096_fp32",
+  "operator": "rms_norm",
+  "shape": [2048, 4096],
+  "dtype": "fp32",
+  "epsilon": 1e-5,
+  "notes": "Reviewed declarative KernelBench Level-1 compatible RMSNorm contract (zero Python execution)."
+}

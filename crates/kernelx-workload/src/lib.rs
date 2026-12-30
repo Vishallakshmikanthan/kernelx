@@ -7,6 +7,7 @@ use kernelx_core::schema::verify_schema_version;
 use kernelx_core::{DType, KernelxError, ResourceLimits, Result, Shape};
 use serde::{Deserialize, Serialize};
 
+pub mod kernelbench;
 pub mod reference;
 pub mod registry;
 

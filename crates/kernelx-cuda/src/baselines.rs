@@ -615,3 +615,60 @@ pub fn launch_dequant_int4_raw(
     // SAFETY: Buffer lengths validated above; ABI matches `dequant_packed_int4_f32`.
     unsafe { func.launch(stream, &dims, &mut params) }
 }
+
+/// Launches `flash_attention_small_f32` (Phase P11 online softmax attention, `head_dim <= 128`).
+#[allow(clippy::too_many_arguments)]
+pub fn launch_flash_attention_small_raw(
+    module: &CudaModule,
+    stream: &CudaStream,
+    d_q: &CudaBuffer<f32>,
+    d_k: &CudaBuffer<f32>,
+    d_v: &CudaBuffer<f32>,
+    d_out: &CudaBuffer<f32>,
+    seq_len: u32,
+    head_dim: u32,
+    causal: bool,
+) -> Result<()> {
+    if seq_len == 0 || head_dim == 0 || head_dim > 128 {
+        return Err(KernelxError::InvalidShape {
+            reason: format!(
+                "flash_attention_small requires seq_len > 0 and head_dim in 1..=128, got ({seq_len}, {head_dim})"
+            ),
+        });
+    }
+    let expected = (seq_len as usize).saturating_mul(head_dim as usize);
+    if d_q.len() != expected
+        || d_k.len() != expected
+        || d_v.len() != expected
+        || d_out.len() != expected
+    {
+        return Err(KernelxError::InvalidShape {
+            reason: "pre-allocated flash_attention_small buffer length mismatch".to_string(),
+        });
+    }
+    let block_threads = head_dim.div_ceil(32) * 32;
+    let dims = LaunchDims {
+        grid: [seq_len, 1, 1],
+        block: [block_threads, 1, 1],
+        shared_mem_bytes: 0,
+    };
+    let func = module.get_function("flash_attention_small_f32")?;
+    let mut p_q = d_q.device_ptr();
+    let mut p_k = d_k.device_ptr();
+    let mut p_v = d_v.device_ptr();
+    let mut p_o = d_out.device_ptr();
+    let mut s_arg = seq_len;
+    let mut d_arg = head_dim;
+    let mut c_arg: u32 = u32::from(causal);
+    let mut params: [*mut c_void; 7] = [
+        (&raw mut p_q).cast(),
+        (&raw mut p_k).cast(),
+        (&raw mut p_v).cast(),
+        (&raw mut p_o).cast(),
+        (&raw mut s_arg).cast(),
+        (&raw mut d_arg).cast(),
+        (&raw mut c_arg).cast(),
+    ];
+    // SAFETY: Buffer lengths and `head_dim <= 128` validated above; ABI matches `flash_attention_small_f32`.
+    unsafe { func.launch(stream, &dims, &mut params) }
+}

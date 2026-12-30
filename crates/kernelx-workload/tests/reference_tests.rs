@@ -5,10 +5,11 @@ use kernelx_core::schema::{
     SoftmaxFixture, VectorAddFixture,
 };
 use kernelx_core::KernelxError;
+use kernelx_workload::kernelbench::KernelBenchTaskSpec;
 use kernelx_workload::reference::{
     ref_dequant_group_int8_f32, ref_dequant_packed_int4_f32, ref_fused_elementwise_f32,
-    ref_fused_residual_rmsnorm_f32, ref_rmsnorm_rowwise_f32, ref_softmax_rowwise_f32,
-    ref_swiglu_f32, ref_vector_add_f32, sum_f32_vs_f64,
+    ref_fused_residual_rmsnorm_f32, ref_rmsnorm_rowwise_f32, ref_scaled_dot_product_attention_f32,
+    ref_softmax_rowwise_f32, ref_swiglu_f32, ref_vector_add_f32, sum_f32_vs_f64,
 };
 use kernelx_workload::NonFinitePolicy;
 
@@ -176,4 +177,29 @@ fn reference_dequant_int8_int4_and_fused_residual_rmsnorm_match_worked_examples(
     assert_eq!(sum, vec![2.0, 0.0, 2.0, 2.0]);
     assert!((norm[0] - 1.154_698_6_f32).abs() < 1e-5);
     assert_eq!(norm[1], 0.0_f32);
+}
+
+#[test]
+fn reference_attention_and_kernelbench_adapter_work_and_reject_python_injection() {
+    // Worked example from P11: q0=[1,0], k=[[1,0],[2,0]], v=[[10,0],[0,20]], non-causal -> row 0 ~ [3.302, 13.395].
+    let q = [1.0_f32, 0.0, 0.0, 1.0];
+    let k = [1.0_f32, 0.0, 2.0, 0.0];
+    let v = [10.0_f32, 0.0, 0.0, 20.0];
+    let out = ref_scaled_dot_product_attention_f32(&q, &k, &v, 2, 2, false).expect("attn");
+    assert!((out[0] - 3.302_384_4_f32).abs() < 1e-4);
+    assert!((out[1] - 13.395_231_f32).abs() < 1e-4);
+
+    // Causal row 0 attends ONLY to j=0 -> exact v[0] = [10.0, 0.0]!
+    let causal_out = ref_scaled_dot_product_attention_f32(&q, &k, &v, 2, 2, true).expect("causal");
+    assert!((causal_out[0] - 10.0).abs() < 1e-6);
+    assert!(causal_out[1].abs() < 1e-6);
+
+    // KernelBench declarative JSON adapter accepts valid spec and rejects executable Python fields.
+    let valid = include_str!("../../../workloads/kernelbench_rmsnorm_l1.json");
+    let task = KernelBenchTaskSpec::parse_json(valid).expect("kb valid");
+    let spec = task.to_workload_spec();
+    assert_eq!(spec.id, "kb_l1_40_rmsnorm_2048x4096_fp32");
+
+    let injected = r#"{"schema_version":1,"level":1,"task_id":1,"problem_name":"p","operator":"rms_norm","shape":[4,4],"dtype":"fp32","notes":"","python_code":"__import__('os').system('id')"}"#;
+    assert!(KernelBenchTaskSpec::parse_json(injected).is_err());
 }

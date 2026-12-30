@@ -313,6 +313,85 @@ pub fn ref_dequant_packed_int4_f32(
     Ok(out)
 }
 
+/// Exact `f64`-accumulated scaled dot-product attention reference (`[seq_len, head_dim]`).
+///
+/// Supports optional causal masking (`j <= i`) and guarantees finite `0.0` on empty/all-masked rows.
+pub fn ref_scaled_dot_product_attention_f32(
+    q: &[f32],
+    k: &[f32],
+    v: &[f32],
+    seq_len: usize,
+    head_dim: usize,
+    causal: bool,
+) -> Result<Vec<f32>> {
+    if seq_len == 0 || head_dim == 0 {
+        return Err(KernelxError::InvalidShape {
+            reason: "attention requires seq_len > 0 and head_dim > 0".to_string(),
+        });
+    }
+    let expected = seq_len
+        .checked_mul(head_dim)
+        .ok_or(KernelxError::ArithmeticOverflow {
+            operation: "attention_len",
+        })?;
+    if q.len() != expected || k.len() != expected || v.len() != expected {
+        return Err(KernelxError::InvalidShape {
+            reason: format!(
+                "attention Q/K/V lengths ({}, {}, {}) must equal {seq_len}*{head_dim}",
+                q.len(),
+                k.len(),
+                v.len()
+            ),
+        });
+    }
+    check_slice_finite("q", q, NonFinitePolicy::Reject)?;
+    check_slice_finite("k", k, NonFinitePolicy::Reject)?;
+    check_slice_finite("v", v, NonFinitePolicy::Reject)?;
+
+    #[allow(clippy::cast_precision_loss)]
+    let scale = 1.0_f64 / (head_dim as f64).sqrt();
+    let mut out = vec![0.0_f32; expected];
+
+    for i in 0..seq_len {
+        let max_k = if causal { i + 1 } else { seq_len };
+        let q_row = &q[i * head_dim..(i + 1) * head_dim];
+        let mut scores = Vec::with_capacity(max_k);
+        let mut row_max = f64::NEG_INFINITY;
+        for j in 0..max_k {
+            let k_row = &k[j * head_dim..(j + 1) * head_dim];
+            let dot: f64 = q_row
+                .iter()
+                .zip(k_row.iter())
+                .map(|(&qv, &kv)| f64::from(qv) * f64::from(kv))
+                .sum();
+            let s = dot * scale;
+            if s > row_max {
+                row_max = s;
+            }
+            scores.push(s);
+        }
+        let mut exps = Vec::with_capacity(max_k);
+        let mut sum_exp = 0.0_f64;
+        for s in scores {
+            let e = (s - row_max).exp();
+            sum_exp += e;
+            exps.push(e);
+        }
+        let out_row = &mut out[i * head_dim..(i + 1) * head_dim];
+        for (d, slot) in out_row.iter_mut().enumerate() {
+            let mut acc = 0.0_f64;
+            for (j, &e) in exps.iter().enumerate() {
+                acc += (e / sum_exp) * f64::from(v[j * head_dim + d]);
+            }
+            #[allow(clippy::cast_possible_truncation)]
+            {
+                *slot = acc as f32;
+            }
+        }
+    }
+    Ok(out)
+}
+
 /// Educational comparison: naive sequential `f32` sum vs accurate `f64` sum.
 #[must_use]
 pub fn sum_f32_vs_f64(values: &[f32]) -> (f32, f64) {
