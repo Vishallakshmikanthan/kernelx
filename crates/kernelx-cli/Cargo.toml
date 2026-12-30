@@ -1,0 +1,24 @@
+[package]
+name = "kernelx-cli"
+description = "Developer CLI for KERNELX"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "kernelx"
+path = "src/main.rs"
+
+[features]
+default = []
+cuda = ["kernelx-hardware/cuda"]
+experimental = []
+
+[dependencies]
+clap = { workspace = true }
+kernelx-hardware = { path = "../kernelx-hardware" }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

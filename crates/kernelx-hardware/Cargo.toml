@@ -1,0 +1,21 @@
+[package]
+name = "kernelx-hardware"
+description = "Read-only host, GPU, CUDA, and toolchain capability probe for KERNELX"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = []
+# Future opt-in native CUDA Driver / NVML FFI bindings (P02+).
+cuda = []
+
+[dependencies]
+serde = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,29 @@
+KERNELX Doctor (schema v1, mode: cpu_probe_only)
+================================================================
+Host: Microsoft Windows 11 Home Single Language 10.0.26300 (x86_64) | CPU: Intel(R) Core(TM) Ultra 7 255HX (20 logical) | RAM: 32189 MiB total / 9615 MiB free
+GPU0: NVIDIA GeForce RTX 5070 Laptop GPU | CC 12.0 | Driver 616.56 (CUDA 13.4) | VRAM 7891 / 8151 MiB free | WDDM
+
+Checks:
+  [AVAILABLE  ] rust_toolchain                   rustc 1.101.0 (4fe83d837 2026-12-22); cargo 1.101.0 (6b5fa4792 2026-12-16)
+  [WARN       ] host_os_target                   Microsoft Windows 11 Home Single Language 10.0.26300
+  [AVAILABLE  ] nvidia_gpu                       NVIDIA GeForce RTX 5070 Laptop GPU (cc 12.0, VRAM 8151 MiB total / 7891 MiB free)
+  [WARN       ] cuda_driver_toolkit_compat       CUDA toolkit 13.5 is newer than driver CUDA UMD 13.4
+  [AVAILABLE  ] cuda_nvrtc_cublas                NVRTC=present, cuBLAS=present
+  [WARN       ] host_cpp_compiler                MSVC 14.51.36231 (VS BuildTools) found on disk, but not on default PATH
+  [AVAILABLE  ] profiler_ncu                     Version 2026.4.1.0 (build 39427039) (public-release)
+  [WARN       ] profiler_nsys                    NVIDIA Nsight Systems version 2026.5.2.448-265239295993v0
+  [AVAILABLE  ] compute_sanitizer_cli            Version 2026.4.0.0 (build 39431206) (public-release)
+  [UNAVAILABLE] optional_pytorch_oracle          PyTorch not importable on default Python 3.14.6 (optional oracle)
+  [BLOCKED    ] gpu_kernel_execution             GPU kernel execution not implemented or tested in P00
+  [BLOCKED    ] compute_sanitizer_live_run       Live Compute Sanitizer check not executed in P00
+  [BLOCKED    ] nsight_compute_hardware_counters Nsight Compute hardware counter permission unverified in P00
+  [BLOCKED    ] gpu_microbenchmarking            CUDA-event microbenchmark harness not implemented in P00
+
+Warnings (4):
+  - Running on Windows native host (WDDM). Primary spec target is Linux; No interactive WSL2 Linux distro detected (only Docker Desktop or none).
+  - CUDA toolkit 13.5 is newer than driver CUDA UMD 13.4
+  - MSVC 14.51.36231 (VS BuildTools) found on disk, but not on default PATH
+  - Nsight Systems (nsys) is installed but not on PATH
+
+Blocked capabilities (4): gpu_kernel_execution, compute_sanitizer_live_run, nsight_compute_hardware_counters, gpu_microbenchmarking
+Privacy redactions: gpu_uuid, os_username, hostname

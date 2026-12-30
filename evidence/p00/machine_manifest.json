@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "generated_utc_epoch_s": 1798654369,
+  "execution_mode": "cpu_probe_only",
+  "privacy_redactions": [
+    "gpu_uuid",
+    "os_username",
+    "hostname"
+  ],
+  "host": {
+    "os": "windows",
+    "arch": "x86_64",
+    "os_detail": "Microsoft Windows 11 Home Single Language 10.0.26300",
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255HX",
+    "logical_cpus": 20,
+    "total_memory_mib": 32189,
+    "free_memory_mib": 9716
+  },
+  "gpus": [
+    {
+      "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "driver_version": "616.56",
+      "driver_cuda_version": {
+        "major": 13,
+        "minor": 4
+      },
+      "compute_capability": "12.0",
+      "memory_total_mib": 8151,
+      "memory_free_mib": 7891,
+      "memory_used_mib": 0,
+      "driver_model": "WDDM",
+      "temperature_c": 51,
+      "power_draw_w": 6.77,
+      "max_graphics_clock_mhz": 3090,
+      "max_memory_clock_mhz": 12001
+    }
+  ],
+  "toolchain": {
+    "rustc_version": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "cargo_version": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+    "rustfmt_version": "rustfmt 1.12.0-stable (4fe83d837d 2026-12-22)",
+    "clippy_version": "clippy 0.1.101 (4fe83d837d 2026-12-22)",
+    "nvcc_version": "Cuda compilation tools, release 13.5, V13.5.79",
+    "nvcc_cuda_version": {
+      "major": 13,
+      "minor": 5
+    },
+    "nvrtc_available": true,
+    "cublas_available": true,
+    "ncu_version": "Version 2026.4.1.0 (build 39427039) (public-release)",
+    "nsys_version": "NVIDIA Nsight Systems version 2026.5.2.448-265239295993v0",
+    "nsys_on_path": false,
+    "compute_sanitizer_version": "Version 2026.4.0.0 (build 39431206) (public-release)",
+    "host_cpp_compiler": "MSVC 14.51.36231 (VS BuildTools)",
+    "host_cpp_on_path": false,
+    "wsl_linux_distro_available": false,
+    "python_version": "Python 3.14.6",
+    "pytorch_oracle": null
+  },
+  "checks": [
+    {
+      "id": "rust_toolchain",
+      "category": "toolchain",
+      "status": "AVAILABLE",
+      "summary": "rustc 1.101.0 (4fe83d837 2026-12-22); cargo 1.101.0 (6b5fa4792 2026-12-16)",
+      "detail": "rustfmt=rustfmt 1.12.0-stable (4fe83d837d 2026-12-22), clippy=clippy 0.1.101 (4fe83d837d 2026-12-22)"
+    },
+    {
+      "id": "host_os_target",
+      "category": "host",
+      "status": "WARN",
+      "summary": "Microsoft Windows 11 Home Single Language 10.0.26300",
+      "detail": "Running on Windows native host (WDDM). Primary spec target is Linux; No interactive WSL2 Linux distro detected (only Docker Desktop or none)."
+    },
+    {
+      "id": "nvidia_gpu",
+      "category": "gpu",
+      "status": "AVAILABLE",
+      "summary": "NVIDIA GeForce RTX 5070 Laptop GPU (cc 12.0, VRAM 8151 MiB total / 7891 MiB free)",
+      "detail": "Driver 616.56, CUDA UMD 13.4, model WDDM. GPU UUID omitted for privacy."
+    },
+    {
+      "id": "cuda_driver_toolkit_compat",
+      "category": "cuda",
+      "status": "WARN",
+      "summary": "CUDA toolkit 13.5 is newer than driver CUDA UMD 13.4",
+      "detail": "Installed nvcc/CUDA toolkit (13.5) exceeds driver-supported CUDA (13.4). PTX or cubins compiled with 13.5 defaults may fail to load on driver 13.4. Verify PTX/NVRTC target compatibility in P02/P03 before assuming execution works; do not upgrade drivers without owner approval."
+    },
+    {
+      "id": "cuda_nvrtc_cublas",
+      "category": "cuda",
+      "status": "AVAILABLE",
+      "summary": "NVRTC=present, cuBLAS=present",
+      "detail": "Presence check only; runtime compilation and linking are verified in P02/P03."
+    },
+    {
+      "id": "host_cpp_compiler",
+      "category": "toolchain",
+      "status": "WARN",
+      "summary": "MSVC 14.51.36231 (VS BuildTools) found on disk, but not on default PATH",
+      "detail": "Open a Visual Studio Developer shell or run vcvars64.bat before invoking nvcc; NVRTC does not require cl.exe."
+    },
+    {
+      "id": "profiler_ncu",
+      "category": "profiler",
+      "status": "AVAILABLE",
+      "summary": "Version 2026.4.1.0 (build 39427039) (public-release)",
+      "detail": "CLI presence only; hardware performance counter access is unverified in P00."
+    },
+    {
+      "id": "profiler_nsys",
+      "category": "profiler",
+      "status": "WARN",
+      "summary": "NVIDIA Nsight Systems version 2026.5.2.448-265239295993v0",
+      "detail": "Detected in NVIDIA Program Files directory, but not on PATH."
+    },
+    {
+      "id": "compute_sanitizer_cli",
+      "category": "sanitizer",
+      "status": "AVAILABLE",
+      "summary": "Version 2026.4.0.0 (build 39431206) (public-release)",
+      "detail": "CLI presence only; live memcheck/racecheck execution is blocked until P02/P04."
+    },
+    {
+      "id": "optional_pytorch_oracle",
+      "category": "oracle",
+      "status": "UNAVAILABLE",
+      "summary": "PyTorch not importable on default Python 3.14.6 (optional oracle)",
+      "detail": "PyTorch is an optional independent verification oracle only, never the production execution path."
+    },
+    {
+      "id": "gpu_kernel_execution",
+      "category": "gpu_gate",
+      "status": "BLOCKED",
+      "summary": "GPU kernel execution not implemented or tested in P00",
+      "detail": "Requires verified CUDA Driver FFI and reviewed baseline kernels in P02."
+    },
+    {
+      "id": "compute_sanitizer_live_run",
+      "category": "gpu_gate",
+      "status": "BLOCKED",
+      "summary": "Live Compute Sanitizer check not executed in P00",
+      "detail": "Requires compiled CUDA binaries from P02+ before memcheck/racecheck evidence exists."
+    },
+    {
+      "id": "nsight_compute_hardware_counters",
+      "category": "gpu_gate",
+      "status": "BLOCKED",
+      "summary": "Nsight Compute hardware counter permission unverified in P00",
+      "detail": "Requires an executed CUDA kernel and counter access check in P05."
+    },
+    {
+      "id": "gpu_microbenchmarking",
+      "category": "gpu_gate",
+      "status": "BLOCKED",
+      "summary": "CUDA-event microbenchmark harness not implemented in P00",
+      "detail": "Zero GPU timing measurements exist in P00; requires P05 trusted timing harness."
+    }
+  ],
+  "blocked_capabilities": [
+    "gpu_kernel_execution",
+    "compute_sanitizer_live_run",
+    "nsight_compute_hardware_counters",
+    "gpu_microbenchmarking"
+  ],
+  "warnings": [
+    "Running on Windows native host (WDDM). Primary spec target is Linux; No interactive WSL2 Linux distro detected (only Docker Desktop or none).",
+    "CUDA toolkit 13.5 is newer than driver CUDA UMD 13.4",
+    "MSVC 14.51.36231 (VS BuildTools) found on disk, but not on default PATH",
+    "Nsight Systems (nsys) is installed but not on PATH"
+  ]
+}
