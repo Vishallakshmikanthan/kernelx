@@ -1,52 +1,42 @@
 # KERNELX Project Status
 
 **Last updated:** 2026-12-31  
-**Current phase:** **P11 COMPLETE (LIVE RTX 5070 FLASHATTENTION ONLINE SOFTMAX, KERNELBENCH ADAPTER & PARETO VERIFIED) — Starting Final Phase P12 (Release Engineering, Benchmark Report, Interview Guide & Textbook)**  
-**Execution mode verified so far:** `real_gpu` (RTX 5070 Laptop GPU `sm_120` verified live across P02–P11 including FlashAttention online softmax `max_err <= 1.19e-7`)
+**Current phase:** **ALL 12 PHASES (`P00`–`P12`) COMPLETE & VERIFIED**  
+**Execution mode verified:** `real_gpu` (NVIDIA GeForce RTX 5070 Laptop GPU, `sm_120`, Driver `616.56` / CUDA UMD `13.4`, NVRTC/cuBLAS `13.5`, Compute Sanitizer `2026.4.0`)
 
 ---
 
-## Phase P00 Summary (COMPLETE)
+## Complete Phase Verification Matrix (`P00`–`P12`)
 
-| Task | Scope | Status | Evidence |
+| Phase | Scope | Status | Primary Evidence & Artifacts |
 |---|---|---|---|
-| **P00-T01** | Environment probe, GPU execution fundamentals, CPU-safe `kernelx doctor` CLI | **VERIFIED** (CPU probe) | `crates/kernelx-hardware/`, `crates/kernelx-cli/`, `evidence/p00/machine_manifest.json`, `evidence/p00/doctor_human.txt`, `docs/learning/P00-T01-environment-and-doctor.md` |
-| **P00-T02** | Modular Cargo workspace, `kernelx-core` typed errors & checked limits, DAG guard, CPU CI, ADRs, glossary, architecture | **VERIFIED** | `crates/kernelx-core/`, `.github/workflows/ci.yml`, `docs/adr/ADR-0001..0003`, `docs/GLOSSARY.md`, `docs/ARCHITECTURE.md`, `docs/learning/P00-T02-workspace-errors-and-ci.md` |
-| **P00-T03** | Versioned schemas, Threat Model, Benchmark Protocol, evidence manifest, deterministic & corruption fixtures | **VERIFIED** | `schemas/`, `docs/THREAT_MODEL.md`, `docs/BENCHMARK_PROTOCOL.md`, `benchmarks/manifest.json`, `tests/fixtures/`, `docs/learning/P00-T03-schemas-threat-model-and-fixtures.md` |
+| **P00** | Read-only `doctor`, 15-crate foundation (`kernelx-core`, `kernelx-hardware`), schemas, threat model, fixtures, CI | **VERIFIED** | `crates/kernelx-{core,hardware,cli}/`, `schemas/`, `tests/fixtures/`, `evidence/p00/`, `docs/learning/P00-T01..T03` |
+| **P01** | Workload contracts (`TensorMeta`, strict YAML/JSON), `f64` CPU references, PyTorch `float64` cross-check, registry & fixtures | **VERIFIED** | `crates/kernelx-workload/`, `python/oracle_reference.py`, `evidence/p01/pytorch_oracle_crosscheck.json`, `docs/learning/P01-T01..T03` |
+| **P02** | Audited Rust CUDA runtime, native `sm_120` CUBIN, 5 baseline kernels, cuBLAS 13 SGEMM, 4-tool Compute Sanitizer gate | **VERIFIED (LIVE GPU)** | `crates/kernelx-cuda/`, `kernels/cuda/`, `evidence/p02/` (`0 errors / 0 hazards` after fixing 140 `racecheck` WAR hazards), `docs/learning/P02-T01..T04` |
+| **P03** | NVRTC runtime compiler, typed templates (`WarpShuffle`/`SharedTree`/`float4`), 6-flag allowlist, SHA-256 atomic cache | **VERIFIED (LIVE GPU)** | `crates/kernelx-compiler/`, `evidence/p03/p03_compiler_gpu.txt`, `docs/learning/P03-T01-nvrtc-compiler-and-ptx-cubin.md` |
+| **P04** | Independent correctness arena (`OUTPUT_SENTINEL`, immutability, adversarial cases, 5 negative broken-kernel fixtures) | **VERIFIED (LIVE GPU)** | `crates/kernelx-verify/`, `evidence/p04/p04_verify_arena.txt`, `docs/learning/P04-T01-independent-correctness-arena.md` |
+| **P05** | Trusted CUDA-event microbenchmark harness (100 samples, interleaved A/B, thermal telemetry) & Roofline/NCU profiler | **VERIFIED (LIVE GPU)** | `crates/kernelx-bench/`, `crates/kernelx-profile/`, `evidence/p05/rtx5070_benchmark_suite.json`, `docs/learning/P05-T01-benchmark-harness-and-roofline.md` |
+| **P06** | CUDA-free deterministic offline search (`Grid`/`Random`/`Evolutionary`/Pareto) & crash-safe WAL/SQLite-export store | **VERIFIED (LIVE GPU)** | `crates/kernelx-{search,store}/`, `evidence/p06/rtx5070_search_comparison.json` (`softmax 1.083×` held-out win; DVFS DRAM proof), `docs/learning/P06-T01` |
+| **P07** | **Flagship** fused `residual+RMSNorm` (`float4`), `kernelx-export` FERRUM ABI v1, full developer CLI (`run`/`status`/`inspect`/`compare`/`export`/`report`) | **VERIFIED (LIVE GPU)** | `crates/kernelx-{export,cli}/`, `kernels/abi/README.md`, `evidence/p07/` (**`1.223×–1.228×`** = 97.9% Roofline ceiling; live CUBIN ABI verified), `docs/learning/P07-T01` |
+| **P08** | Provider-independent proposal schemas (`kernelx-propose`), RAII exclusive GPU lease (`kernelx-worker`), state machine & quarantine (`kernelx-controller`) | **VERIFIED** | `crates/kernelx-{propose,worker,controller}/` (all 15 core DAG crates complete), `docs/learning/P08-T01` |
+| **P09** | `16×16` tiled SGEMM vs cuBLAS 13 (`1.87` vs `8.17 TFLOP/s`), bit-exact INT8/INT4 dequantization (`298 GB/s`), CUDA Graph scope | **VERIFIED (LIVE GPU)** | `kernels/cuda/{tiled_gemm,dequant_int8_int4}.cu`, `evidence/p09/rtx5070_gemm_dequant_study.json`, `docs/learning/P09-T01` |
+| **P10** | Isolated SSA elementwise IR optimizer/CUDA lowering (`experiments/mlir/`) & honest native Rust GPU assessment | **VERIFIED (IR) / BLOCKED (NVPTX)** | `experiments/mlir/` (`12→5` nodes, `f64` equivalence), `experiments/cuda-rust/README.md`, `docs/learning/P10-T01` |
+| **P11** | FlashAttention-style online softmax (`max_err = 1.19e-7`, `2 MB` HBM avoided), declarative KernelBench adapter, 2D Pareto archive | **VERIFIED (LIVE GPU)** | `kernels/cuda/flash_attention_small.cu`, `workloads/kernelbench_rmsnorm_l1.json`, `evidence/p11/rtx5070_attention_and_pareto.json`, `docs/learning/P11-T01` |
+| **P12** | Hardened dual-OS CI, reproducible `demo.ps1`/`demo.sh`, `BENCHMARK_REPORT.md`, `INTERVIEW_GUIDE.md`, `TEXTBOOK.md` | **VERIFIED** | `.github/workflows/ci.yml`, `scripts/demo.{ps1,sh}`, `benchmarks/rtx5070_release_results.json`, `docs/{BENCHMARK_REPORT,INTERVIEW_GUIDE,TEXTBOOK}.md`, `docs/learning/P12-T01` |
 
-## Phase P01 Summary (IN PROGRESS)
+---
 
-| Task | Scope | Status | Evidence |
-|---|---|---|---|
-| **P01-T01** | Workload schema, validated tensor metadata (`TensorMeta`), checked strides/spans, domain rules, strict JSON/YAML parsers | **VERIFIED** | `crates/kernelx-workload/`, `workloads/rmsnorm_small.yaml`, `docs/learning/P01-T01-workload-schema-and-tensor-metadata.md` (24 workspace tests pass) |
-| **P01-T02** | Independent CPU reference mathematics (`vector_add`, `fused_elementwise`, stable `softmax`, `rms_norm`, `swiglu`) & PyTorch `float64` cross-check | **VERIFIED** | `crates/kernelx-workload/src/reference.rs`, `python/oracle_reference.py`, `evidence/p01/pytorch_oracle_crosscheck.json`, `docs/learning/P01-T02-cpu-reference-mathematics.md` |
-| **P01-T03** | Workload registry, deterministic SplitMix64 fixture generator, per-op dtype tolerances, `kernelx workloads list` & `validate` CLI | **VERIFIED** | `crates/kernelx-workload/src/registry.rs`, `crates/kernelx-cli/src/main.rs`, `docs/learning/P01-T03-registry-fixtures-and-tolerances.md` (33 tests pass) |
+## Explicitly Blocked / Out-of-Scope Capabilities (Honest Disclosure)
 
-## Hardware & Environment Facts Observed (2026-12-30)
-
-- **Host OS:** Microsoft Windows 11 Home Single Language `10.0.26300` (`x86_64`), WDDM driver model. (`WARN`: primary spec target is Linux; WSL2 currently has only `docker-desktop` Stopped, no interactive Linux distro.)
-- **CPU / RAM:** Intel Core Ultra 7 255HX (20 logical cores), 32,189 MiB total RAM.
-- **GPU:** NVIDIA GeForce RTX 5070 Laptop GPU, compute capability `12.0` (`sm_120`), 8,151 MiB total VRAM.
-- **Driver vs CUDA Toolkit (`WARN`):**
-  - GPU Driver `616.56` reports **`CUDA UMD Version: 13.4`**.
-  - Installed CUDA Toolkit reports **`nvcc release 13.5, V13.5.79`** (`nvrtc64_130_0.dll`, `cublas64_13.dll`, `nvrtc.h` present).
-  - **Action needed before P02/P03 GPU execution:** Test PTX/cubin loading compatibility on this driver, or obtain owner approval before upgrading driver / aligning CUDA toolkit version.
-- **Host C++ Compiler (`WARN`):** Visual Studio 18 BuildTools (`MSVC 14.51.36231`) installed on disk, not on default `PATH`.
-- **Profilers & Sanitizer:** `ncu` 2026.4.1 (on PATH), `compute-sanitizer` 2026.4.0 (on PATH), `nsys` 2026.5.2 (installed, not on PATH).
-- **Rust Toolchain:** `rustc 1.101.0`, `cargo 1.101.0`, `rustfmt 1.12.0`, `clippy 0.1.101` (pinned in `rust-toolchain.toml` + `Cargo.lock`).
-- **Optional PyTorch Oracle:** Default `python` (3.14.6) has no PyTorch; secondary Python 3.13.14 has `torch 2.12.0.dev20260408+cu128` (`cuda=True`).
-
-## Explicitly BLOCKED Capabilities (Zero Fake GPU Claims)
-
-| Capability | Status | Unblocking Phase / Requirement |
+| Capability | Status | Reason |
 |---|---|---|
-| `gpu_kernel_execution` | **VERIFIED (P02)** | Live RTX 5070 `sm_120` native CUBIN via NVRTC 13.5 on Driver 616.56 (CUDA UMD 13.4); `vector_add`, `fused_elementwise`, `swiglu`, `softmax`, `rmsnorm`, and `cuBLAS` SGEMM verified |
-| `compute_sanitizer_live_run` | **VERIFIED (P02-T04)** | `memcheck`, `racecheck`, `initcheck`, `synccheck` all passed (`0 errors`, `0 hazards`; `racecheck` caught and verified fix of real WAR race in `softmax_rowwise.cu`) |
-| `nsight_compute_hardware_counters` | **PARTIAL / BLOCKED (Admin)** | `kernelx-profile` NCU CSV parser & Roofline model verified; live Windows hardware counter collection requires elevated Administrator privileges |
-| `gpu_microbenchmarking` | **VERIFIED (P05–P06 LIVE RTX 5070)** | 100-sample CUDA-event harness (`evidence/p05/rtx5070_benchmark_suite.json`) + live Grid/Random/Evolutionary offline search with held-out A/B (`evidence/p06/rtx5070_search_comparison.json`; `softmax` `1.083x` verified speedup) |
+| `nsight_compute_hardware_counters` | **BLOCKED (Admin)** | Windows GPU performance counters require elevated Administrator privileges; NCU CSV parser & Roofline classifier are verified offline. |
+| `cutlass_fp8_sdk` | **BLOCKED (External SDK)** | CUTLASS C++ headers are not installed in this offline workspace; dense Tensor Core/FP32 GEMM baseline verified via cuBLAS 13. |
+| `native_rust_gpu_nvptx64` | **BLOCKED (Pinned Toolchain)** | Workspace pins stable `rustc 1.101.0`; nightly NVPTX/NVVM backends intentionally kept out of the stable path (`experiments/cuda-rust/README.md`). |
+| `paid_external_llm_api_calls` | **DISABLED BY GUARDRAIL** | Default offline deterministic proposer + fail-closed mock LLM JSON schema validation verified in `kernelx-propose` with zero spending. |
 
-## Git / Remote Repository State
+## Hardware Probed Live
 
-- Git repository on branch `main` synced with `https://github.com/Vishallakshmikanthan/kernelx.git`.
-- Owner standing policy (`AGENTS.md` §3): commit work as small, atomic, well-documented commits and push to `origin/main` after every verified prompt.
-- Next active phase: **`P12` (Final Release Engineering: hardened CI, demo scripts, `docs/BENCHMARK_REPORT.md`, `docs/INTERVIEW_GUIDE.md`, `docs/TEXTBOOK.md`, final end-to-end verification)**.
+- **Host:** Windows 11 x86_64 (WDDM), Intel Core Ultra 7 255HX (20 logical cores), 32,189 MiB RAM.
+- **GPU:** NVIDIA GeForce RTX 5070 Laptop GPU, compute capability `12.0` (`sm_120`), 36 SMs, warp size 32, 8,151 MiB VRAM, Driver `616.56` (CUDA UMD `13.4`), Toolkit `13.5`.
+- **Rust Toolchain:** `rustc 1.101.0`, `cargo 1.101.0`, `rustfmt 1.12.0`, `clippy 0.1.101` (pinned in `rust-toolchain.toml` + `Cargo.lock`).

@@ -2,56 +2,78 @@
 
 **Rust-native GPU kernel discovery, verification, and optimization laboratory** (Project 02 in the FERRUM ecosystem).
 
-KERNELX takes a mathematical GPU workload, searches a typed space of legal kernel configurations, compiles candidate CUDA kernels, verifies numerical correctness against an independent reference, measures real hardware latency under a fixed protocol, and exports a reproducible verified artifact. Core optimization runs completely offline without an LLM.
+KERNELX takes a mathematical GPU workload, searches a typed space of legal kernel configurations, compiles candidate CUDA kernels natively via NVRTC, verifies numerical correctness against independent `f64`/PyTorch references with sentinel & immutability guards, measures real hardware latency with interleaved CUDA-event A/B trials, and exports reproducible, tamper-evident `kernelx_ferrum_abi_v1` binary bundles. Core optimization runs **100% offline** with zero LLM dependency.
 
-> **Current Phase:** `P11` complete live on **NVIDIA GeForce RTX 5070 Laptop GPU (`sm_120`)** — 15 core crates + isolated IR crate, 72 tests passing, FlashAttention online softmax verified to `1.19e-7` vs `f64`, declarative KernelBench adapter, and 2D Pareto archive! Starting final phase `P12`.
+> **Release Status (`P00`–`P12` COMPLETE):** All **15 core Rust crates** (`unsafe_code = "forbid"` in 14/15 crates) + isolated **`experiments/mlir`** SSA IR crate verified with **`73` passing tests** (`0` Clippy warnings under `-D warnings`) and live **NVIDIA GeForce RTX 5070 Laptop GPU (`sm_120`)** evidence across all phases — highlighted by a **`1.223×–1.228×` verified fused `residual + RMSNorm` `float4` speedup (97.9% of theoretical Roofline DRAM ceiling)**, **`0 errors / 0 hazards`** across all 4 Compute Sanitizer tools, and FlashAttention online softmax verified to **`1.19e-7`** max error vs `f64`.
 
 ---
 
-## Verified Capability Matrix
+## Verified Capability Matrix (`P00`–`P12`)
 
 | Capability | Phase | Status | Evidence / Notes |
 |---|---|---|---|
-| Read-only host/GPU/CUDA/toolchain probe (`kernelx doctor [--json]`) | P00-T01 | **VERIFIED (CPU)** | Probed RTX 5070 Laptop GPU (`cc 12.0`), flagged CUDA 13.5 vs driver 13.4 mismatch; see `evidence/p00/machine_manifest.json` |
-| Modular Cargo workspace, typed errors, checked limits, SHA-256 digests, DAG check | P00-T02 | **VERIFIED (CPU)** | `cargo fmt`, `cargo clippy -D warnings`, `cargo test --workspace` pass offline |
-| Versioned JSON schemas, threat model, benchmark protocol, deterministic & corruption fixtures | P00-T03 | **VERIFIED (CPU)** | SHA-256 manifest + corruption fail-closed integration tests pass |
-| Workload schema, validated `TensorMeta`, checked strides/spans, strict YAML/JSON parser | P01-T01 | **VERIFIED (CPU)** | `crates/kernelx-workload/`, `workloads/rmsnorm_small.yaml`; 24 workspace tests pass |
-| Independent CPU reference math, PyTorch `float64` oracle cross-check, registry, fixture generator, CLI `workloads`/`validate` | P01-T02..T03 | **VERIFIED (CPU)** | `crates/kernelx-workload/`, `python/oracle_reference.py`, `evidence/p01/pytorch_oracle_crosscheck.json`; 33 tests pass |
-| CUDA Driver API host runtime, 5 reviewed baseline kernels, cuBLAS SGEMM, Compute Sanitizer gate | P02-T01..T04 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-cuda/`, `kernels/cuda/`, `evidence/p02/`; native `sm_120` CUBIN bypasses 13.5/13.4 PTX skew; 0 errors/hazards across `memcheck`/`racecheck`/`initcheck`/`synccheck` |
-| NVRTC runtime compiler, typed templates (`WarpShuffle`/`SharedTree`/`float4`), SHA-256 atomic cache | P03-T01..T04 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-compiler/`, `evidence/p03/p03_compiler_gpu.txt`; cache hit/miss + 1-byte corruption rejection verified |
-| Independent correctness arena, sentinel guards, adversarial & negative GPU fixtures | P04-T01..T04 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-verify/`, `evidence/p04/p04_verify_arena.txt`; rejects partial-write, NaN, bias, input mutation, and softmax invariant bugs |
-| Trusted CUDA-event microbenchmark harness (100 samples, interleaved A/B) & Roofline/NCU profiler | P05-T01..T04 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-bench/`, `crates/kernelx-profile/`, `evidence/p05/rtx5070_benchmark_suite.json` |
-| Deterministic offline search (grid, random, evolutionary, Pareto) + crash-safe WAL/SQLite-export lineage store | P06 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-search/`, `crates/kernelx-store/`, `evidence/p06/rtx5070_search_comparison.json`; `softmax` `1.083x` held-out A/B speedup |
-| Flagship fused `residual+RMSNorm` (`float4`), `kernelx-export`, FERRUM ABI consumer, full CLI (`run`/`status`/`inspect`/`compare`/`export`/`report`) | P07 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-export/`, `crates/kernelx-cli/`, `kernels/abi/README.md`, `evidence/p07/`; **`1.223x`** (`486.2 -> 397.4 µs`, `337.8 GB/s`) + live CUBIN ABI verification |
-| Provider-independent proposals (`kernelx-propose`), exclusive GPU lease (`kernelx-worker`), state machine & quarantine (`kernelx-controller`) | P08 | **VERIFIED (CPU)** | All 15 core DAG crates built; fail-closed LLM JSON validation, atomic GPU lease, fatal quarantine halt verified |
-| Tiled shared-memory SGEMM vs cuBLAS 13 & group-quantized INT8 (`4×`) / INT4 (`8×`) dequantization | P09 | **VERIFIED (LIVE RTX 5070)** | `kernels/cuda/{tiled_gemm,dequant_int8_int4}.cu`, `evidence/p09/rtx5070_gemm_dequant_study.json`; honest `4.37×` cuBLAS gap + `0.0` error dequant |
-| Isolated SSA elementwise IR optimizer/CUDA lowering (`experiments/mlir/`) & native Rust GPU assessment | P10 | **VERIFIED (IR) / BLOCKED (NVPTX)** | Constant folding, Mul+Add→FMA, DCE (12→5 nodes), `f64` equivalence verified; nightly NVPTX honestly `BLOCKED_PINNED_TOOLCHAIN` |
-| FlashAttention online softmax (`O(N)` HBM), declarative KernelBench adapter, 2D Pareto frontier | P11 | **VERIFIED (LIVE RTX 5070)** | `kernels/cuda/flash_attention_small.cu`, `evidence/p11/rtx5070_attention_and_pareto.json`; `max_err = 1.19e-7`, `2 MB` HBM saved at `N=512` |
+| Read-only host/GPU/CUDA/toolchain probe (`kernelx doctor [--json]`) | P00 | **VERIFIED** | `crates/kernelx-hardware/`, `evidence/p00/machine_manifest.json` |
+| 15-crate DAG root (`kernelx-core`), schemas, threat model, fixtures | P00 | **VERIFIED** | `crates/kernelx-core/`, `schemas/`, `tests/fixtures/` |
+| Workload contracts (`TensorMeta`, YAML/JSON), `f64` math & PyTorch cross-check | P01 | **VERIFIED** | `crates/kernelx-workload/`, `python/oracle_reference.py`, `evidence/p01/` (`<= 1.83e-8`) |
+| Audited CUDA Driver/NVRTC/cuBLAS runtime, 5 baselines, 4-tool Compute Sanitizer | P02 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-cuda/`, `kernels/cuda/`, `evidence/p02/` (`0 errors / 0 hazards` after fixing 140 `racecheck` WAR hazards) |
+| NVRTC runtime compiler (`sm_120` CUBIN), typed templates, SHA-256 atomic cache | P03 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-compiler/`, `evidence/p03/p03_compiler_gpu.txt` |
+| Independent correctness arena (`OUTPUT_SENTINEL`, immutability, 5 negative fixtures) | P04 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-verify/`, `evidence/p04/p04_verify_arena.txt` |
+| Trusted CUDA-event microbenchmarking (100 samples, interleaved A/B) & Roofline/NCU | P05 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-bench/`, `crates/kernelx-profile/`, `evidence/p05/rtx5070_benchmark_suite.json` |
+| CUDA-free offline search (Grid/Random/Evolutionary/Pareto) & crash-safe WAL/SQLite store | P06 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-{search,store}/`, `evidence/p06/` (`softmax 1.083×` held-out win; DVFS DRAM proof) |
+| **Flagship** fused `residual+RMSNorm` (`float4`), `kernelx-export` FERRUM ABI, full CLI | P07 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-{export,cli}/`, `kernels/abi/README.md`, `evidence/p07/` (**`1.223×–1.228×`**, 97.9% Roofline) |
+| Schema-checked proposals (`kernelx-propose`), RAII GPU lease (`kernelx-worker`), controller quarantine | P08 | **VERIFIED** | `crates/kernelx-{propose,worker,controller}/` |
+| `16×16` tiled SGEMM vs cuBLAS 13 & bit-exact INT8 (`4×`) / INT4 (`8×`) dequantization | P09 | **VERIFIED (LIVE RTX 5070)** | `kernels/cuda/{tiled_gemm,dequant_int8_int4}.cu`, `evidence/p09/` (`4.37×` honest cuBLAS gap; `0.0` err dequant at `298 GB/s`) |
+| Isolated SSA elementwise IR optimizer/CUDA lowering & native Rust GPU assessment | P10 | **VERIFIED (IR) / BLOCKED (NVPTX)** | `experiments/mlir/` (`12→5` nodes), `experiments/cuda-rust/README.md` |
+| FlashAttention online softmax (`O(N)` HBM), declarative KernelBench adapter, 2D Pareto | P11 | **VERIFIED (LIVE RTX 5070)** | `kernels/cuda/flash_attention_small.cu`, `evidence/p11/` (`1.19e-7` err, `2 MB` HBM saved at `N=512`) |
+| Hardened CI, fresh-checkout demo scripts, Benchmark Report, Interview Guide & Textbook | P12 | **VERIFIED** | `.github/workflows/ci.yml`, `scripts/demo.{ps1,sh}`, `docs/{BENCHMARK_REPORT,INTERVIEW_GUIDE,TEXTBOOK}.md` |
 
 ---
 
-## Quick Start (CPU-Safe in P00)
+## Quick Start
 
+### 1. Run Full Verification Suite (CPU-Safe on Windows or Linux)
 ```powershell
-# Verify formatting, lints, and all CPU tests
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-
-# Inspect host, GPU, CUDA, and toolchain capabilities (strictly read-only)
-cargo run -p kernelx-cli -- doctor
-cargo run -p kernelx-cli -- doctor --json
+cargo test --workspace --locked
+cargo test --manifest-path experiments/mlir/Cargo.toml
 ```
 
-## Key Documentation
+### 2. Run One-Command Reproducible Demo
+```powershell
+# CPU-safe simulated demo (no GPU required; explicitly tagged `cpu_simulation`)
+powershell -ExecutionPolicy Bypass -File scripts\demo.ps1
 
-- [AGENTS.md](AGENTS.md) — Engineering and teaching contract
-- [docs/STATUS.md](docs/STATUS.md) — Living task status, verified outputs, and blocked gates
-- [docs/learning/INDEX.md](docs/learning/INDEX.md) — Engineering textbook index (lessons `P00-T01` through `P01-T03`)
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Workspace crate DAG and module boundaries
-- [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) — Trust boundaries and untrusted candidate GPU risks
-- [docs/BENCHMARK_PROTOCOL.md](docs/BENCHMARK_PROTOCOL.md) — Numerical verification and timing honesty rules
-- [docs/GLOSSARY.md](docs/GLOSSARY.md) — Technical definitions and acronyms
+# Live CUDA GPU demo (compiles sm_XY CUBIN, verifies, benchmarks, exports FERRUM ABI bundle + HTML report)
+powershell -ExecutionPolicy Bypass -File scripts\demo.ps1 -Gpu
+```
+*(Linux/macOS: `./scripts/demo.sh` or `./scripts/demo.sh --gpu`)*
+
+### 3. Developer CLI Overview
+```powershell
+kernelx doctor [--json]
+kernelx workloads list [--json]
+kernelx validate workloads/rmsnorm_small.yaml
+kernelx run --op fused_residual_rmsnorm --rows 2048 --cols 4096 --strategy evolutionary --budget 12 --seed 42 --store .kernelx_store
+kernelx status --store .kernelx_store
+kernelx inspect --store .kernelx_store --run-id <RUN_ID>
+kernelx compare --store .kernelx_store --run-a <ID1> --run-b <ID2>
+kernelx export --store .kernelx_store --run-id <RUN_ID> --out exported_bundle
+kernelx report --store .kernelx_store --run-id <RUN_ID> --out report.html
+```
+
+---
+
+## Key Documentation & Learning Artifacts
+
+- **[docs/BENCHMARK_REPORT.md](docs/BENCHMARK_REPORT.md)** — Full live RTX 5070 measurements, 4 real engineering case studies, and honest blocked items
+- **[docs/TEXTBOOK.md](docs/TEXTBOOK.md)** — Consolidated 12-chapter GPU architecture & Rust CUDA engineering textbook
+- **[docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md)** — 60s/3m pitch scripts + 25 technical interview Q&As with model answers
+- **[docs/learning/INDEX.md](docs/learning/INDEX.md)** — Complete per-task lesson index (`P00-T01` through `P12-T01`)
+- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — 15-crate DAG, safety policies, and FERRUM separation contract
+- **[docs/STATUS.md](docs/STATUS.md)** — Living verification ledger
+- **[docs/THREAT_MODEL.md](docs/THREAT_MODEL.md)** & **[docs/BENCHMARK_PROTOCOL.md](docs/BENCHMARK_PROTOCOL.md)** — Security & numerical/timing honesty standards
+- **[kernels/abi/README.md](kernels/abi/README.md)** — Frozen `kernelx_ferrum_abi_v1` dispatch contract
 
 ## License
 
