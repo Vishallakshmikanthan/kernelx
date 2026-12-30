@@ -1,0 +1,15 @@
+[package]
+name = "kernelx-workload"
+description = "Versioned workload contracts, validated tensor metadata, fixtures, and CPU references for KERNELX"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+kernelx-core = { path = "../kernelx-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

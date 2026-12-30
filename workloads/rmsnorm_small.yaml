@@ -1,0 +1,17 @@
+# Versioned KERNELX workload specification (no executable code)
+schema_version: 1
+id: rmsnorm_128x4096_fp16
+op: rms_norm
+semantic_version: "1.0.0"
+shape: [128, 4096]
+dtype: fp16
+accumulation: fp32
+layout: contiguous_row_major
+epsilon: 0.00001
+reference_id: cpu_f64_rmsnorm_v1
+test_suite_id: rmsnorm_v1
+domain:
+  min_value: -10.0
+  max_value: 10.0
+  non_finite: reject
+  require_non_empty: true
