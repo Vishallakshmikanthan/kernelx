@@ -5,6 +5,7 @@
 //! dependencies, while CUDA-capable machines execute real reviewed GPU kernels.
 
 pub mod baselines;
+pub mod cublas;
 pub mod ffi;
 pub mod runtime;
 
@@ -12,6 +13,7 @@ pub use baselines::{
     run_fused_elementwise_f32, run_rmsnorm_rowwise_f32, run_softmax_rowwise_f32, run_swiglu_f32,
     RmsNormLaunchConfig,
 };
+pub use cublas::{CublasHandle, GemmDims};
 pub use runtime::{
     compile_cuda_for_device, run_vector_add_f32, AllocationBudget, CompiledBinaryKind, CudaBuffer,
     CudaContext, CudaDeviceInfo, CudaEvent, CudaFunction, CudaModule, CudaStream,
