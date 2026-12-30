@@ -1,0 +1,21 @@
+[package]
+name = "kernelx-compiler"
+description = "Typed CUDA template renderer, allowlisted NVRTC adapter, and SHA-256 content-addressed build cache for KERNELX"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+kernelx-core = { path = "../kernelx-core" }
+kernelx-cuda = { path = "../kernelx-cuda" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+kernelx-workload = { path = "../kernelx-workload" }
+tempfile.workspace = true
+
+[lints]
+workspace = true
