@@ -451,6 +451,7 @@ extern "C" __global__ void swiglu_f32(
         TemplateOp::FusedResidualRmsNorm => {
             emit_reduction_helpers(&mut src, params.reduction, params.block_threads);
             let unroll = params.unroll_factor;
+            let vw = params.vector_width;
             let rpb = params.rows_per_block;
             let _ = writeln!(
                 src,
@@ -476,17 +477,66 @@ extern "C" __global__ void swiglu_f32(
         float* ry = norm_out + off;
 
         float local_sq = 0.0f;
-        #pragma unroll {unroll}
-        for (unsigned int j = threadIdx.x; j < cols; j += blockDim.x) {{
-            float h = rx[j] + rr[j];
-            rs[j] = h;
-            local_sq = fmaf(h, h, local_sq);
+        bool vec4_ok = ({vw} == 4) && ((cols & 3u) == 0u)
+            && ((reinterpret_cast<unsigned long long>(rx) & 15ULL) == 0ULL)
+            && ((reinterpret_cast<unsigned long long>(rr) & 15ULL) == 0ULL)
+            && ((reinterpret_cast<unsigned long long>(w) & 15ULL) == 0ULL)
+            && ((reinterpret_cast<unsigned long long>(rs) & 15ULL) == 0ULL)
+            && ((reinterpret_cast<unsigned long long>(ry) & 15ULL) == 0ULL);
+
+        if (vec4_ok) {{
+            unsigned int vcols = cols >> 2u;
+            const float4* rx4 = reinterpret_cast<const float4*>(rx);
+            const float4* rr4 = reinterpret_cast<const float4*>(rr);
+            float4* rs4 = reinterpret_cast<float4*>(rs);
+            #pragma unroll {unroll}
+            for (unsigned int j = threadIdx.x; j < vcols; j += blockDim.x) {{
+                float4 vx = rx4[j];
+                float4 vr = rr4[j];
+                float4 h;
+                h.x = vx.x + vr.x;
+                h.y = vx.y + vr.y;
+                h.z = vx.z + vr.z;
+                h.w = vx.w + vr.w;
+                rs4[j] = h;
+                local_sq = fmaf(h.x, h.x, local_sq);
+                local_sq = fmaf(h.y, h.y, local_sq);
+                local_sq = fmaf(h.z, h.z, local_sq);
+                local_sq = fmaf(h.w, h.w, local_sq);
+            }}
+        }} else {{
+            #pragma unroll {unroll}
+            for (unsigned int j = threadIdx.x; j < cols; j += blockDim.x) {{
+                float h = rx[j] + rr[j];
+                rs[j] = h;
+                local_sq = fmaf(h, h, local_sq);
+            }}
         }}
+
         float sum_sq = block_reduce_sum(local_sq, smem);
         float inv_rms = rsqrtf(sum_sq / static_cast<float>(cols) + eps);
-        #pragma unroll {unroll}
-        for (unsigned int j = threadIdx.x; j < cols; j += blockDim.x) {{
-            ry[j] = rs[j] * w[j] * inv_rms;
+
+        if (vec4_ok) {{
+            unsigned int vcols = cols >> 2u;
+            const float4* rs4 = reinterpret_cast<const float4*>(rs);
+            const float4* w4 = reinterpret_cast<const float4*>(w);
+            float4* ry4 = reinterpret_cast<float4*>(ry);
+            #pragma unroll {unroll}
+            for (unsigned int j = threadIdx.x; j < vcols; j += blockDim.x) {{
+                float4 h = rs4[j];
+                float4 wt = w4[j];
+                float4 o;
+                o.x = h.x * wt.x * inv_rms;
+                o.y = h.y * wt.y * inv_rms;
+                o.z = h.z * wt.z * inv_rms;
+                o.w = h.w * wt.w * inv_rms;
+                ry4[j] = o;
+            }}
+        }} else {{
+            #pragma unroll {unroll}
+            for (unsigned int j = threadIdx.x; j < cols; j += blockDim.x) {{
+                ry[j] = rs[j] * w[j] * inv_rms;
+            }}
         }}
     }}
 }}"#

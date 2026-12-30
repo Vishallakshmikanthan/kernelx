@@ -220,6 +220,32 @@ pub fn ref_swiglu_f32(gate: &[f32], up: &[f32], non_finite: NonFinitePolicy) -> 
     Ok(out)
 }
 
+/// Reference fused residual addition + row-wise `RMSNorm` (`f64` accumulation):
+/// returns `(sum_out, norm_out)` where `sum_out = x + residual` and
+/// `norm_out = rmsnorm(sum_out, weight, epsilon)`.
+pub fn ref_fused_residual_rmsnorm_f32(
+    x: &[f32],
+    residual: &[f32],
+    weight: &[f32],
+    rows: usize,
+    cols: usize,
+    epsilon: f64,
+    non_finite: NonFinitePolicy,
+) -> Result<(Vec<f32>, Vec<f32>)> {
+    if x.len() != residual.len() {
+        return Err(KernelxError::InvalidShape {
+            reason: format!(
+                "fused residual+rmsnorm length mismatch: x={} vs residual={}",
+                x.len(),
+                residual.len()
+            ),
+        });
+    }
+    let sum_out = ref_vector_add_f32(x, residual, non_finite)?;
+    let norm_out = ref_rmsnorm_rowwise_f32(&sum_out, weight, rows, cols, epsilon, non_finite)?;
+    Ok((sum_out, norm_out))
+}
+
 /// Educational comparison: naive sequential `f32` sum vs accurate `f64` sum.
 #[must_use]
 pub fn sum_f32_vs_f64(values: &[f32]) -> (f32, f64) {

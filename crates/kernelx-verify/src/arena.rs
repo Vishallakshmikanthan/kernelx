@@ -9,7 +9,8 @@ use crate::comparator::{
 use kernelx_core::{KernelxError, LaunchDims, Result};
 use kernelx_cuda::{CudaBuffer, CudaContext, CudaEvent, CudaModule, CudaStream};
 use kernelx_workload::reference::{
-    ref_rmsnorm_rowwise_f32, ref_softmax_rowwise_f32, ref_vector_add_f32,
+    ref_fused_residual_rmsnorm_f32, ref_rmsnorm_rowwise_f32, ref_softmax_rowwise_f32,
+    ref_vector_add_f32,
 };
 use kernelx_workload::NonFinitePolicy;
 use serde::{Deserialize, Serialize};
@@ -346,6 +347,133 @@ fn launch_gpu_softmax_with_sentinel(
     d_x.release_after_event(&stop_evt)?;
     d_y.release_after_event(&stop_evt)?;
     Ok((got, x_after))
+}
+
+/// Verifies a compiled GPU `fused_residual_rmsnorm_f32` module across zero, odd, and wide shapes
+/// with sentinel guards on BOTH `sum_out` and `norm_out` and immutability checks on `x`, `residual`, `w`.
+pub fn verify_gpu_fused_residual_rmsnorm_module(
+    ctx: &Rc<CudaContext>,
+    module: &CudaModule,
+    block_threads: u32,
+    rows_per_block: u32,
+    atol: f64,
+    rtol: f64,
+    held_out_seed: u64,
+) -> Result<ArenaVerdict> {
+    let cases = [
+        (1_u32, 4_u32, AdversarialPattern::AllZeros),
+        (32, 127, AdversarialPattern::UniformDefault),
+        (16, 1024, AdversarialPattern::AlternatingSignLarge),
+        (32, 4096, AdversarialPattern::NearZeroTinyScale),
+    ];
+
+    let mut reports = Vec::new();
+    let mut worst_abs = 0.0_f64;
+    let mut worst_rel = 0.0_f64;
+    let mut first_failure = None;
+    let mut cases_passed = 0_usize;
+
+    for (ci, &(rows, cols, pattern)) in cases.iter().enumerate() {
+        let n = (rows as usize) * (cols as usize);
+        let seed = held_out_seed.wrapping_add((ci as u64) * 37);
+        let x = generate_adversarial_vec(n, pattern, seed);
+        let res = generate_adversarial_vec(n, pattern, seed + 13);
+        let w =
+            generate_adversarial_vec(cols as usize, AdversarialPattern::UniformDefault, seed + 29);
+        let hash_x = hash_f32_slice(&x);
+        let hash_r = hash_f32_slice(&res);
+        let hash_w = hash_f32_slice(&w);
+        let (exp_sum, exp_norm) = ref_fused_residual_rmsnorm_f32(
+            &x,
+            &res,
+            &w,
+            rows as usize,
+            cols as usize,
+            1e-5,
+            NonFinitePolicy::Reject,
+        )?;
+
+        if rows_per_block == 0 {
+            return Err(KernelxError::InvalidLaunchDims {
+                reason: "rows_per_block must be > 0".to_string(),
+            });
+        }
+        let sentinel = vec![OUTPUT_SENTINEL; n];
+        let stream = CudaStream::new(Rc::clone(ctx))?;
+        let stop_evt = CudaEvent::new(Rc::clone(ctx))?;
+        let mut d_x = CudaBuffer::<f32>::alloc(Rc::clone(ctx), n)?;
+        let mut d_r = CudaBuffer::<f32>::alloc(Rc::clone(ctx), n)?;
+        let mut d_w = CudaBuffer::<f32>::alloc(Rc::clone(ctx), cols as usize)?;
+        let mut d_sum = CudaBuffer::<f32>::alloc(Rc::clone(ctx), n)?;
+        let mut d_norm = CudaBuffer::<f32>::alloc(Rc::clone(ctx), n)?;
+        d_x.copy_from_host_on_stream(&x, &stream)?;
+        d_r.copy_from_host_on_stream(&res, &stream)?;
+        d_w.copy_from_host_on_stream(&w, &stream)?;
+        d_sum.copy_from_host_on_stream(&sentinel, &stream)?;
+        d_norm.copy_from_host_on_stream(&sentinel, &stream)?;
+
+        let dims = LaunchDims {
+            grid: [rows.div_ceil(rows_per_block), 1, 1],
+            block: [block_threads, 1, 1],
+            shared_mem_bytes: 0,
+        };
+        kernelx_cuda::launch_fused_residual_rmsnorm_raw(
+            module, &stream, &dims, &d_x, &d_r, &d_w, &d_sum, &d_norm, rows, cols, 1e-5,
+        )?;
+        stop_evt.record(&stream)?;
+        stop_evt.synchronize()?;
+
+        let got_sum = d_sum.copy_to_host()?;
+        let got_norm = d_norm.copy_to_host()?;
+        let x_after = d_x.copy_to_host()?;
+        let r_after = d_r.copy_to_host()?;
+        let w_after = d_w.copy_to_host()?;
+        d_x.release_after_event(&stop_evt)?;
+        d_r.release_after_event(&stop_evt)?;
+        d_w.release_after_event(&stop_evt)?;
+        d_sum.release_after_event(&stop_evt)?;
+        d_norm.release_after_event(&stop_evt)?;
+
+        let rep_sum = compare_elementwise(&got_sum, &exp_sum, atol, rtol, NonFinitePolicy::Reject);
+        let mut rep =
+            compare_elementwise(&got_norm, &exp_norm, atol, rtol, NonFinitePolicy::Reject);
+        if !rep_sum.passed {
+            rep = rep_sum;
+        }
+        if rep.passed {
+            if let Some((kind, detail)) = check_input_immutability(&hash_x, &x_after, "x")
+                .or_else(|| check_input_immutability(&hash_r, &r_after, "residual"))
+                .or_else(|| check_input_immutability(&hash_w, &w_after, "w"))
+            {
+                rep.passed = false;
+                rep.failure_kind = Some(kind);
+                rep.failure_detail = Some(detail);
+            }
+        }
+        if rep.max_abs_error > worst_abs {
+            worst_abs = rep.max_abs_error;
+        }
+        if rep.max_rel_error > worst_rel {
+            worst_rel = rep.max_rel_error;
+        }
+        if rep.passed {
+            cases_passed += 1;
+        } else if first_failure.is_none() {
+            first_failure = rep.failure_detail.clone();
+        }
+        reports.push(rep);
+    }
+
+    let cases_run = reports.len();
+    Ok(ArenaVerdict {
+        passed: cases_passed == cases_run,
+        cases_run,
+        cases_passed,
+        worst_abs_error: worst_abs,
+        worst_rel_error: worst_rel,
+        first_failure,
+        case_reports: reports,
+    })
 }
 
 /// Returns `true` if a failure kind is considered an explicit disqualifying defect.
