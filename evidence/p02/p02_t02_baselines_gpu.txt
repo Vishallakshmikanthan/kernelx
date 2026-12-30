@@ -1,0 +1,19 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.11s
+     Running tests\baseline_kernels_gpu_tests.rs (target\debug\build\kernelx-cuda/3ed9aa5e14a3ffc1\out\baseline_kernels_gpu_tests-3ed9aa5e14a3ffc1.exe)
+
+running 1 test
+  PASS fused_elementwise n=1023   block=192 max_abs_err=9.537e-7 ms=0.0402
+  PASS fused_elementwise n=65536  block=192 max_abs_err=9.537e-7 ms=0.0303
+  PASS swiglu            n=1023   block=256 max_abs_err=9.537e-7 ms=0.0195
+  PASS swiglu            n=131072 block=256 max_abs_err=1.907e-6 ms=0.0320
+  PASS softmax           1x4    block=32  max_abs_err=5.960e-8 ms=0.0208
+  PASS softmax           32x127  block=96  max_abs_err=1.490e-8 ms=0.0132
+  PASS softmax           128x4096 block=256 max_abs_err=9.313e-10 ms=0.0458
+  PASS softmax           4x8193 block=256 max_abs_err=2.328e-10 ms=0.0506
+  PASS rmsnorm           1x4    block=32  max_abs_err=1.192e-7 ms=0.0235
+  PASS rmsnorm           32x127  block=96  max_abs_err=2.384e-7 ms=0.0120
+  PASS rmsnorm           128x4096 block=256 max_abs_err=4.768e-7 ms=0.0355
+test gpu_baselines_match_f64_reference_on_odd_small_large_and_nonmultiple_blocks ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.88s
+
