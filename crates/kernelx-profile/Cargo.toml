@@ -1,0 +1,15 @@
+[package]
+name = "kernelx-profile"
+description = "Roofline bottleneck analysis and Nsight Compute CSV report import for KERNELX"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+kernelx-core = { path = "../kernelx-core" }
+serde.workspace = true
+
+[lints]
+workspace = true
