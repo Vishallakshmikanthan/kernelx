@@ -336,3 +336,155 @@ pub fn run_rmsnorm_rowwise_f32(
     d_y.release_after_event(&stop_evt)?;
     Ok((out, ms))
 }
+
+/// Launches `rmsnorm_rowwise_f32` onto pre-allocated device buffers (used by P04 sentinel arena & P05 timer).
+#[allow(clippy::too_many_arguments)]
+pub fn launch_rmsnorm_raw(
+    module: &CudaModule,
+    stream: &CudaStream,
+    dims: &LaunchDims,
+    d_x: &CudaBuffer<f32>,
+    d_w: &CudaBuffer<f32>,
+    d_y: &CudaBuffer<f32>,
+    rows: u32,
+    cols: u32,
+    eps: f32,
+) -> Result<()> {
+    let expected = (rows as usize).saturating_mul(cols as usize);
+    if d_x.len() != expected || d_y.len() != expected || d_w.len() != cols as usize {
+        return Err(KernelxError::InvalidShape {
+            reason: "pre-allocated rmsnorm device buffer length mismatch".to_string(),
+        });
+    }
+    let func = module.get_function("rmsnorm_rowwise_f32")?;
+    let mut p_x = d_x.device_ptr();
+    let mut p_w = d_w.device_ptr();
+    let mut p_y = d_y.device_ptr();
+    let mut r_arg = rows;
+    let mut c_arg = cols;
+    let mut eps_arg = eps;
+    let mut params: [*mut c_void; 6] = [
+        (&raw mut p_x).cast(),
+        (&raw mut p_w).cast(),
+        (&raw mut p_y).cast(),
+        (&raw mut r_arg).cast(),
+        (&raw mut c_arg).cast(),
+        (&raw mut eps_arg).cast(),
+    ];
+    // SAFETY: Buffer lengths validated above; ABI matches `rmsnorm_rowwise_f32`; `CudaBuffer::Drop`
+    // synchronizes before freeing VRAM.
+    unsafe { func.launch(stream, dims, &mut params) }
+}
+
+/// Launches `softmax_rowwise_f32` onto pre-allocated device buffers (used by P04 & P05).
+pub fn launch_softmax_raw(
+    module: &CudaModule,
+    stream: &CudaStream,
+    dims: &LaunchDims,
+    d_x: &CudaBuffer<f32>,
+    d_y: &CudaBuffer<f32>,
+    rows: u32,
+    cols: u32,
+) -> Result<()> {
+    let expected = (rows as usize).saturating_mul(cols as usize);
+    if d_x.len() != expected || d_y.len() != expected {
+        return Err(KernelxError::InvalidShape {
+            reason: "pre-allocated softmax device buffer length mismatch".to_string(),
+        });
+    }
+    let func = module.get_function("softmax_rowwise_f32")?;
+    let mut p_x = d_x.device_ptr();
+    let mut p_y = d_y.device_ptr();
+    let mut r_arg = rows;
+    let mut c_arg = cols;
+    let mut params: [*mut c_void; 4] = [
+        (&raw mut p_x).cast(),
+        (&raw mut p_y).cast(),
+        (&raw mut r_arg).cast(),
+        (&raw mut c_arg).cast(),
+    ];
+    // SAFETY: Buffer lengths validated above; ABI matches `softmax_rowwise_f32`.
+    unsafe { func.launch(stream, dims, &mut params) }
+}
+
+/// Launches `vector_add_f32` onto pre-allocated device buffers (used by P04 & P05).
+pub fn launch_vector_add_raw(
+    module: &CudaModule,
+    stream: &CudaStream,
+    dims: &LaunchDims,
+    d_a: &CudaBuffer<f32>,
+    d_b: &CudaBuffer<f32>,
+    d_c: &CudaBuffer<f32>,
+    n: u64,
+) -> Result<()> {
+    let expected = usize::try_from(n).map_err(|_| KernelxError::ArithmeticOverflow {
+        operation: "vector_add_raw_n",
+    })?;
+    if d_a.len() != expected || d_b.len() != expected || d_c.len() != expected {
+        return Err(KernelxError::InvalidShape {
+            reason: "pre-allocated vector_add device buffer length mismatch".to_string(),
+        });
+    }
+    let func = module.get_function("vector_add_f32")?;
+    let mut p_a = d_a.device_ptr();
+    let mut p_b = d_b.device_ptr();
+    let mut p_c = d_c.device_ptr();
+    let mut n_arg = n;
+    let mut params: [*mut c_void; 4] = [
+        (&raw mut p_a).cast(),
+        (&raw mut p_b).cast(),
+        (&raw mut p_c).cast(),
+        (&raw mut n_arg).cast(),
+    ];
+    // SAFETY: Buffer lengths validated above; ABI matches `vector_add_f32`.
+    unsafe { func.launch(stream, dims, &mut params) }
+}
+
+/// Launches `fused_residual_rmsnorm_f32` onto pre-allocated device buffers (P07 flagship fusion).
+#[allow(clippy::too_many_arguments)]
+pub fn launch_fused_residual_rmsnorm_raw(
+    module: &CudaModule,
+    stream: &CudaStream,
+    dims: &LaunchDims,
+    d_x: &CudaBuffer<f32>,
+    d_res: &CudaBuffer<f32>,
+    d_w: &CudaBuffer<f32>,
+    d_sum: &CudaBuffer<f32>,
+    d_norm: &CudaBuffer<f32>,
+    rows: u32,
+    cols: u32,
+    eps: f32,
+) -> Result<()> {
+    let expected = (rows as usize).saturating_mul(cols as usize);
+    if d_x.len() != expected
+        || d_res.len() != expected
+        || d_sum.len() != expected
+        || d_norm.len() != expected
+        || d_w.len() != cols as usize
+    {
+        return Err(KernelxError::InvalidShape {
+            reason: "pre-allocated fused_residual_rmsnorm buffer length mismatch".to_string(),
+        });
+    }
+    let func = module.get_function("fused_residual_rmsnorm_f32")?;
+    let mut p_x = d_x.device_ptr();
+    let mut p_res = d_res.device_ptr();
+    let mut p_w = d_w.device_ptr();
+    let mut p_sum = d_sum.device_ptr();
+    let mut p_norm = d_norm.device_ptr();
+    let mut r_arg = rows;
+    let mut c_arg = cols;
+    let mut eps_arg = eps;
+    let mut params: [*mut c_void; 8] = [
+        (&raw mut p_x).cast(),
+        (&raw mut p_res).cast(),
+        (&raw mut p_w).cast(),
+        (&raw mut p_sum).cast(),
+        (&raw mut p_norm).cast(),
+        (&raw mut r_arg).cast(),
+        (&raw mut c_arg).cast(),
+        (&raw mut eps_arg).cast(),
+    ];
+    // SAFETY: All 5 buffer lengths validated above; ABI matches `fused_residual_rmsnorm_f32`.
+    unsafe { func.launch(stream, dims, &mut params) }
+}

@@ -10,8 +10,9 @@ pub mod ffi;
 pub mod runtime;
 
 pub use baselines::{
-    run_fused_elementwise_f32, run_rmsnorm_rowwise_f32, run_softmax_rowwise_f32, run_swiglu_f32,
-    RmsNormLaunchConfig,
+    launch_fused_residual_rmsnorm_raw, launch_rmsnorm_raw, launch_softmax_raw,
+    launch_vector_add_raw, run_fused_elementwise_f32, run_rmsnorm_rowwise_f32,
+    run_softmax_rowwise_f32, run_swiglu_f32, RmsNormLaunchConfig,
 };
 pub use cublas::{CublasHandle, GemmDims};
 pub use runtime::{
