@@ -1,0 +1,30 @@
+   Compiling fastrand v2.5.0
+   Compiling once_cell v1.21.4
+   Compiling windows-sys v0.61.2
+   Compiling getrandom v0.4.4
+   Compiling tempfile v3.27.0
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.21s
+     Running unittests src\lib.rs (target\debug\build\kernelx-compiler/ecf2403b0a472dca\out\kernelx_compiler-ecf2403b0a472dca.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\compiler_tests.rs (target\debug\build\kernelx-compiler/43bb9ea3c2e76f4d\out\compiler_tests-43bb9ea3c2e76f4d.exe)
+
+running 3 tests
+test rejects_disallowed_flags_and_invalid_template_parameters ... ok
+test content_addressed_cache_detects_invalidation_and_disk_corruption ... ok
+  PASS P03 variant op=rmsnorm red=WarpShuffle vw=1 blk=128 compile_ms=63 bin=12282B max_err=4.768e-7 run_ms=0.0369
+  PASS P03 variant op=rmsnorm red=SharedTree vw=4 blk=256 compile_ms=105 bin=16150B max_err=4.768e-7 run_ms=0.0238
+  PASS P03 variant op=softmax red=SharedTree vw=1 blk=256 compile_ms=61 bin=11632B max_err=1.397e-9 run_ms=0.0333
+test live_nvrtc_compiles_caches_and_runs_multiple_rmsnorm_and_softmax_variants_on_gpu ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+   Doc-tests kernelx_compiler
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
