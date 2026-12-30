@@ -1,7 +1,7 @@
 # KERNELX Project Status
 
-**Last updated:** 2026-12-30  
-**Current phase:** **P01 — In Progress (`P01-T01` VERIFIED; next unfinished task: `P01-T02`)**  
+**Last updated:** 2026-12-31  
+**Current phase:** **P01 COMPLETE — Starting Phase P02 (`P02-T01`: Rust CUDA Driver Runtime & Vector Add)**  
 **Execution mode verified so far:** `cpu_probe_only` / `cpu_reference_contracts` (zero GPU kernels compiled or executed yet)
 
 ---
@@ -19,8 +19,8 @@
 | Task | Scope | Status | Evidence |
 |---|---|---|---|
 | **P01-T01** | Workload schema, validated tensor metadata (`TensorMeta`), checked strides/spans, domain rules, strict JSON/YAML parsers | **VERIFIED** | `crates/kernelx-workload/`, `workloads/rmsnorm_small.yaml`, `docs/learning/P01-T01-workload-schema-and-tensor-metadata.md` (24 workspace tests pass) |
-| **P01-T02** | Independent CPU reference mathematics (`vector_add`, `fused_elementwise`, stable `softmax`, `rms_norm`) & optional PyTorch cross-check | **PLANNED (NEXT)** | Pending |
-| **P01-T03** | Workload registry, deterministic fixture generator, per-op dtype tolerances & non-finite/mask policies | **PLANNED** | Pending |
+| **P01-T02** | Independent CPU reference mathematics (`vector_add`, `fused_elementwise`, stable `softmax`, `rms_norm`, `swiglu`) & PyTorch `float64` cross-check | **VERIFIED** | `crates/kernelx-workload/src/reference.rs`, `python/oracle_reference.py`, `evidence/p01/pytorch_oracle_crosscheck.json`, `docs/learning/P01-T02-cpu-reference-mathematics.md` |
+| **P01-T03** | Workload registry, deterministic SplitMix64 fixture generator, per-op dtype tolerances, `kernelx workloads list` & `validate` CLI | **VERIFIED** | `crates/kernelx-workload/src/registry.rs`, `crates/kernelx-cli/src/main.rs`, `docs/learning/P01-T03-registry-fixtures-and-tolerances.md` (33 tests pass) |
 
 ## Hardware & Environment Facts Observed (2026-12-30)
 

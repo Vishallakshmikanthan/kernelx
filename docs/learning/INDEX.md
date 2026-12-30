@@ -15,8 +15,8 @@ Every numbered engineering task has a 14-section lesson written *before* coding 
 | Task | Topic | Status | Lesson File |
 |---|---|---|---|
 | **P01-T01** | Workload Schema and Validated Tensor Metadata | **VERIFIED** | `docs/learning/P01-T01-workload-schema-and-tensor-metadata.md` |
-| **P01-T02** | Independent CPU Reference Mathematics & Oracle Cross-Check | **PLANNED (NEXT)** | *(Pending)* |
-| **P01-T03** | Workload Registry, Deterministic Fixture Generator & Tolerance Policy | **PLANNED** | *(Pending)* |
+| **P01-T02** | Independent CPU Reference Mathematics & Oracle Cross-Check | **VERIFIED** | `docs/learning/P01-T02-cpu-reference-mathematics.md` |
+| **P01-T03** | Workload Registry, Deterministic Fixture Generator & Tolerance Policy | **VERIFIED** | `docs/learning/P01-T03-registry-fixtures-and-tolerances.md` |
 
 ## Upcoming Phases
 
