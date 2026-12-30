@@ -4,7 +4,7 @@
 
 KERNELX takes a mathematical GPU workload, searches a typed space of legal kernel configurations, compiles candidate CUDA kernels, verifies numerical correctness against an independent reference, measures real hardware latency under a fixed protocol, and exports a reproducible verified artifact. Core optimization runs completely offline without an LLM.
 
-> **Current Phase:** `P02` complete live on **NVIDIA GeForce RTX 5070 Laptop GPU (`sm_120`)** — 40 workspace tests passing, 5 reviewed CUDA kernels + cuBLAS 13 SGEMM verified, and all 4 Compute Sanitizer tools (`memcheck`, `racecheck`, `initcheck`, `synccheck`) passing with `0 errors / 0 hazards`! Starting `P03` (`kernelx-compiler`).
+> **Current Phase:** `P06` complete live on **NVIDIA GeForce RTX 5070 Laptop GPU (`sm_120`)** — 11 workspace crates, 59 tests passing, live Grid/Random/Evolutionary search with held-out A/B confirmation (`softmax 1024×4096` `1.083x` verified speedup) and crash-safe WAL lineage store! Starting `P07` (Flagship).
 
 ---
 
@@ -21,7 +21,7 @@ KERNELX takes a mathematical GPU workload, searches a typed space of legal kerne
 | NVRTC runtime compiler, typed templates (`WarpShuffle`/`SharedTree`/`float4`), SHA-256 atomic cache | P03-T01..T04 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-compiler/`, `evidence/p03/p03_compiler_gpu.txt`; cache hit/miss + 1-byte corruption rejection verified |
 | Independent correctness arena, sentinel guards, adversarial & negative GPU fixtures | P04-T01..T04 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-verify/`, `evidence/p04/p04_verify_arena.txt`; rejects partial-write, NaN, bias, input mutation, and softmax invariant bugs |
 | Trusted CUDA-event microbenchmark harness (100 samples, interleaved A/B) & Roofline/NCU profiler | P05-T01..T04 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-bench/`, `crates/kernelx-profile/`, `evidence/p05/rtx5070_benchmark_suite.json` |
-| Deterministic offline search (grid, random, evolutionary) + SQLite lineage | P06 | **PLANNED** | Not yet implemented |
+| Deterministic offline search (grid, random, evolutionary, Pareto) + crash-safe WAL/SQLite-export lineage store | P06 | **VERIFIED (LIVE RTX 5070)** | `crates/kernelx-search/`, `crates/kernelx-store/`, `evidence/p06/rtx5070_search_comparison.json`; `softmax` `1.083x` held-out A/B speedup |
 | Flagship fused ops, developer CLI (`run`/`inspect`/`compare`/`export`), FERRUM ABI | P07 | **PLANNED** | Not yet implemented |
 
 ---

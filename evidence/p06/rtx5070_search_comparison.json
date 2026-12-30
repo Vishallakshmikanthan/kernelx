@@ -1,0 +1,149 @@
+{
+  "execution_mode": "real_gpu",
+  "device_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "compute_capability": "12.0",
+  "telemetry_before": {
+    "temperature_c": 48,
+    "graphics_clock_mhz": 1417,
+    "memory_clock_mhz": 11001,
+    "power_draw_w": 11.55,
+    "pstate": "P5"
+  },
+  "telemetry_after": {
+    "temperature_c": 51,
+    "graphics_clock_mhz": 405,
+    "memory_clock_mhz": 9001,
+    "power_draw_w": 8.48,
+    "pstate": "P4"
+  },
+  "runs": [
+    {
+      "op": "rms_norm",
+      "shape": [
+        2048,
+        4096
+      ],
+      "strategy": "grid",
+      "seed": 100,
+      "total_evaluations": 18,
+      "verified_count": 18,
+      "failed_count": 0,
+      "duplicates_skipped": 0,
+      "baseline_median_us": 209.35999353726706,
+      "best_median_us": 209.35999353726706,
+      "best_genome": {
+        "op": "rms_norm",
+        "block_threads": 256,
+        "vector_width": 1,
+        "reduction": "warp_shuffle",
+        "unroll_factor": 1,
+        "rows_per_block": 1,
+        "use_fast_math": false
+      },
+      "search_speedup_ratio": 1.0,
+      "held_out_ab_outcome": "inconclusive_noise",
+      "held_out_ab_baseline_us": 209.0880076090495,
+      "held_out_ab_best_us": 209.35466885566711,
+      "held_out_ab_speedup_ratio": 0.9987262703617971,
+      "held_out_ab_best_bw_gbs": 320.6293337851345,
+      "pareto_compile_count": 2,
+      "pareto_smem_count": 1
+    },
+    {
+      "op": "rms_norm",
+      "shape": [
+        2048,
+        4096
+      ],
+      "strategy": "random",
+      "seed": 101,
+      "total_evaluations": 18,
+      "verified_count": 18,
+      "failed_count": 0,
+      "duplicates_skipped": 0,
+      "baseline_median_us": 197.77599970499674,
+      "best_median_us": 195.6266661485036,
+      "best_genome": {
+        "op": "rms_norm",
+        "block_threads": 512,
+        "vector_width": 4,
+        "reduction": "shared_tree",
+        "unroll_factor": 1,
+        "rows_per_block": 1,
+        "use_fast_math": false
+      },
+      "search_speedup_ratio": 1.010986915019354,
+      "held_out_ab_outcome": "candidate_faster",
+      "held_out_ab_baseline_us": 254.75200017293295,
+      "held_out_ab_best_us": 251.36533379554749,
+      "held_out_ab_speedup_ratio": 1.0134730844792625,
+      "held_out_ab_best_bw_gbs": 267.0425829466108,
+      "pareto_compile_count": 5,
+      "pareto_smem_count": 2
+    },
+    {
+      "op": "rms_norm",
+      "shape": [
+        2048,
+        4096
+      ],
+      "strategy": "evolutionary",
+      "seed": 102,
+      "total_evaluations": 18,
+      "verified_count": 18,
+      "failed_count": 0,
+      "duplicates_skipped": 4,
+      "baseline_median_us": 209.45067207018536,
+      "best_median_us": 209.45067207018536,
+      "best_genome": {
+        "op": "rms_norm",
+        "block_threads": 256,
+        "vector_width": 1,
+        "reduction": "warp_shuffle",
+        "unroll_factor": 1,
+        "rows_per_block": 1,
+        "use_fast_math": false
+      },
+      "search_speedup_ratio": 1.0,
+      "held_out_ab_outcome": "inconclusive_noise",
+      "held_out_ab_baseline_us": 254.62399919827777,
+      "held_out_ab_best_us": 254.59733605384827,
+      "held_out_ab_speedup_ratio": 1.000104726721979,
+      "held_out_ab_best_bw_gbs": 263.6525937011484,
+      "pareto_compile_count": 2,
+      "pareto_smem_count": 1
+    },
+    {
+      "op": "softmax",
+      "shape": [
+        1024,
+        4096
+      ],
+      "strategy": "evolutionary",
+      "seed": 2026,
+      "total_evaluations": 18,
+      "verified_count": 18,
+      "failed_count": 0,
+      "duplicates_skipped": 11,
+      "baseline_median_us": 45.62133550643921,
+      "best_median_us": 42.266666889190674,
+      "best_genome": {
+        "op": "softmax",
+        "block_threads": 512,
+        "vector_width": 1,
+        "reduction": "warp_shuffle",
+        "unroll_factor": 4,
+        "rows_per_block": 1,
+        "use_fast_math": false
+      },
+      "search_speedup_ratio": 1.0793691309050553,
+      "held_out_ab_outcome": "candidate_faster",
+      "held_out_ab_baseline_us": 45.706664522488914,
+      "held_out_ab_best_us": 42.21333314975102,
+      "held_out_ab_speedup_ratio": 1.082754217970549,
+      "held_out_ab_best_bw_gbs": 794.87757768301,
+      "pareto_compile_count": 3,
+      "pareto_smem_count": 1
+    }
+  ]
+}

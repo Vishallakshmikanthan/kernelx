@@ -1,8 +1,8 @@
 # KERNELX Project Status
 
 **Last updated:** 2026-12-31  
-**Current phase:** **P05 COMPLETE (REAL 100-SAMPLE RTX 5070 MICROBENCHMARKS RECORDED) — Starting Phase P06 (`kernelx-search` + `kernelx-store`)**  
-**Execution mode verified so far:** `real_gpu` (RTX 5070 Laptop GPU `sm_120` verified for P02 kernels, cuBLAS, and Compute Sanitizer; P05 microbenchmarks still `BLOCKED` until P05)
+**Current phase:** **P06 COMPLETE (LIVE RTX 5070 OFFLINE SEARCH + WAL STORE VERIFIED) — Starting Phase P07 (Flagship Fused Ops, CLI, Export & FERRUM ABI)**  
+**Execution mode verified so far:** `real_gpu` (RTX 5070 Laptop GPU `sm_120` verified through P06: P02 baselines + cuBLAS + Compute Sanitizer, P03 NVRTC cache, P04 verification arena, P05 100-sample microbenchmarks, P06 Grid/Random/Evolutionary live search + held-out A/B)
 
 ---
 
@@ -43,10 +43,10 @@
 | `gpu_kernel_execution` | **VERIFIED (P02)** | Live RTX 5070 `sm_120` native CUBIN via NVRTC 13.5 on Driver 616.56 (CUDA UMD 13.4); `vector_add`, `fused_elementwise`, `swiglu`, `softmax`, `rmsnorm`, and `cuBLAS` SGEMM verified |
 | `compute_sanitizer_live_run` | **VERIFIED (P02-T04)** | `memcheck`, `racecheck`, `initcheck`, `synccheck` all passed (`0 errors`, `0 hazards`; `racecheck` caught and verified fix of real WAR race in `softmax_rowwise.cu`) |
 | `nsight_compute_hardware_counters` | **PARTIAL / BLOCKED (Admin)** | `kernelx-profile` NCU CSV parser & Roofline model verified; live Windows hardware counter collection requires elevated Administrator privileges |
-| `gpu_microbenchmarking` | **VERIFIED (P05 LIVE RTX 5070)** | 100-sample CUDA-event harness & interleaved A/B comparator verified in `evidence/p05/rtx5070_benchmark_suite.json` |
+| `gpu_microbenchmarking` | **VERIFIED (P05–P06 LIVE RTX 5070)** | 100-sample CUDA-event harness (`evidence/p05/rtx5070_benchmark_suite.json`) + live Grid/Random/Evolutionary offline search with held-out A/B (`evidence/p06/rtx5070_search_comparison.json`; `softmax` `1.083x` verified speedup) |
 
 ## Git / Remote Repository State
 
 - Git repository on branch `main` synced with `https://github.com/Vishallakshmikanthan/kernelx.git`.
 - Owner standing policy (`AGENTS.md` §3): commit work as small, atomic, well-documented commits and push to `origin/main` after every verified prompt.
-- Next scheduled overnight tick should pick up **`P01-T02`**.
+- Next active phase: **`P07` (Flagship fused `residual+RMSNorm`, `kernelx-export`, full CLI, FERRUM ABI consumer test)**.

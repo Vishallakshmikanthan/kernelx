@@ -45,12 +45,17 @@ Every numbered engineering task has a 14-section lesson written *before* coding 
 |---|---|---|---|
 | **P05-T01..T04** | Trusted CUDA-Event Microbenchmark Harness and Roofline Profiler | **VERIFIED (LIVE GPU)** | `docs/learning/P05-T01-benchmark-harness-and-roofline.md` |
 
+## Phase P06 | Deterministic Offline Search and Experiment Store
+
+| Task | Topic | Status | Lesson File |
+|---|---|---|---|
+| **P06-T01** | Deterministic Offline Search (Grid, Random, Evolutionary, Pareto) and Crash-Safe Experiment Store | **VERIFIED (LIVE GPU)** | `docs/learning/P06-T01-offline-search-and-experiment-store.md` |
+
 ## Upcoming Phases
 
 | Phase | Focus | Priority | Status |
 |---|---|---|---|
-| **P06** | Deterministic offline search (grid, random, evolutionary) with lineage & resume | Mandatory | `IN PROGRESS` |
-| **P07** | Fused ops, vectorization/warp reductions, developer CLI, export manifest, FERRUM ABI test | Mandatory (Flagship) | `PLANNED` |
+| **P07** | Fused ops, vectorization/warp reductions, developer CLI, export manifest, FERRUM ABI test | Mandatory (Flagship) | `IN PROGRESS` |
 | **P08–P11** | Optional LLM proposals, Tensor Cores/low-precision, native Rust GPU, FlashAttention/KernelBench | Optional Research | `PLANNED` |
 | **P12** | Release engineering, reproducible benchmark report, case study, interview guide & textbook | Mandatory | `PLANNED` |
 
