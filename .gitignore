@@ -1,0 +1,43 @@
+# Rust / Cargo build outputs
+/target/
+**/*.rs.bk
+
+# Local temporary & scratch artifacts (keep committed evidence/ and tests/fixtures/)
+/tmp/
+/artifacts/
+*.tmp
+*.bak
+*.log
+
+# Local databases and caches generated at runtime
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+.kernelx-cache/
+
+# Python virtual environments & bytecode
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# CUDA / Nsight temporary outputs
+*.ncu-rep
+*.nsys-rep
+*.qdrep
+*.ptx
+*.cubin
+*.fatbin
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment secrets (never commit credentials)
+.env
+.env.*
+!.env.example
