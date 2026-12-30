@@ -9,6 +9,8 @@ members = [
     "crates/kernelx-verify",
     "crates/kernelx-bench",
     "crates/kernelx-profile",
+    "crates/kernelx-search",
+    "crates/kernelx-store",
     "crates/kernelx-cli",
 ]
 

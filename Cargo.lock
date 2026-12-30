@@ -210,6 +210,8 @@ dependencies = [
  "kernelx-compiler",
  "kernelx-core",
  "kernelx-cuda",
+ "kernelx-search",
+ "kernelx-store",
  "kernelx-verify",
  "kernelx-workload",
  "serde",
@@ -274,6 +276,25 @@ version = "0.1.0"
 dependencies = [
  "kernelx-core",
  "serde",
+]
+
+[[package]]
+name = "kernelx-search"
+version = "0.1.0"
+dependencies = [
+ "kernelx-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "kernelx-store"
+version = "0.1.0"
+dependencies = [
+ "kernelx-core",
+ "serde",
+ "serde_json",
+ "tempfile",
 ]
 
 [[package]]
