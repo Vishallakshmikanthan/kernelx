@@ -7,6 +7,8 @@ members = [
     "crates/kernelx-cuda",
     "crates/kernelx-compiler",
     "crates/kernelx-verify",
+    "crates/kernelx-bench",
+    "crates/kernelx-profile",
     "crates/kernelx-cli",
 ]
 

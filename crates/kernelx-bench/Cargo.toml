@@ -1,0 +1,23 @@
+[package]
+name = "kernelx-bench"
+description = "Trusted CUDA-event microbenchmarking harness, statistics, interleaved A/B comparator, and thermal telemetry for KERNELX"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+kernelx-core = { path = "../kernelx-core" }
+kernelx-cuda = { path = "../kernelx-cuda" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+kernelx-compiler = { path = "../kernelx-compiler" }
+kernelx-verify = { path = "../kernelx-verify" }
+kernelx-workload = { path = "../kernelx-workload" }
+tempfile.workspace = true
+
+[lints]
+workspace = true
