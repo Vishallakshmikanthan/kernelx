@@ -18,12 +18,20 @@ Every numbered engineering task has a 14-section lesson written *before* coding 
 | **P01-T02** | Independent CPU Reference Mathematics & Oracle Cross-Check | **VERIFIED** | `docs/learning/P01-T02-cpu-reference-mathematics.md` |
 | **P01-T03** | Workload Registry, Deterministic Fixture Generator & Tolerance Policy | **VERIFIED** | `docs/learning/P01-T03-registry-fixtures-and-tolerances.md` |
 
+## Phase P02 | Rust CUDA Host Runtime and Baseline Kernels
+
+| Task | Topic | Status | Lesson File |
+|---|---|---|---|
+| **P02-T01** | Rust CUDA Driver Host Runtime and Reviewed Vector-Add Kernel | **VERIFIED (LIVE GPU)** | `docs/learning/P02-T01-cuda-driver-runtime-and-vector-add.md` |
+| **P02-T02** | Reviewed CUDA Baselines: Elementwise, Softmax, RMSNorm, and SwiGLU | **VERIFIED (LIVE GPU)** | `docs/learning/P02-T02-baseline-kernels-warp-reductions.md` |
+| **P02-T03** | Trusted cuBLAS GEMM Baseline and Row-Major vs Column-Major Layouts | **VERIFIED (LIVE GPU)** | `docs/learning/P02-T03-cublas-gemm-and-layouts.md` |
+| **P02-T04** | Device Memory Lifecycle, Driver Error Mapping, and Compute Sanitizer Gate | **VERIFIED (LIVE GPU)** | `docs/learning/P02-T04-memory-lifecycle-and-compute-sanitizer.md` |
+
 ## Upcoming Phases
 
 | Phase | Focus | Priority | Status |
 |---|---|---|---|
-| **P02** | Rust CUDA host runtime, vector-add, elementwise, softmax, RMSNorm baselines, sanitizer | Mandatory | `BLOCKED` (requires P01 + GPU driver/toolkit verification) |
-| **P03** | NVRTC runtime compiler, typed templates, content-addressed cache, compile workers | Mandatory | `BLOCKED` |
+| **P03** | NVRTC runtime compiler, typed templates, content-addressed cache, compile workers | Mandatory | `IN PROGRESS` |
 | **P04** | Independent correctness arena, randomized/adversarial tests, PyTorch oracle, sanitizer gate | Mandatory | `BLOCKED` |
 | **P05** | Trusted CUDA-event benchmark harness, baseline comparison, Nsight/roofline analysis | Mandatory | `BLOCKED` |
 | **P06** | Deterministic offline search (grid, random, evolutionary) with SQLite lineage & resume | Mandatory | `PLANNED` |

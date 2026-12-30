@@ -1,8 +1,8 @@
 # KERNELX Project Status
 
 **Last updated:** 2026-12-31  
-**Current phase:** **P01 COMPLETE — Starting Phase P02 (`P02-T01`: Rust CUDA Driver Runtime & Vector Add)**  
-**Execution mode verified so far:** `cpu_probe_only` / `cpu_reference_contracts` (zero GPU kernels compiled or executed yet)
+**Current phase:** **P02 COMPLETE (LIVE RTX 5070 `sm_120` + ALL 4 COMPUTE SANITIZER TOOLS PASSED) — Starting Phase P03 (`kernelx-compiler`)**  
+**Execution mode verified so far:** `real_gpu` (RTX 5070 Laptop GPU `sm_120` verified for P02 kernels, cuBLAS, and Compute Sanitizer; P05 microbenchmarks still `BLOCKED` until P05)
 
 ---
 
@@ -40,8 +40,8 @@
 
 | Capability | Status | Unblocking Phase / Requirement |
 |---|---|---|
-| `gpu_kernel_execution` | **BLOCKED** | P02 Rust CUDA Driver FFI + reviewed kernels + driver/toolkit compatibility check |
-| `compute_sanitizer_live_run` | **BLOCKED** | P02/P04 compiled CUDA binaries + live memcheck/racecheck execution |
+| `gpu_kernel_execution` | **VERIFIED (P02)** | Live RTX 5070 `sm_120` native CUBIN via NVRTC 13.5 on Driver 616.56 (CUDA UMD 13.4); `vector_add`, `fused_elementwise`, `swiglu`, `softmax`, `rmsnorm`, and `cuBLAS` SGEMM verified |
+| `compute_sanitizer_live_run` | **VERIFIED (P02-T04)** | `memcheck`, `racecheck`, `initcheck`, `synccheck` all passed (`0 errors`, `0 hazards`; `racecheck` caught and verified fix of real WAR race in `softmax_rowwise.cu`) |
 | `nsight_compute_hardware_counters` | **BLOCKED** | P05 kernel profiling + Windows hardware counter permission verification |
 | `gpu_microbenchmarking` | **BLOCKED** | P05 trusted CUDA-event timing harness |
 
