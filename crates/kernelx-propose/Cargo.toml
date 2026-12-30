@@ -1,0 +1,17 @@
+[package]
+name = "kernelx-propose"
+description = "Provider-independent typed kernel proposal schemas, offline deterministic proposer, and fail-closed JSON validation for KERNELX"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+kernelx-core = { path = "../kernelx-core" }
+kernelx-search = { path = "../kernelx-search" }
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
