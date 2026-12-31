@@ -7,6 +7,8 @@
   <meta name="description" content="KERNELX is a Rust-native GPU kernel optimization laboratory. Search typed CUDA templates offline, compile via NVRTC, verify against independent f64/PyTorch oracles + Compute Sanitizer, benchmark with CUDA events, and export tamper-evident FERRUM ABI v1 bundles." />
   <meta property="og:title" content="KERNELX — Rust-Native GPU Kernel Optimization Laboratory" />
   <meta property="og:description" content="1.228x verified fused residual+RMSNorm speedup (98.2% Roofline ceiling), 0 Compute Sanitizer hazards, 15 Rust crates, 100% offline core." />
+  <meta property="og:url" content="https://kernelx-rust.netlify.app/" />
+  <link rel="canonical" href="https://kernelx-rust.netlify.app/" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none'%3E%3Crect width='120' height='120' rx='28' fill='%2307080B'/%3E%3Crect x='14' y='14' width='92' height='92' rx='24' stroke='%23D94E1F' stroke-width='12'/%3E%3Cpath d='M38 38 L82 82' stroke='%23D94E1F' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M82 38 L38 82' stroke='%23F7F6F3' stroke-width='12' stroke-linecap='round'/%3E%3Crect x='52' y='52' width='16' height='16' rx='4' fill='%23D94E1F'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1285,8 +1287,11 @@
       <!-- KERNELX <-> FERRUM Separation -->
       <div class="ferrum-box reveal">
         <div class="ferrum-node">
-          <h4>KERNELX <span class="accent-txt">(This Lab)</span></h4>
+          <h4>KERNELX <span class="accent-txt">(Project 02 · This Lab)</span></h4>
           <p>Optimizes, verifies, and benchmarks individual GPU operators (<code>RMSNorm</code>, <code>Softmax</code>, <code>Fused Residual+RMSNorm</code>, <code>FlashAttention</code>, <code>INT4/INT8 Dequant</code>).</p>
+          <div style="margin-top:12px;">
+            <a class="td-mono" style="font-size:12px; color:#ff8c66; text-decoration:underline;" href="https://github.com/Vishallakshmikanthan/kernelx" target="_blank" rel="noopener noreferrer">github.com/Vishallakshmikanthan/kernelx ↗</a>
+          </div>
         </div>
         <div class="ferrum-bridge">
           kernelx_ferrum_abi_v1<br/>
@@ -1294,8 +1299,12 @@
           SHA-256 Fail-Closed
         </div>
         <div class="ferrum-node">
-          <h4>FERRUM <span class="pass-txt">(Model Runtime)</span></h4>
-          <p>Executes full LLM inference. Verifies SHA-256 digests and GPU arch before loading a KERNELX CUBIN—or falls back cleanly to its trusted baseline.</p>
+          <h4>FERRUM <span class="pass-txt">(Project 01 · LLM Runtime)</span></h4>
+          <p>Local Rust + CUDA LLM inference runtime (<code>v0.1.0</code>, 243 tests). Verifies SHA-256 digests and GPU arch before loading a KERNELX CUBIN—or falls back cleanly to its trusted baseline.</p>
+          <div style="margin-top:12px; display:flex; gap:14px; flex-wrap:wrap;">
+            <a class="td-mono" style="font-size:12px; color:#86efac; text-decoration:underline;" href="https://github.com/Vishallakshmikanthan/ferrum" target="_blank" rel="noopener noreferrer">github.com/Vishallakshmikanthan/ferrum ↗</a>
+            <a class="td-mono" style="font-size:12px; color:#9aa1b2; text-decoration:underline;" href="https://vishallakshmikanthan.github.io/ferrum/" target="_blank" rel="noopener noreferrer">FERRUM Site ↗</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1732,9 +1741,11 @@ Notice: PTX skew detected -> using native sm_120 CUBIN</pre>
       </div>
 
       <div>
-        <h4 style="font-size:15px; margin-bottom:14px;">Repository &amp; Contracts</h4>
+        <h4 style="font-size:15px; margin-bottom:14px;">Ecosystem &amp; Contracts</h4>
         <div class="foot-links">
-          <a href="https://github.com/Vishallakshmikanthan/kernelx" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          <a href="https://github.com/Vishallakshmikanthan/kernelx" target="_blank" rel="noopener noreferrer">KERNELX GitHub (Project 02)</a>
+          <a href="https://github.com/Vishallakshmikanthan/ferrum" target="_blank" rel="noopener noreferrer">FERRUM GitHub (Project 01)</a>
+          <a href="https://vishallakshmikanthan.github.io/ferrum/" target="_blank" rel="noopener noreferrer">FERRUM Launch Website</a>
           <a href="https://github.com/Vishallakshmikanthan/kernelx/blob/main/kernels/abi/README.md" target="_blank" rel="noopener noreferrer">FERRUM ABI v1 Contract</a>
           <a href="https://github.com/Vishallakshmikanthan/kernelx/blob/main/docs/STATUS.md" target="_blank" rel="noopener noreferrer">P00–P12 Verification Matrix</a>
           <a href="https://github.com/Vishallakshmikanthan/kernelx/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
