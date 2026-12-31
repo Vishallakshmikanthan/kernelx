@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+        }
+        .s12-bg {
+          position: absolute;
+          inset: 0;
+          background: #07080b;
+        }
+        .s12-world {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 4800px;
+          height: 1080px;
+        }
+        .s12-svg {
+          position: absolute;
+          inset: 0;
+          width: 4800px;
+          height: 1080px;
+        }
+        .s12-claim {
+          position: absolute;
+          left: 340px;
+          top: 496px;
+          font-family: var(--font-display, "Outfit", sans-serif);
+          font-size: 72px;
+          font-weight: 700;
+          letter-spacing: -0.03em;
+          color: #f7f6f3;
+          white-space: nowrap;
+        }
+        .s12-node {
+          position: absolute;
+          background: #ffffff;
+          color: #0b0d12;
+          border-radius: 16px;
+          padding: 18px 28px;
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          font-family: var(--font-display, "Outfit", sans-serif);
+          font-size: 34px;
+          font-weight: 700;
+          box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+          white-space: nowrap;
+        }
+        .s12-dot {
+          width: 24px;
+          height: 24px;
+          border-radius: 50%;
+          flex-shrink: 0;
+        }
+        .s12-n-top { left: 2210px; top: 214px; }
+        .s12-n-mid1 { left: 1960px; top: 498px; }
+        .s12-n-mid2 { left: 2540px; top: 498px; }
+        .s12-n-bot { left: 2210px; top: 782px; }
+
+        /* Final Lockup & Rolling Vertical Target Drum (ref 01:11-01:13!) */
+        .s12-drum-stage {
+          position: absolute;
+          left: 3440px;
+          top: 0;
+          width: 1360px;
+          height: 1080px;
+          display: flex;
+          align-items: center;
+        }
+        .s12-emblem-box {
+          position: absolute;
+          left: 320px;
+          top: 455px;
+          width: 170px;
+          height: 170px;
+        }
+        .s12-drum-window {
+          position: absolute;
+          left: 640px;
+          top: 320px;
+          width: 540px;
+          height: 440px;
+          overflow: hidden;
+        }
+        .s12-drum-list {
+          position: absolute;
+          left: 0;
+          top: 170px;
+          display: flex;
+          flex-direction: column;
+          gap: 36px;
+        }
+        .s12-drum-word {
+          font-family: var(--font-display, "Outfit", sans-serif);
+          font-size: 64px;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          height: 82px;
+          line-height: 82px;
+          color: #4b5263;
+          white-space: nowrap;
+        }
+        .s12-light-flash {
+          position: absolute;
+          inset: 0;
+          background: #f7f6f3;
+          z-index: 30;
+        }
+      </style>
+
+      <div id="root" data-composition-id="s12-pipeline" data-width="1920" data-height="1080">
+        <div class="s12-bg"></div>
+
+        <div id="s12-world" class="s12-world" data-layout-allow-overflow data-beat="bezier-pipeline">
+          <svg class="s12-svg" viewBox="0 0 4800 1080" fill="none">
+            <!-- Stem from claim to 3-way split -->
+            <path id="s12-p-stem" pathLength="100" d="M1080 540 L1580 540" stroke="#F7F6F3" stroke-width="4" stroke-dasharray="100 120" stroke-dashoffset="110" />
+            <!-- Top curved Bezier branch -->
+            <path id="s12-p-top" pathLength="100" d="M1580 540 C1760 540, 1780 256, 1980 256 L2960 256 C3140 256, 3160 540, 3340 540" stroke="#D94E1F" stroke-width="4" stroke-dasharray="100 120" stroke-dashoffset="110" />
+            <!-- Center straight branch -->
+            <path id="s12-p-mid" pathLength="100" d="M1580 540 L3340 540" stroke="#F7F6F3" stroke-width="4" stroke-dasharray="100 120" stroke-dashoffset="110" />
+            <!-- Bottom curved Bezier branch -->
+            <path id="s12-p-bot" pathLength="100" d="M1580 540 C1760 540, 1780 824, 1980 824 L2960 824 C3140 824, 3160 540, 3340 540" stroke="#16A34A" stroke-width="4" stroke-dasharray="100 120" stroke-dashoffset="110" />
+            <!-- Final bus into KERNELX emblem + connector to drum -->
+            <path id="s12-p-end" pathLength="100" d="M3340 540 L3760 540" stroke="#F7F6F3" stroke-width="4" stroke-dasharray="100 120" stroke-dashoffset="110" />
+            <path id="s12-p-conn" pathLength="100" d="M3940 540 L4055 540" stroke="#D94E1F" stroke-width="4" stroke-dasharray="100 120" stroke-dashoffset="110" />
+          </svg>
+
+          <div id="s12-claim" class="s12-claim">All verified offline.</div>
+
+          <div id="s12-n1" class="s12-node s12-n-top">
+            <div class="s12-dot" style="background:#D94E1F"></div>
+            NVRTC sm_120 CUBIN
+          </div>
+          <div id="s12-n2" class="s12-node s12-n-mid1">
+            <div class="s12-dot" style="background:#2563EB"></div>
+            f64 + PyTorch Oracle
+          </div>
+          <div id="s12-n3" class="s12-node s12-n-mid2">
+            <div class="s12-dot" style="background:#16A34A"></div>
+            Compute Sanitizer
+          </div>
+          <div id="s12-n4" class="s12-node s12-n-bot">
+            <div class="s12-dot" style="background:#16A34A"></div>
+            CUDA-Event A/B Bench
+          </div>
+
+          <div class="s12-drum-stage">
+            <svg id="s12-emb" class="s12-emblem-box" viewBox="0 0 120 120" fill="none">
+              <rect x="10" y="10" width="100" height="100" rx="28" stroke="#D94E1F" stroke-width="13" />
+              <path d="M36 36 L84 84" stroke="#D94E1F" stroke-width="13" stroke-linecap="round" />
+              <path d="M84 36 L36 84" stroke="#F7F6F3" stroke-width="13" stroke-linecap="round" />
+              <rect x="51" y="51" width="18" height="18" rx="4" fill="#D94E1F" />
+            </svg>
+
+            <div class="s12-drum-window">
+              <div id="s12-drum" class="s12-drum-list">
+                <div id="s12-dw1" class="s12-drum-word" style="color:#F7F6F3">Rust Core</div>
+                <div id="s12-dw2" class="s12-drum-word">CUDA Silicon</div>
+                <div id="s12-dw3" class="s12-drum-word">RTX 5070</div>
+                <div id="s12-dw4" class="s12-drum-word">FERRUM ABI</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="s12-flash" class="s12-light-flash" data-layout-ignore></div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        gsap.set(["#s12-n1", "#s12-n2", "#s12-n3", "#s12-n4"], { opacity: 0, scale: 0.85 });
+        gsap.set("#s12-emb", { scale: 0.5, opacity: 0 });
+        gsap.set("#s12-flash", { opacity: 0 });
+
+        // 0.0s: "All verified offline." appears + draws stem rightward
+        tl.fromTo("#s12-claim", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.36, ease: "power4.out" }, 0.05);
+        tl.to("#s12-p-stem", { strokeDashoffset: 0, autoRound: false, duration: 0.9, ease: "power2.inOut" }, 0.55);
+
+        // 1.35s: Camera tracks smoothly right onto the 3 curved Bezier branches!
+        tl.to("#s12-world", { x: -1380, duration: 1.5, ease: "power2.inOut" }, 1.25);
+        tl.to(["#s12-p-top", "#s12-p-mid", "#s12-p-bot"], { strokeDashoffset: 0, autoRound: false, duration: 2.2, ease: "power2.inOut" }, 1.5);
+
+        // Nodes pop cleanly onto each branch as the tracks reach them
+        tl.to("#s12-n2", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)" }, 2.15);
+        tl.to("#s12-n1", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)" }, 2.45);
+        tl.to("#s12-n4", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)" }, 2.65);
+        tl.to("#s12-n3", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)" }, 3.15);
+
+        // 3.7s: Camera follows converging bus rightward to the KERNELX emblem & target drum!
+        tl.to("#s12-world", { x: -3160, duration: 1.85, ease: "power2.inOut" }, 3.65);
+        tl.to("#s12-p-end", { strokeDashoffset: 0, autoRound: false, duration: 0.75, ease: "power2.out" }, 4.65);
+        tl.to("#s12-emb", { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 5.15);
+        tl.to("#s12-p-conn", { strokeDashoffset: 0, autoRound: false, duration: 0.35, ease: "power2.out" }, 5.45);
+
+        // 5.9s -> 8.2s: Vertical target drum rolls cleanly on the beats!
+        tl.to("#s12-drum", { y: -118, duration: 0.42, ease: "expo.out" }, 6.0);
+        tl.to("#s12-dw1", { color: "#4B5263", duration: 0.2 }, 6.0);
+        tl.to("#s12-dw2", { color: "#F7F6F3", duration: 0.25 }, 6.05);
+
+        tl.to("#s12-drum", { y: -236, duration: 0.42, ease: "expo.out" }, 6.72);
+        tl.to("#s12-dw2", { color: "#4B5263", duration: 0.2 }, 6.72);
+        tl.to("#s12-dw3", { color: "#F7F6F3", duration: 0.25 }, 6.77);
+
+        tl.to("#s12-drum", { y: -354, duration: 0.42, ease: "expo.out" }, 7.45);
+        tl.to("#s12-dw3", { color: "#4B5263", duration: 0.2 }, 7.45);
+        tl.to("#s12-dw4", { color: "#D94E1F", duration: 0.25 }, 7.5);
+
+        // 8.55s: Crisp light flash into Scene 13 climax & end card
+        tl.to("#s12-flash", { opacity: 1, duration: 0.28, ease: "power3.in" }, 8.55);
+
+        window.__timelines["s12-pipeline"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

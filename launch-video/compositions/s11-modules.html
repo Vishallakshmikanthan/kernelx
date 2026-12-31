@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+        }
+        .s11-bg {
+          position: absolute;
+          inset: 0;
+          background: #f7f6f3;
+        }
+        /* Orbiting 4-icon opener (ref 00:56-00:57!) */
+        .s11-orbit-wrap {
+          position: absolute;
+          left: 710px;
+          top: 290px;
+          width: 500px;
+          height: 500px;
+          transform-origin: 250px 250px;
+          z-index: 6;
+        }
+        .s11-tile {
+          position: absolute;
+          width: 120px;
+          height: 120px;
+          border-radius: 28px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 18px 40px rgba(11, 13, 18, 0.14);
+        }
+        .s11-t1 { left: 190px; top: 20px; background: #0b0d12; color: #f7f6f3; }
+        .s11-t2 { right: 20px; top: 190px; background: #d94e1f; color: #ffffff; }
+        .s11-t3 { left: 190px; bottom: 20px; background: #e8e5dc; color: #0b0d12; }
+        .s11-t4 { left: 20px; top: 190px; background: #1e293b; color: #ffffff; }
+        /* Split-screen layout (ref 00:58-01:03!) */
+        .s11-left-nav {
+          position: absolute;
+          left: 110px;
+          top: 320px;
+          width: 640px;
+          display: flex;
+          flex-direction: column;
+          gap: 32px;
+          z-index: 10;
+        }
+        .s11-nav-item {
+          display: flex;
+          align-items: center;
+          gap: 26px;
+          font-family: var(--font-display, "Outfit", sans-serif);
+          font-size: 46px;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          color: #a1a1aa;
+        }
+        .s11-mini-ico {
+          width: 68px;
+          height: 68px;
+          border-radius: 18px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+        .s11-right-stage {
+          position: absolute;
+          right: 0;
+          top: 0;
+          bottom: 0;
+          width: 1100px;
+          background: #0d111a;
+          overflow: hidden;
+          z-index: 8;
+        }
+        .s11-right-glow-a {
+          position: absolute;
+          right: -140px;
+          top: -120px;
+          width: 820px;
+          height: 820px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(217, 78, 31, 0.55) 0%, rgba(217, 78, 31, 0) 68%);
+        }
+        .s11-right-glow-b {
+          position: absolute;
+          left: -120px;
+          bottom: -160px;
+          width: 780px;
+          height: 780px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(37, 99, 235, 0.45) 0%, rgba(37, 99, 235, 0) 68%);
+        }
+        .s11-card {
+          position: absolute;
+          left: 85px;
+          right: 85px;
+          top: 165px;
+          height: 750px;
+          background: #ffffff;
+          border-radius: 28px;
+          padding: 52px 54px;
+          box-shadow: 0 36px 90px rgba(0, 0, 0, 0.45);
+          color: #0b0d12;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+        .s11-c-tag {
+          font-family: var(--font-mono, "JetBrains Mono", monospace);
+          font-size: 28px;
+          font-weight: 700;
+          color: #d94e1f;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+        }
+        .s11-c-title {
+          font-family: var(--font-display, "Outfit", sans-serif);
+          font-size: 56px;
+          font-weight: 800;
+          letter-spacing: -0.03em;
+          margin-top: 10px;
+        }
+        .s11-c-big {
+          font-family: var(--font-mono, "JetBrains Mono", monospace);
+          font-size: 88px;
+          font-weight: 800;
+          color: #0b0d12;
+          letter-spacing: -0.04em;
+        }
+        .s11-c-rows {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+        .s11-c-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 20px 26px;
+          background: #f7f6f3;
+          border: 2px solid #e6e3db;
+          border-radius: 16px;
+          font-size: 28px;
+          font-weight: 600;
+        }
+        .s11-c-val {
+          font-family: var(--font-mono, "JetBrains Mono", monospace);
+          font-weight: 700;
+          color: #16a34a;
+        }
+        .s11-dark-cut {
+          position: absolute;
+          inset: 0;
+          background: #07080b;
+          z-index: 30;
+        }
+      </style>
+
+      <div id="root" data-composition-id="s11-modules" data-width="1920" data-height="1080">
+        <div class="s11-bg"></div>
+
+        <!-- Opener 4-icon orbit -->
+        <div id="s11-orbit" class="s11-orbit-wrap">
+          <div class="s11-tile s11-t1">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" /></svg>
+          </div>
+          <div class="s11-tile s11-t2">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9" /><path d="M8 12h8M12 8v8" /></svg>
+          </div>
+          <div class="s11-tile s11-t3">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M9 9h6v6H9z" /></svg>
+          </div>
+          <div class="s11-tile s11-t4">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L3 7v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7l-9-5z" /></svg>
+          </div>
+        </div>
+
+        <!-- Split-screen Left Navigation -->
+        <div id="s11-left" class="s11-left-nav" data-beat="capability-split">
+          <div id="s11-n1" class="s11-nav-item">
+            <div class="s11-mini-ico" style="background:#D94E1F; color:#fff">⚡</div>
+            Fused RMSNorm
+          </div>
+          <div id="s11-n2" class="s11-nav-item">
+            <div class="s11-mini-ico" style="background:#0B0D12; color:#fff">◎</div>
+            FlashAttention
+          </div>
+          <div id="s11-n3" class="s11-nav-item">
+            <div class="s11-mini-ico" style="background:#2563EB; color:#fff">4b</div>
+            INT4 / INT8 Dequant
+          </div>
+          <div id="s11-n4" class="s11-nav-item">
+            <div class="s11-mini-ico" style="background:#16A34A; color:#fff">✓</div>
+            FERRUM ABI v1
+          </div>
+        </div>
+
+        <!-- Split-screen Right Stage with 4 Verified Capability Cards -->
+        <div id="s11-right" class="s11-right-stage" data-layout-allow-overflow>
+          <div class="s11-right-glow-a" data-layout-ignore></div>
+          <div class="s11-right-glow-b" data-layout-ignore></div>
+
+          <div id="s11-card1" class="s11-card">
+            <div>
+              <div class="s11-c-tag">P07 · Flagship Fusion</div>
+              <div class="s11-c-title">fused_residual_rmsnorm</div>
+            </div>
+            <div class="s11-c-big">1.228× <span style="font-size:38px; color:#D94E1F">speedup</span></div>
+            <div class="s11-c-rows">
+              <div class="s11-c-row"><span>Latency [2048 × 4096]</span><span class="s11-c-val">486.2 -> 395.8 µs</span></div>
+              <div class="s11-c-row"><span>Roofline DRAM Efficiency</span><span class="s11-c-val">98.2% of limit</span></div>
+              <div class="s11-c-row"><span>Max Error vs Rust f64</span><span class="s11-c-val">1.43e-6 PASS</span></div>
+            </div>
+          </div>
+
+          <div id="s11-card2" class="s11-card">
+            <div>
+              <div class="s11-c-tag">P11 · Online Softmax</div>
+              <div class="s11-c-title">FlashAttention Causal</div>
+            </div>
+            <div class="s11-c-big">O(N) <span style="font-size:38px; color:#2563EB">HBM memory</span></div>
+            <div class="s11-c-rows">
+              <div class="s11-c-row"><span>N² Score Matrix Eliminated</span><span class="s11-c-val">2 MB saved / head</span></div>
+              <div class="s11-c-row"><span>Single-Pass Latency [512×64]</span><span class="s11-c-val">244.5 µs live</span></div>
+              <div class="s11-c-row"><span>Max Error vs Exact f64</span><span class="s11-c-val">1.19e-7 PASS</span></div>
+            </div>
+          </div>
+
+          <div id="s11-card3" class="s11-card">
+            <div>
+              <div class="s11-c-tag">P09 · Decode Quantization</div>
+              <div class="s11-c-title">Packed INT4 &amp; INT8</div>
+            </div>
+            <div class="s11-c-big">0.0 <span style="font-size:38px; color:#16A34A">bit-exact error</span></div>
+            <div class="s11-c-rows">
+              <div class="s11-c-row"><span>INT4 Compression (g=128)</span><span class="s11-c-val">8× weight shrink</span></div>
+              <div class="s11-c-row"><span>Measured DRAM Write BW</span><span class="s11-c-val">298.3 GB/s</span></div>
+              <div class="s11-c-row"><span>INT4 vs INT8 Latency</span><span class="s11-c-val">254.8 vs 287.4 µs</span></div>
+            </div>
+          </div>
+
+          <div id="s11-card4" class="s11-card">
+            <div>
+              <div class="s11-c-tag">P07 · Production Delivery</div>
+              <div class="s11-c-title">kernelx_ferrum_abi_v1</div>
+            </div>
+            <div class="s11-c-big">SHA-256 <span style="font-size:38px; color:#16A34A">verified</span></div>
+            <div class="s11-c-rows">
+              <div class="s11-c-row"><span>manifest.json + .cu + .cubin</span><span class="s11-c-val">Fail-Closed Check</span></div>
+              <div class="s11-c-row"><span>Arch / Shape Mismatch</span><span class="s11-c-val">Safe Fallback</span></div>
+              <div class="s11-c-row"><span>Live ABI Consumer Error</span><span class="s11-c-val">4.77e-7 PASS</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="s11-dark-cut" class="s11-dark-cut" data-layout-ignore></div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        gsap.set("#s11-left", { opacity: 0, x: -40 });
+        gsap.set("#s11-right", { x: 1120 });
+        gsap.set(["#s11-card2", "#s11-card3", "#s11-card4"], { autoAlpha: 0, y: 70 });
+        gsap.set("#s11-dark-cut", { opacity: 0 });
+
+        // 0.0 -> 1.45s: 4 capability icon tiles orbit crisply around center (ref 00:56-00:57!)
+        tl.fromTo("#s11-orbit", { scale: 0.45, opacity: 0, rotation: -35 }, { scale: 1.0, opacity: 1, rotation: 95, duration: 1.15, ease: "expo.out" }, 0.0);
+        tl.to("#s11-orbit", { scale: 0.25, opacity: 0, x: -420, duration: 0.36, ease: "power3.in" }, 1.15);
+
+        // 1.42s: Split-screen slides in cleanly! Left menu + Right copper-slate showcase
+        tl.to("#s11-right", { x: 0, duration: 0.52, ease: "expo.out" }, 1.42);
+        tl.to("#s11-left", { opacity: 1, x: 0, duration: 0.48, ease: "expo.out" }, 1.48);
+        tl.to("#s11-n1", { color: "#0B0D12", x: 18, duration: 0.25 }, 1.55);
+
+        // Card 2: FlashAttention (3.15s — card1 clears before card2 appears, zero overlap)
+        tl.to("#s11-n1", { color: "#63615A", x: 0, duration: 0.2 }, 3.05);
+        tl.to("#s11-n2", { color: "#0B0D12", x: 18, duration: 0.25 }, 3.15);
+        tl.to("#s11-card1", { autoAlpha: 0, y: -55, duration: 0.22, ease: "power2.in" }, 2.98);
+        tl.to("#s11-card2", { autoAlpha: 1, y: 0, duration: 0.38, ease: "expo.out" }, 3.24);
+
+        // Card 3: INT4 / INT8 Dequant (4.78s)
+        tl.to("#s11-n2", { color: "#63615A", x: 0, duration: 0.2 }, 4.68);
+        tl.to("#s11-n3", { color: "#0B0D12", x: 18, duration: 0.25 }, 4.78);
+        tl.to("#s11-card2", { autoAlpha: 0, y: -55, duration: 0.22, ease: "power2.in" }, 4.62);
+        tl.to("#s11-card3", { autoAlpha: 1, y: 0, duration: 0.38, ease: "expo.out" }, 4.88);
+
+        // Card 4: FERRUM ABI v1 (6.42s)
+        tl.to("#s11-n3", { color: "#63615A", x: 0, duration: 0.2 }, 6.32);
+        tl.to("#s11-n4", { color: "#0B0D12", x: 18, duration: 0.25 }, 6.42);
+        tl.to("#s11-card3", { autoAlpha: 0, y: -55, duration: 0.22, ease: "power2.in" }, 6.26);
+        tl.to("#s11-card4", { autoAlpha: 1, y: 0, duration: 0.38, ease: "expo.out" }, 6.52);
+
+        // 7.92s: Crisp cut to Dark World Scene 12
+        tl.to("#s11-dark-cut", { opacity: 1, duration: 0.26, ease: "power3.in" }, 7.92);
+
+        window.__timelines["s11-modules"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

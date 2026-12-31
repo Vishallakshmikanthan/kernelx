@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+        }
+        .s05-bg {
+          position: absolute;
+          inset: 0;
+          background: #07080b;
+        }
+        .s05-headline {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 470px;
+          text-align: center;
+          font-family: var(--font-display, "Outfit", sans-serif);
+          font-size: 86px;
+          font-weight: 700;
+          letter-spacing: -0.03em;
+          color: #f7f6f3;
+          z-index: 3;
+        }
+        .s05-accent {
+          color: #d94e1f;
+        }
+        .s05-card {
+          position: absolute;
+          background: #ffffff;
+          color: #0b0d12;
+          border-radius: 18px;
+          border: 2px solid #e5e3dc;
+          box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+          padding: 24px 28px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          z-index: 5;
+        }
+        .s05-card-k {
+          font-family: var(--font-mono, "JetBrains Mono", monospace);
+          font-size: 28px;
+          font-weight: 700;
+          color: #d94e1f;
+          text-transform: uppercase;
+        }
+        .s05-card-v {
+          font-family: var(--font-display, "Outfit", sans-serif);
+          font-size: 36px;
+          font-weight: 700;
+        }
+        .s05-card-s {
+          font-family: var(--font-mono, "JetBrains Mono", monospace);
+          font-size: 28px;
+          color: #4b5260;
+        }
+        .s05-c1 { left: 100px; top: 90px; width: 510px; }
+        .s05-c2 { left: 700px; top: 55px; width: 520px; }
+        .s05-c3 { right: 90px; top: 105px; width: 520px; }
+        .s05-c4 { left: 100px; bottom: 90px; width: 520px; }
+        .s05-c5 { left: 700px; bottom: 60px; width: 520px; }
+        .s05-c6 { right: 90px; bottom: 100px; width: 520px; }
+        .s05-wipe-card {
+          position: absolute;
+          left: 710px;
+          top: 390px;
+          width: 500px;
+          height: 300px;
+          border-radius: 28px;
+          background: #f7f6f3;
+          z-index: 20;
+          transform-origin: center center;
+        }
+      </style>
+
+      <div id="root" data-composition-id="s05-proof-orbit" data-width="1920" data-height="1080">
+        <div class="s05-bg"></div>
+        <div id="s05-headline" class="s05-headline" data-beat="silicon-proof">
+          Silicon-level <span class="s05-accent">proof.</span>
+        </div>
+
+        <div id="s05-c1" class="s05-card s05-c1">
+          <div class="s05-card-k">P00 · Hardware Probe</div>
+          <div class="s05-card-v">RTX 5070 sm_120</div>
+          <div class="s05-card-s">36 SMs · 8,151 MiB VRAM</div>
+        </div>
+        <div id="s05-c2" class="s05-card s05-c2">
+          <div class="s05-card-k">P01 · Differential Oracle</div>
+          <div class="s05-card-v">Rust f64 vs PyTorch</div>
+          <div class="s05-card-s">6/6 PASS · max err 1.83e-8</div>
+        </div>
+        <div id="s05-c3" class="s05-card s05-c3">
+          <div class="s05-card-k">P02 · Compute Sanitizer</div>
+          <div class="s05-card-v">0 Errors / 0 Hazards</div>
+          <div class="s05-card-s">memcheck · racecheck · sync</div>
+        </div>
+        <div id="s05-c4" class="s05-card s05-c4">
+          <div class="s05-card-k">P03 · NVRTC Compiler</div>
+          <div class="s05-card-v">Native CUBIN Cache</div>
+          <div class="s05-card-s">6-flag allowlist · SHA-256</div>
+        </div>
+        <div id="s05-c5" class="s05-card s05-c5">
+          <div class="s05-card-k">P05 · CUDA Events</div>
+          <div class="s05-card-v">Interleaved A/B Timing</div>
+          <div class="s05-card-s">100 samples · median + IQR</div>
+        </div>
+        <div id="s05-c6" class="s05-card s05-c6">
+          <div class="s05-card-k">P07 · FERRUM ABI v1</div>
+          <div class="s05-card-v">Fail-Closed Bundle</div>
+          <div class="s05-card-s">SHA-256 verified dispatch</div>
+        </div>
+
+        <!-- Object-becomes-world card expanding seamlessly into Light World (Scene 06) -->
+        <div id="s05-wipe" class="s05-wipe-card" data-layout-ignore></div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        gsap.set("#s05-wipe", { scale: 0.01, opacity: 0 });
+
+        // Headline lands cleanly on beat 0
+        tl.fromTo("#s05-headline", { opacity: 0, scale: 0.92, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.48, ease: "expo.out" }, 0.0);
+
+        // 6 proof cards burst outward from center with rich depth & stagger (mirrors ref 00:16-00:19!)
+        const entries = [
+          { id: "#s05-c1", fx: 320, fy: 240, t: 0.35 },
+          { id: "#s05-c2", fx: 0, fy: 260, t: 0.48 },
+          { id: "#s05-c3", fx: -320, fy: 220, t: 0.6 },
+          { id: "#s05-c4", fx: 340, fy: -230, t: 0.72 },
+          { id: "#s05-c5", fx: 0, fy: -260, t: 0.84 },
+          { id: "#s05-c6", fx: -320, fy: -220, t: 0.96 }
+        ];
+        entries.forEach((e) => {
+          tl.fromTo(
+            e.id,
+            { x: e.fx, y: e.fy, scale: 0.45, opacity: 0 },
+            { x: 0, y: 0, scale: 1.0, opacity: 1, duration: 0.7, ease: "expo.out" },
+            e.t
+          );
+          tl.to(e.id, { x: -e.fx * 0.12, y: -e.fy * 0.1, duration: 1.85, ease: "none" }, e.t + 0.7);
+        });
+
+        // 3.18s: White card zooms cleanly past 100% frame to carry directly into Scene 06 Light World!
+        tl.to("#s05-wipe", { opacity: 1, duration: 0.08 }, 3.16);
+        tl.to("#s05-wipe", { scale: 4.5, borderRadius: "0px", duration: 0.56, ease: "power3.in" }, 3.18);
+
+        window.__timelines["s05-proof-orbit"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

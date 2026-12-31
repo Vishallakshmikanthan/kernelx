@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+        }
+        .s09-bg {
+          position: absolute;
+          inset: 0;
+          background: #f7f6f3;
+        }
+        .s09-cam {
+          position: absolute;
+          inset: 0;
+          width: 1920px;
+          height: 1080px;
+          transform-origin: 0px 0px;
+        }
+        .s09-app {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          background: #ffffff;
+          color: #0b0d12;
+        }
+        .s09-sidebar {
+          width: 390px;
+          background: #f4f2ec;
+          border-right: 2px solid #e4e1d8;
+          padding: 48px 34px;
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+          flex-shrink: 0;
+        }
+        .s09-brand {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          font-family: var(--font-display, "Outfit", sans-serif);
+          font-weight: 800;
+          font-size: 38px;
+          margin-bottom: 28px;
+        }
+        .s09-sec-lbl {
+          font-family: var(--font-mono, "JetBrains Mono", monospace);
+          font-size: 28px;
+          font-weight: 700;
+          color: #4b5260;
+          letter-spacing: 0.06em;
+          margin-top: 10px;
+        }
+        .s09-nav {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 16px 20px;
+          border-radius: 16px;
+          font-size: 28px;
+          font-weight: 600;
+          color: #374151;
+        }
+        .s09-nav-count {
+          font-family: var(--font-mono, "JetBrains Mono", monospace);
+          font-size: 28px;
+        }
+        .s09-content {
+          flex: 1;
+          padding: 48px 54px;
+          display: flex;
+          flex-direction: column;
+          gap: 28px;
+          position: relative;
+        }
+        .s09-top-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          border-bottom: 2px solid #eceae2;
+          padding-bottom: 24px;
+        }
+        .s09-page-h1 {
+          font-family: var(--font-display, "Outfit", sans-serif);
+          font-size: 46px;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+        }
+        .s09-chip-row {
+          display: flex;
+          gap: 14px;
+        }
+        .s09-chip {
+          font-family: var(--font-mono, "JetBrains Mono", monospace);
+          font-size: 28px;
+          font-weight: 600;
+          background: #f4f2ec;
+          border: 2px solid #e2dfd7;
+          border-radius: 12px;
+          padding: 10px 18px;
+          color: #0b0d12;
+        }
+        .s09-grid-hdr {
+          display: grid;
+          grid-template-columns: 2.3fr 1.1fr 1.1fr 1.1fr 1.2fr;
+          padding: 14px 24px;
+          font-family: var(--font-mono, "JetBrains Mono", monospace);
+          font-size: 28px;
+          font-weight: 700;
+          color: #4b5260;
+          text-transform: uppercase;
+        }
+        .s09-row {
+          display: grid;
+          grid-template-columns: 2.3fr 1.1fr 1.1fr 1.1fr 1.2fr;
+          align-items: center;
+          padding: 24px 24px;
+          background: #faf9f6;
+          border: 2px solid #e8e5dc;
+          border-radius: 18px;
+          font-size: 28px;
+          font-weight: 600;
+        }
+        .s09-row-sub {
+          font-family: var(--font-mono, "JetBrains Mono", monospace);
+          font-size: 28px;
+          color: #4b5260;
+          margin-top: 4px;
+        }
+        .s09-mono {
+          font-family: var(--font-mono, "JetBrains Mono", monospace);
+          font-size: 28px;
+          font-weight: 600;
+        }
+        .s09-meter {
+          height: 10px;
+          border-radius: 5px;
+          background: #e5e3dc;
+          margin-top: 8px;
+          overflow: hidden;
+        }
+        .s09-meter-fill {
+          height: 100%;
+          border-radius: 5px;
+        }
+        .s09-pill-ok {
+          background: #dcfce7;
+          color: #15803d;
+          padding: 8px 16px;
+          border-radius: 999px;
+          font-family: var(--font-mono, "JetBrains Mono", monospace);
+          font-size: 28px;
+          font-weight: 700;
+          text-align: center;
+        }
+        .s09-pill-warn {
+          background: #fef3c7;
+          color: #92400e;
+          padding: 8px 16px;
+          border-radius: 999px;
+          font-family: var(--font-mono, "JetBrains Mono", monospace);
+          font-size: 28px;
+          font-weight: 700;
+          text-align: center;
+        }
+        /* Slide-out Run Search Drawer (exact match to ref 00:35-00:40!) */
+        .s09-drawer {
+          position: absolute;
+          right: 0;
+          top: 0;
+          bottom: 0;
+          width: 820px;
+          background: #ffffff;
+          border-left: 3px solid #e2dfd7;
+          box-shadow: -32px 0 80px rgba(11, 13, 18, 0.16);
+          padding: 44px 46px;
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+          z-index: 15;
+        }
+        .s09-dr-h2 {
+          font-family: var(--font-display, "Outfit", sans-serif);
+          font-size: 46px;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+        }
+        .s09-dr-meta {
+          display: grid;
+          grid-template-columns: 1.1fr 1.1fr 0.8fr;
+          gap: 18px;
+          padding: 18px 22px;
+          background: #f7f6f3;
+          border-radius: 16px;
+          border: 2px solid #e8e5dc;
+        }
+        .s09-dr-mk {
+          font-family: var(--font-mono, "JetBrains Mono", monospace);
+          font-size: 28px;
+          color: #4b5260;
+        }
+        .s09-dr-mv {
+          font-family: var(--font-mono, "JetBrains Mono", monospace);
+          font-size: 28px;
+          font-weight: 700;
+          color: #0b0d12;
+          margin-top: 4px;
+        }
+        .s09-alert {
+          background: #fffbeb;
+          border: 2px solid #fcd34d;
+          color: #92400e;
+          border-radius: 14px;
+          padding: 16px 20px;
+          font-size: 28px;
+          font-weight: 600;
+        }
+        .s09-select-box {
+          border: 2px solid #d4d0c5;
+          border-radius: 14px;
+          padding: 18px 22px;
+          font-size: 28px;
+          font-weight: 600;
+          background: #ffffff;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          position: relative;
+        }
+        .s09-sel-stack {
+          position: relative;
+          flex: 1;
+          height: 36px;
+        }
+        .s09-sel-txt {
+          position: absolute;
+          left: 0;
+          top: 0;
+          white-space: nowrap;
+        }
+        .s09-dropdown {
+          background: #ffffff;
+          border: 2px solid #d4d0c5;
+          border-radius: 16px;
+          box-shadow: 0 20px 44px rgba(11, 13, 18, 0.14);
+          overflow: hidden;
+        }
+        .s09-opt {
+          padding: 16px 22px;
+          font-size: 28px;
+          font-weight: 600;
+          color: #374151;
+          border-bottom: 1px solid #efede7;
+        }
+        .s09-opt-last {
+          border-bottom: none;
+        }
+        .s09-cta-wrap {
+          margin-top: auto;
+          position: relative;
+        }
+        .s09-cta-btn {
+          width: 100%;
+          padding: 24px 32px;
+          border-radius: 16px;
+          background: #d94e1f;
+          color: #ffffff;
+          font-family: var(--font-display, "Outfit", sans-serif);
+          font-size: 32px;
+          font-weight: 700;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 14px;
+          box-shadow: 0 18px 36px rgba(217, 78, 31, 0.32);
+        }
+        .s09-result-box {
+          position: relative;
+          border-radius: 18px;
+          border: 2px solid #16a34a;
+          background: #f0fdf4;
+          padding: 26px 28px;
+          overflow: hidden;
+        }
+        .s09-sweep-bar {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(90deg, rgba(217, 78, 31, 0.92), rgba(217, 78, 31, 0.18));
+          transform-origin: left center;
+        }
+        .s09-res-title {
+          font-family: var(--font-display, "Outfit", sans-serif);
+          font-size: 34px;
+          font-weight: 800;
+          color: #15803d;
+        }
+        .s09-res-sub {
+          font-family: var(--font-mono, "JetBrains Mono", monospace);
+          font-size: 28px;
+          font-weight: 600;
+          color: #0b0d12;
+          margin-top: 8px;
+        }
+        .s09-cursor {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 64px;
+          height: 64px;
+          z-index: 30;
+          pointer-events: none;
+        }
+        .s09-fadeout {
+          position: absolute;
+          inset: 0;
+          background: #07080b;
+          z-index: 40;
+        }
+      </style>
+
+      <div id="root" data-composition-id="s09-walkthrough" data-width="1920" data-height="1080">
+        <div class="s09-bg"></div>
+
+        <div id="s09-cam" class="s09-cam" data-layout-allow-overflow>
+          <div class="s09-app">
+            <div class="s09-sidebar">
+              <div class="s09-brand">
+                <svg width="42" height="42" viewBox="0 0 120 120" fill="none">
+                  <rect x="10" y="10" width="100" height="100" rx="28" stroke="#D94E1F" stroke-width="14" />
+                  <path d="M36 36 L84 84" stroke="#D94E1F" stroke-width="14" stroke-linecap="round" />
+                  <path d="M84 36 L36 84" stroke="#0B0D12" stroke-width="14" stroke-linecap="round" />
+                </svg>
+                KERNELX
+              </div>
+              <div class="s09-sec-lbl">OPERATIONS</div>
+              <div id="s09-nav-ov" class="s09-nav">Live Overview <span class="s09-nav-count">15</span></div>
+              <div id="s09-nav-sr" class="s09-nav">Search Runs <span class="s09-nav-count">12</span></div>
+              <div id="s09-nav-wk" class="s09-nav">Workloads <span class="s09-nav-count">6</span></div>
+              <div class="s09-sec-lbl">VERIFICATION</div>
+              <div class="s09-nav">Sanitizer Gate <span class="s09-nav-count">4/4</span></div>
+              <div class="s09-nav">FERRUM Export <span class="s09-nav-count">v1</span></div>
+            </div>
+
+            <div class="s09-content">
+              <div class="s09-top-bar">
+                <div class="s09-page-h1">fused_residual_rmsnorm</div>
+                <div class="s09-chip-row">
+                  <div class="s09-chip">[2048 × 4096] FP32</div>
+                  <div class="s09-chip">RTX 5070 · sm_120</div>
+                </div>
+              </div>
+
+              <div class="s09-grid-hdr">
+                <div>Candidate Kernel</div>
+                <div>DRAM Traffic</div>
+                <div>Median Latency</div>
+                <div>Speedup</div>
+                <div>Status</div>
+              </div>
+
+              <div class="s09-row">
+                <div>
+                  Unfused Baseline
+                  <div class="s09-row-sub">vector_add + rms_norm</div>
+                </div>
+                <div class="s09-mono">167.8 MB</div>
+                <div class="s09-mono">486.18 µs</div>
+                <div>
+                  <div class="s09-mono">1.000×</div>
+                  <div class="s09-meter"><div class="s09-meter-fill" style="width:76%; background:#9CA3AF"></div></div>
+                </div>
+                <div class="s09-pill-ok">BASELINE</div>
+              </div>
+
+              <div class="s09-row">
+                <div>
+                  Fused Scalar
+                  <div class="s09-row-sub">bt=256 · warp_shuffle</div>
+                </div>
+                <div class="s09-mono">134.2 MB</div>
+                <div class="s09-mono">402.78 µs</div>
+                <div>
+                  <div class="s09-mono">1.207×</div>
+                  <div class="s09-meter"><div class="s09-meter-fill" style="width:92%; background:#2563EB"></div></div>
+                </div>
+                <div class="s09-pill-ok">VERIFIED</div>
+              </div>
+
+              <div class="s09-row">
+                <div>
+                  Fused float4
+                  <div class="s09-row-sub">bt=256 · 128-bit vec4</div>
+                </div>
+                <div class="s09-mono">134.2 MB</div>
+                <div class="s09-mono">397.39 µs</div>
+                <div>
+                  <div class="s09-mono">1.223×</div>
+                  <div class="s09-meter"><div class="s09-meter-fill" style="width:96%; background:#16A34A"></div></div>
+                </div>
+                <div class="s09-pill-ok">VERIFIED</div>
+              </div>
+
+              <div id="s09-row4" class="s09-row" style="border-color: #d94e1f; background: #fff7f4">
+                <div>
+                  Evolutionary Search
+                  <div class="s09-row-sub">budget=12 · seed=42 · offline</div>
+                </div>
+                <div class="s09-mono">134.2 MB</div>
+                <div id="s09-r4-lat" class="s09-mono">Pending</div>
+                <div>
+                  <div id="s09-r4-sp" class="s09-mono">—</div>
+                  <div class="s09-meter"><div id="s09-r4-bar" class="s09-meter-fill" style="width:100%; background:#D94E1F"></div></div>
+                </div>
+                <div id="s09-r4-pill" class="s09-pill-warn">OPTIMIZE</div>
+              </div>
+
+              <!-- Slide-out Drawer -->
+              <div id="s09-drawer" class="s09-drawer" data-beat="interactive-drawer" data-layout-allow-occlusion>
+                <div class="s09-dr-h2">Run GPU Search</div>
+                <div class="s09-dr-meta">
+                  <div>
+                    <div class="s09-dr-mk">OP</div>
+                    <div class="s09-dr-mv">fused_rms</div>
+                  </div>
+                  <div>
+                    <div class="s09-dr-mk">SHAPE</div>
+                    <div class="s09-dr-mv">2048×4096</div>
+                  </div>
+                  <div>
+                    <div class="s09-dr-mk">ARCH</div>
+                    <div class="s09-dr-mv">sm_120</div>
+                  </div>
+                </div>
+
+                <div class="s09-alert">33.55 MB DRAM removable · Ceiling 1.250×</div>
+
+                <div id="s09-sel" class="s09-select-box">
+                  <div class="s09-sel-stack">
+                    <span id="s09-sel-a" class="s09-sel-txt">Choose offline strategy</span>
+                    <span id="s09-sel-b" class="s09-sel-txt" style="color:#D94E1F">Evolutionary (budget=12)</span>
+                  </div>
+                  <span>▾</span>
+                </div>
+
+                <div id="s09-dd" class="s09-dropdown">
+                  <div class="s09-opt">Grid Search (exhaustive)</div>
+                  <div class="s09-opt">Random Search (seeded)</div>
+                  <div id="s09-opt-evo" class="s09-opt s09-opt-last">Evolutionary (budget=12)</div>
+                </div>
+
+                <div id="s09-res" class="s09-result-box" data-beat="winner-locked">
+                  <div class="s09-res-title">Winner · 1.228× Speedup</div>
+                  <div class="s09-res-sub">395.83 µs · 339.1 GB/s · 98.2% Roofline</div>
+                  <div id="s09-sweep" class="s09-sweep-bar"></div>
+                </div>
+
+                <div class="s09-cta-wrap">
+                  <div id="s09-cta" class="s09-cta-btn">↗ Run GPU Search</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bold animated pointer cursor -->
+          <svg id="s09-cursor" class="s09-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore>
+            <path d="M8 6 L38 22 L24 26 L20 40 Z" fill="#0B0D12" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div id="s09-fadeout" class="s09-fadeout" data-layout-ignore></div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        // Initial zoomed state on Sidebar (just like ref 00:31!)
+        gsap.set("#s09-cam", { scale: 2.05, x: 320, y: 120 });
+        gsap.set("#s09-drawer", { x: 860 });
+        gsap.set("#s09-dd", { opacity: 0, y: -12, scaleY: 0.9 });
+        gsap.set("#s09-sel-b", { opacity: 0 });
+        gsap.set("#s09-res", { opacity: 0, y: 20 });
+        gsap.set("#s09-r4-bar", { scaleX: 0.08, transformOrigin: "left center" });
+        gsap.set("#s09-cursor", { x: 260, y: 420, opacity: 1 });
+        gsap.set("#s09-fadeout", { opacity: 0 });
+
+        // 0.35s: Cursor moves to "Search Runs" in sidebar and clicks!
+        tl.to("#s09-cursor", { x: 210, y: 276, duration: 0.55, ease: "power2.inOut" }, 0.25);
+        tl.to("#s09-cursor", { scale: 0.82, duration: 0.08 }, 0.84);
+        tl.to("#s09-cursor", { scale: 1.0, duration: 0.1 }, 0.92);
+        tl.to("#s09-nav-sr", { backgroundColor: "#FFFFFF", color: "#0B0D12", duration: 0.15 }, 0.86);
+
+        // 1.15s: Camera pulls back smoothly to full table and pans gently across candidates
+        tl.to("#s09-cam", { scale: 1.0, x: 0, y: 0, duration: 0.85, ease: "expo.inOut" }, 1.12);
+        tl.to("#s09-cursor", { x: 1080, y: 745, duration: 0.9, ease: "power2.inOut" }, 1.65);
+
+        // 2.65s: Cursor clicks Row 4 ("Evolutionary Search") -> Drawer glides in from right!
+        tl.to("#s09-cursor", { scale: 0.82, duration: 0.08 }, 2.62);
+        tl.to("#s09-cursor", { scale: 1.0, duration: 0.1 }, 2.7);
+        tl.to("#s09-drawer", { x: 0, duration: 0.65, ease: "expo.out" }, 2.72);
+
+        // 3.55s: Cursor moves to Strategy dropdown box and clicks open!
+        tl.to("#s09-cursor", { x: 1460, y: 420, duration: 0.55, ease: "power2.inOut" }, 3.45);
+        tl.to("#s09-cursor", { scale: 0.82, duration: 0.08 }, 4.05);
+        tl.to("#s09-cursor", { scale: 1.0, duration: 0.1 }, 4.13);
+        tl.to("#s09-dd", { opacity: 1, y: 0, scaleY: 1, duration: 0.32, ease: "expo.out" }, 4.12);
+
+        // 4.65s: Cursor moves to "Evolutionary (budget=12, seed=42)" and selects it!
+        tl.to("#s09-cursor", { x: 1440, y: 632, duration: 0.5, ease: "power2.inOut" }, 4.55);
+        tl.to("#s09-opt-evo", { backgroundColor: "#FFF1EC", color: "#D94E1F", duration: 0.16 }, 5.02);
+        tl.to("#s09-cursor", { scale: 0.82, duration: 0.08 }, 5.18);
+        tl.to("#s09-cursor", { scale: 1.0, duration: 0.1 }, 5.26);
+        tl.to("#s09-dd", { opacity: 0, y: -12, duration: 0.22, ease: "power2.in" }, 5.28);
+        tl.to("#s09-sel", { borderColor: "#D94E1F", backgroundColor: "#FFF7F4", duration: 0.2 }, 5.28);
+        tl.to("#s09-sel-a", { opacity: 0, duration: 0.14 }, 5.24);
+        tl.to("#s09-sel-b", { opacity: 1, duration: 0.18 }, 5.3);
+
+        // 5.8s: Camera zooms smoothly toward the vermilion "Run GPU Search" CTA button (ref 00:38!)
+        tl.to("#s09-cam", { scale: 1.32, x: -580, y: -280, duration: 0.72, ease: "power2.inOut" }, 5.75);
+        tl.to("#s09-cursor", { x: 1510, y: 975, duration: 0.65, ease: "power2.inOut" }, 5.8);
+
+        // 6.65s: Cursor clicks "Run GPU Search" -> molten sweep resolves winner live!
+        tl.to("#s09-cursor", { scale: 0.8, duration: 0.08 }, 6.62);
+        tl.to("#s09-cursor", { scale: 1.0, duration: 0.1 }, 6.7);
+        tl.to("#s09-cta", { scale: 0.97, duration: 0.08 }, 6.64);
+        tl.to("#s09-cta", { scale: 1.0, backgroundColor: "#16A34A", duration: 0.22 }, 6.74);
+
+        // Pull back slightly to showcase the winner card lighting up with molten vermilion sweep!
+        tl.to("#s09-cam", { scale: 1.12, x: -220, y: -90, duration: 0.65, ease: "expo.out" }, 6.95);
+        tl.to("#s09-res", { opacity: 1, y: 0, duration: 0.36, ease: "expo.out" }, 7.05);
+        tl.fromTo("#s09-sweep", { scaleX: 1, opacity: 1 }, { scaleX: 0, opacity: 0, transformOrigin: "right center", duration: 0.95, ease: "expo.out", immediateRender: false }, 7.15);
+        tl.to("#s09-r4-bar", { scaleX: 1.0, backgroundColor: "#16A34A", duration: 0.7, ease: "expo.out" }, 7.35);
+
+        // Hold winner visibly from 8.1s to 10.35s, then crisp dark cut to Scene 10
+        tl.to("#s09-fadeout", { opacity: 1, duration: 0.34, ease: "power3.in" }, 10.38);
+
+        window.__timelines["s09-walkthrough"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

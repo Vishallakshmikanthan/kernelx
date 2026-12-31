@@ -1,0 +1,233 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-light","type":"color","label":"Light World Ground","default":"#F7F6F3"},
+    {"id":"color-dark","type":"color","label":"Dark World Ground","default":"#07080B"},
+    {"id":"color-ink-light","type":"color","label":"Light World Ink","default":"#0B0D12"},
+    {"id":"color-ink-dark","type":"color","label":"Dark World Ink","default":"#F7F6F3"},
+    {"id":"color-accent","type":"color","label":"Hero Accent","default":"#D94E1F"},
+    {"id":"color-pass","type":"color","label":"Verified Pass","default":"#16A34A"},
+    {"id":"font-display","type":"string","label":"Display Font","default":"Outfit"},
+    {"id":"font-body","type":"string","label":"Body Font","default":"Inter"},
+    {"id":"font-mono","type":"string","label":"Mono Font","default":"JetBrains Mono"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>KERNELX — Product Launch Film</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-light: #f7f6f3;
+        --color-dark: #07080b;
+        --color-ink-light: #0b0d12;
+        --color-ink-dark: #f7f6f3;
+        --color-accent: #d94e1f;
+        --color-pass: #16a34a;
+        --font-display: "Outfit", "Inter", sans-serif;
+        --font-body: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", "Space Mono", monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f7f6f3;
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      #root > div[data-composition-src] {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="80.5"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Track 1: 13 beat-synced sub-compositions (95 BPM grid, zero gaps) -->
+      <div
+        id="host-s01"
+        data-composition-id="s01-radar"
+        data-composition-src="compositions/s01-radar.html"
+        data-start="0"
+        data-duration="6.62"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="host-s02"
+        data-composition-id="s02-reveal"
+        data-composition-src="compositions/s02-reveal.html"
+        data-start="6.62"
+        data-duration="2.53"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="host-s03"
+        data-composition-id="s03-workspace"
+        data-composition-src="compositions/s03-workspace.html"
+        data-start="9.15"
+        data-duration="3.17"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="host-s04"
+        data-composition-id="s04-not-wrapper"
+        data-composition-src="compositions/s04-not-wrapper.html"
+        data-start="12.32"
+        data-duration="4.41"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="host-s05"
+        data-composition-id="s05-proof-orbit"
+        data-composition-src="compositions/s05-proof-orbit.html"
+        data-start="16.73"
+        data-duration="3.79"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="host-s06"
+        data-composition-id="s06-unified"
+        data-composition-src="compositions/s06-unified.html"
+        data-start="20.52"
+        data-duration="3.16"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="host-s07"
+        data-composition-id="s07-loop"
+        data-composition-src="compositions/s07-loop.html"
+        data-start="23.68"
+        data-duration="3.79"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="host-s08"
+        data-composition-id="s08-verified"
+        data-composition-src="compositions/s08-verified.html"
+        data-start="27.47"
+        data-duration="5.05"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="host-s09"
+        data-composition-id="s09-walkthrough"
+        data-composition-src="compositions/s09-walkthrough.html"
+        data-start="32.52"
+        data-duration="10.74"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="host-s10"
+        data-composition-id="s10-insights"
+        data-composition-src="compositions/s10-insights.html"
+        data-start="43.26"
+        data-duration="13.90"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="host-s11"
+        data-composition-id="s11-modules"
+        data-composition-src="compositions/s11-modules.html"
+        data-start="57.16"
+        data-duration="8.20"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="host-s12"
+        data-composition-id="s12-pipeline"
+        data-composition-src="compositions/s12-pipeline.html"
+        data-start="65.36"
+        data-duration="8.85"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="host-s13"
+        data-composition-id="s13-outro"
+        data-composition-src="compositions/s13-outro.html"
+        data-start="74.21"
+        data-duration="6.29"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Track 2: 95 BPM launch soundtrack (local internal asset, gitignored) -->
+      <audio
+        id="music-bed"
+        class="clip"
+        src="assets/soundtrack.mp3"
+        data-start="0"
+        data-duration="80.5"
+        data-track-index="2"
+        data-volume="0.92"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

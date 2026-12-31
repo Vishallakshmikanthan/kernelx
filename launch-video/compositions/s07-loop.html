@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+        }
+        .s07-bg {
+          position: absolute;
+          inset: 0;
+          background: #07080b;
+        }
+        .s07-glow {
+          position: absolute;
+          left: 560px;
+          top: 140px;
+          width: 800px;
+          height: 800px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(217, 78, 31, 0.2) 0%, rgba(217, 78, 31, 0) 68%);
+        }
+        .s07-ring-wrap {
+          position: absolute;
+          left: 590px;
+          top: 170px;
+          width: 740px;
+          height: 740px;
+          transform-origin: 370px 370px;
+        }
+        .s07-word-stage {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .s07-verb {
+          position: absolute;
+          font-family: var(--font-display, "Outfit", sans-serif);
+          font-size: 74px;
+          font-weight: 700;
+          letter-spacing: -0.03em;
+          color: #f7f6f3;
+          text-align: center;
+          white-space: nowrap;
+        }
+        .s07-verb-accent {
+          color: #d94e1f;
+        }
+        .s07-flash {
+          position: absolute;
+          inset: 0;
+          background: #f7f6f3;
+        }
+      </style>
+
+      <div id="root" data-composition-id="s07-loop" data-width="1920" data-height="1080">
+        <div class="s07-bg"></div>
+        <div class="s07-glow" data-layout-ignore></div>
+
+        <!-- Twin-arc orbital loop ring (exact match to ref 00:23–00:26!) -->
+        <div id="s07-ring" class="s07-ring-wrap" data-beat="offline-loop">
+          <svg width="740" height="740" viewBox="0 0 740 740" fill="none">
+            <defs>
+              <linearGradient id="s07-arc-a" x1="370" y1="30" x2="710" y2="370" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D94E1F" />
+                <stop offset="100%" stop-color="#D94E1F" stop-opacity="0.06" />
+              </linearGradient>
+              <linearGradient id="s07-arc-b" x1="370" y1="710" x2="30" y2="370" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F7F6F3" />
+                <stop offset="100%" stop-color="#F7F6F3" stop-opacity="0.06" />
+              </linearGradient>
+            </defs>
+            <circle cx="370" cy="370" r="340" stroke="rgba(247,246,243,0.1)" stroke-width="2" />
+            <path d="M370 30 A340 340 0 0 1 710 370" stroke="url(#s07-arc-a)" stroke-width="6" stroke-linecap="round" />
+            <path d="M370 710 A340 340 0 0 1 30 370" stroke="url(#s07-arc-b)" stroke-width="6" stroke-linecap="round" />
+            <circle cx="370" cy="30" r="9" fill="#D94E1F" />
+            <circle cx="370" cy="710" r="9" fill="#F7F6F3" />
+          </svg>
+        </div>
+
+        <div class="s07-word-stage">
+          <div id="s07-v1" class="s07-verb">An offline loop</div>
+          <div id="s07-v2" class="s07-verb">searches</div>
+          <div id="s07-v3" class="s07-verb">compiles</div>
+          <div id="s07-v4" class="s07-verb s07-verb-accent">verifies</div>
+          <div id="s07-v5" class="s07-verb">and benchmarks</div>
+        </div>
+
+        <div id="s07-flash" class="s07-flash" data-layout-ignore></div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        gsap.set(["#s07-v1", "#s07-v2", "#s07-v3", "#s07-v4", "#s07-v5"], { opacity: 0 });
+        gsap.set("#s07-flash", { opacity: 0 });
+
+        // Smooth orbital rotation across entire 3.79s clip
+        tl.fromTo("#s07-ring", { scale: 0.72, opacity: 0, rotation: -30 }, { scale: 1.0, opacity: 1, rotation: 0, duration: 0.55, ease: "expo.out" }, 0.0);
+        tl.to("#s07-ring", { rotation: 270, duration: 3.2, ease: "none" }, 0.55);
+
+        // Beat-synced verb swap (one crisp verb at a time on every beat!)
+        const verbs = [
+          { id: "#s07-v1", start: 0.12, end: 0.92 },
+          { id: "#s07-v2", start: 0.95, end: 1.56 },
+          { id: "#s07-v3", start: 1.59, end: 2.2 },
+          { id: "#s07-v4", start: 2.23, end: 2.84 },
+          { id: "#s07-v5", start: 2.87, end: 3.56 }
+        ];
+        verbs.forEach((v) => {
+          tl.fromTo(v.id, { opacity: 0, filter: "blur(10px)", scale: 0.94 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.18, ease: "power4.out", immediateRender: false }, v.start);
+          tl.to(v.id, { opacity: 0, filter: "blur(8px)", scale: 1.04, duration: 0.14, ease: "power2.in" }, v.end - 0.14);
+        });
+
+        // Clean snap to Light World for Scene 08
+        tl.to("#s07-ring", { scale: 1.35, opacity: 0, duration: 0.3, ease: "power3.in" }, 3.46);
+        tl.to("#s07-flash", { opacity: 1, duration: 0.24, ease: "power2.in" }, 3.54);
+
+        window.__timelines["s07-loop"] = tl;
+      </script>
+    </template>
+  </body>
+</html>
