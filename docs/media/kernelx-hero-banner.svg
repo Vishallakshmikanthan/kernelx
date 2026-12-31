@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="KERNELX — Rust-Native GPU Kernel Optimization Laboratory">
+  <defs>
+    <radialGradient id="glowOrange" cx="78%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#D94E1F" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#D94E1F" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#07080B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="20%" cy="85%" r="42%">
+      <stop offset="0%" stop-color="#16A34A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#07080B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D94E1F"/>
+      <stop offset="55%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F7F6F3" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1280" height="420" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .title { font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: -2px; }
+    .sub { font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif; font-weight: 500; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    @keyframes sweepRot {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 48; }
+      to { stroke-dashoffset: 0; }
+    }
+    .radar-arm {
+      transform-origin: 1030px 210px;
+      animation: sweepRot 9s linear infinite;
+    }
+    .pulse { animation: pulseDot 1.8s ease-in-out infinite; }
+    .flow { stroke-dasharray: 8 8; animation: dashFlow 1.6s linear infinite; }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Obsidian Silicon Canvas -->
+    <rect width="1280" height="420" fill="#07080B"/>
+    <rect width="1280" height="420" fill="url(#grid)"/>
+    <rect width="1280" height="420" fill="url(#glowOrange)"/>
+    <rect width="1280" height="420" fill="url(#glowGreen)"/>
+    <rect x="0" y="0" width="1280" height="4" fill="url(#accentLine)"/>
+
+    <!-- Animated GPU Roofline Radar on Right -->
+    <g opacity="0.95">
+      <circle cx="1030" cy="210" r="154" fill="none" stroke="#F7F6F3" stroke-opacity="0.10" stroke-width="1.5"/>
+      <circle cx="1030" cy="210" r="112" fill="none" stroke="#D94E1F" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <circle cx="1030" cy="210" r="70" fill="none" stroke="#16A34A" stroke-opacity="0.25" stroke-width="1.5"/>
+      <g class="radar-arm">
+        <path d="M1030 210 L962 72 A154 154 0 0 1 1030 56 Z" fill="#D94E1F" fill-opacity="0.24"/>
+        <line x1="1030" y1="210" x2="1030" y2="56" stroke="#D94E1F" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="1030" cy="56" r="5" fill="#F97316"/>
+      </g>
+      <!-- Center Geometric KERNELX Wafer Mark -->
+      <rect x="984" y="164" width="92" height="92" rx="22" fill="#0C0F17" stroke="#D94E1F" stroke-width="4"/>
+      <path d="M1008 188 L1052 232" stroke="#D94E1F" stroke-width="7" stroke-linecap="round"/>
+      <path d="M1052 188 L1008 232" stroke="#F7F6F3" stroke-width="7" stroke-linecap="round"/>
+      <rect x="1023" y="203" width="14" height="14" rx="3" fill="#D94E1F"/>
+
+      <!-- Orbit Telemetry Callouts -->
+      <rect x="850" y="72" width="138" height="30" rx="8" fill="#121621" stroke="#D94E1F" stroke-opacity="0.5"/>
+      <text x="919" y="92" text-anchor="middle" fill="#FF8C66" font-size="12" font-weight="700" class="mono">sm_120 CUBIN</text>
+
+      <rect x="1095" y="112" width="138" height="30" rx="8" fill="#121621" stroke="#16A34A" stroke-opacity="0.55"/>
+      <text x="1164" y="132" text-anchor="middle" fill="#86EFAC" font-size="12" font-weight="700" class="mono">0 WAR HAZARDS</text>
+
+      <rect x="1088" y="302" width="145" height="30" rx="8" fill="#121621" stroke="#F7F6F3" stroke-opacity="0.25"/>
+      <text x="1160" y="322" text-anchor="middle" fill="#F7F6F3" font-size="12" font-weight="700" class="mono">98.2% ROOFLINE</text>
+    </g>
+
+    <!-- Animated Signal Bus Connecting Left Copy to Silicon Radar -->
+    <path d="M675 210 C755 210, 775 210, 872 210" fill="none" stroke="#D94E1F" stroke-opacity="0.45" stroke-width="2" class="flow"/>
+    <circle r="4.5" fill="#F97316">
+      <animateMotion dur="2.2s" repeatCount="indefinite" path="M675 210 L872 210"/>
+    </circle>
+
+    <!-- Eyebrow Pill -->
+    <rect x="64" y="54" width="442" height="32" rx="16" fill="#121621" stroke="#D94E1F" stroke-opacity="0.45"/>
+    <circle cx="84" cy="70" r="4.5" fill="#16A34A" class="pulse"/>
+    <text x="100" y="74.5" fill="#FF8C66" font-size="12.5" font-weight="700" letter-spacing="1.2" class="mono">PROJECT 02 · FERRUM ECOSYSTEM · P00–P12 VERIFIED</text>
+
+    <!-- Wordmark -->
+    <text x="64" y="176" fill="#F7F6F3" font-size="88" class="title">KERNEL<tspan fill="#D94E1F">X</tspan></text>
+
+    <!-- Subtitle -->
+    <text x="66" y="220" fill="#D4D8E3" font-size="22" class="sub">Rust-Native GPU Kernel Discovery, Verification &amp; Optimization Lab</text>
+    <text x="66" y="252" fill="#8C95A8" font-size="15.5" class="mono">100% offline typed search · NVRTC sm_120 · f64/PyTorch oracle · FERRUM ABI v1</text>
+
+    <!-- 4 Live Metric Cards -->
+    <g transform="translate(64, 292)">
+      <rect x="0" y="0" width="166" height="76" rx="12" fill="#111520" stroke="#D94E1F" stroke-opacity="0.45"/>
+      <text x="16" y="34" fill="#FF8C66" font-size="25" font-weight="700" class="mono">1.228×</text>
+      <text x="16" y="58" fill="#9AA1B2" font-size="12" class="mono">Fused RMSNorm</text>
+
+      <rect x="180" y="0" width="166" height="76" rx="12" fill="#111520" stroke="#16A34A" stroke-opacity="0.45"/>
+      <text x="196" y="34" fill="#86EFAC" font-size="25" font-weight="700" class="mono">0 ERR</text>
+      <text x="196" y="58" fill="#9AA1B2" font-size="12" class="mono">4/4 Sanitizer OK</text>
+
+      <rect x="360" y="0" width="166" height="76" rx="12" fill="#111520" stroke="#F7F6F3" stroke-opacity="0.16"/>
+      <text x="376" y="34" fill="#F7F6F3" font-size="25" font-weight="700" class="mono">14 / 15</text>
+      <text x="376" y="58" fill="#9AA1B2" font-size="12" class="mono">unsafe_forbid</text>
+
+      <rect x="540" y="0" width="166" height="76" rx="12" fill="#111520" stroke="#F7F6F3" stroke-opacity="0.16"/>
+      <text x="556" y="34" fill="#F7F6F3" font-size="25" font-weight="700" class="mono">73 PASS</text>
+      <text x="556" y="58" fill="#9AA1B2" font-size="12" class="mono">0 Clippy Warns</text>
+    </g>
+
+    <rect x="0.75" y="0.75" width="1278.5" height="418.5" rx="20" fill="none" stroke="#F7F6F3" stroke-opacity="0.12" stroke-width="1.5"/>
+  </g>
+</svg>
