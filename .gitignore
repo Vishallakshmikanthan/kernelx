@@ -41,3 +41,10 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Local launch video reference footage, internal audio track, renders, and HyperFrames cache
+ref-launch-video/
+launch-video/assets/soundtrack.*
+launch-video/*.mp4
+launch-video/check_out.json
+launch-video/.hyperframes/
